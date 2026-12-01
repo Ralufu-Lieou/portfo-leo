@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 /* ==========================================================================
@@ -7,10 +7,10 @@
    simply update the font family in --font-primary below!
    ========================================================================== */
 @theme {
-  --font-primary: 'Unbounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-primary: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-sans: var(--font-primary);
-  --font-display: var(--font-primary);
-  --font-accent: var(--font-primary);
+  --font-display: 'Unbounded', var(--font-primary);
+  --font-accent: 'Unbounded', var(--font-primary);
 }
 
 @layer base {
@@ -20,7 +20,7 @@
     --font-display: var(--font-primary);
     --font-accent: var(--font-primary);
 
-    --color-accent: #a670ff;
+    --color-accent: #007B50;
     --color-bg: #000000;
     --color-card: #0a0a0a;
     --color-border: rgba(255, 255, 255, 0.1);
@@ -28,7 +28,7 @@
     /* Dynamic theme properties — driven by framer-motion scroll in App.jsx */
     --theme-bg: #000000;
     --theme-text: #ffffff;
-    --theme-accent: #a670ff;
+    --theme-accent: #007B50;
     --theme-border: rgba(255, 255, 255, 0.1);
   }
 
@@ -285,4 +285,24 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #404040;
+}
+
+/* Ralph Leo portfolio visual system — editorial emerald */
+@layer base {
+  :root {
+    --color-accent: #007B50;
+    --color-accent-strong: #00A86B;
+    --color-bg: #070B09;
+    --color-card: #101713;
+    --color-border: rgba(255,255,255,.12);
+  }
+  html { font-family: 'Geist', sans-serif; }
+  body { letter-spacing: -0.012em; }
+  ::selection { background: #007B50; color: #fff; }
+}
+.font-display, h1, h2, h3, h4 { font-family: 'Unbounded', 'Geist', sans-serif; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #00A86B; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
