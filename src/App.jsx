@@ -13,6 +13,7 @@ import CaseStudyModal from './components/CaseStudyModal';
 import ResumeModal from './components/ResumeModal';
 import ShowreelModal from './components/ShowreelModal';
 import Toast from './components/Toast';
+import DesignLeadership from './components/DesignLeadership';
 import { PORTFOLIO_INFO, METADATA } from './data/portfolioData';
 
 export default function App() {
