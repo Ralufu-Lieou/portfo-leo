@@ -44,8 +44,34 @@ function IntroScreen({ entering, onEnter }) {
         <linearGradient id="entryRock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#164c45"/><stop offset=".55" stopColor="#0b302c"/><stop offset="1" stopColor="#071f20"/></linearGradient>
         <radialGradient id="entrySun"><stop offset="0" stopColor="#ffb34d"/><stop offset=".78" stopColor="#f47721"/><stop offset="1" stopColor="#e85c19"/></radialGradient>
         <filter id="entryGlow"><feGaussianBlur stdDeviation="24"/></filter>
+        <filter id="dryBrush" x="-15%" y="-15%" width="130%" height="130%">
+          <feTurbulence type="fractalNoise" baseFrequency=".018 .055" numOctaves="2" seed="17" result="grain"/>
+          <feDisplacementMap in="SourceGraphic" in2="grain" scale="13" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="paperGrain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" seed="8"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feComponentTransfer><feFuncA type="table" tableValues="0 .13"/></feComponentTransfer>
+        </filter>
+        <clipPath id="topBrushClip"><path d="M-90 250 C-15 55 58 -72 180 -130 C275 -175 376 -154 495 -122 C391 -71 334 -5 277 78 C204 180 140 283 61 370 L-90 380Z"/></clipPath>
+        <clipPath id="bottomBrushClip"><path d="M960 930 C1090 805 1212 718 1358 665 C1450 630 1568 612 1700 588 L1710 760 C1550 766 1434 805 1335 861 C1220 925 1115 982 1000 1010Z"/></clipPath>
       </defs>
-      <g className="entry-back-brush"><path d="M-100 250 C90 -80 260 -150 420 -110 C300 20 180 135 80 340" fill="none" stroke="#0e6259" strokeWidth="110" strokeLinecap="round" opacity=".92"/><path d="M-80 220 C100 -70 250 -120 390 -95" fill="none" stroke="#2b887b" strokeWidth="22" strokeLinecap="round" opacity=".65"/><path d="M1000 880 C1210 730 1370 690 1700 610" fill="none" stroke="#0d6259" strokeWidth="115" strokeLinecap="round" opacity=".92"/><path d="M1030 870 C1280 740 1450 700 1680 635" fill="none" stroke="#4b9b8d" strokeWidth="17" strokeLinecap="round" opacity=".65"/></g>
+      <g className="entry-back-brush">
+        <g clipPath="url(#topBrushClip)" filter="url(#dryBrush)">
+          <path d="M-100 300 C-5 62 82 -85 198 -126 C300 -160 397 -145 500 -116" fill="none" stroke="#0b5d54" strokeWidth="132" strokeLinecap="butt"/>
+          <path d="M-80 280 C15 70 102 -65 213 -108 C305 -145 387 -130 470 -112" fill="none" stroke="#287f73" strokeWidth="66" opacity=".85"/>
+          <path d="M-75 245 C15 50 116 -70 220 -95 C300 -120 365 -115 430 -103" fill="none" stroke="#55a095" strokeWidth="13" opacity=".78"/>
+          <path d="M-60 340 C38 140 100 20 190 -70 M5 350 C90 160 155 40 250 -45 M75 360 C145 190 212 78 300 -10 M150 350 C218 205 280 100 360 25 M220 320 C282 195 340 112 415 48" fill="none" stroke="#d0e2d6" strokeWidth="4" strokeDasharray="38 13 8 17" opacity=".82"/>
+          <path d="M-30 285 C70 65 170 -60 285 -112 M55 300 C135 90 230 -35 340 -90 M145 305 C220 115 300 5 405 -65" fill="none" stroke="#073d39" strokeWidth="7" strokeDasharray="72 11 24 19" opacity=".8"/>
+        </g>
+        <g clipPath="url(#bottomBrushClip)" filter="url(#dryBrush)">
+          <path d="M950 940 C1110 790 1220 700 1370 650 C1490 610 1600 600 1720 590" fill="none" stroke="#0c6259" strokeWidth="140"/>
+          <path d="M960 925 C1125 790 1245 715 1385 675 C1500 642 1610 630 1715 620" fill="none" stroke="#287f73" strokeWidth="72" opacity=".9"/>
+          <path d="M1000 940 C1150 825 1270 750 1410 710 C1530 675 1630 665 1720 655" fill="none" stroke="#70a99c" strokeWidth="14" opacity=".85"/>
+          <path d="M1010 930 C1140 820 1260 745 1390 700 M1080 940 C1200 840 1310 775 1440 730 M1160 950 C1280 855 1385 800 1515 760 M1260 950 C1370 875 1470 825 1580 790" fill="none" stroke="#e8e3d2" strokeWidth="5" strokeDasharray="44 15 9 17" opacity=".86"/>
+          <path d="M980 900 C1110 780 1230 710 1370 670 M1050 915 C1180 805 1300 735 1440 695 M1150 930 C1270 835 1390 770 1520 735" fill="none" stroke="#073d39" strokeWidth="8" strokeDasharray="68 14 20 22" opacity=".8"/>
+        </g>
+      </g>
       <g className="entry-horizon"><path d="M-50 650 L80 520 210 585 340 485 470 570 610 500 760 600 910 520 1060 615 1200 540 1390 640 1650 540 V900 H-50Z" fill="url(#entryMountain)" opacity=".72"/><path d="M-80 720 L150 590 300 655 490 555 660 670 840 570 1030 680 1240 575 1450 690 1690 600 V900 H-80Z" fill="#7ea9a0" opacity=".55"/></g>
       <g className="entry-sun-wrap"><circle cx="390" cy="435" r="198" fill="#f47b24" opacity=".2" filter="url(#entryGlow)"/><circle cx="390" cy="435" r="190" fill="url(#entrySun)"/><circle cx="390" cy="435" r="183" fill="none" stroke="#ffd08b" strokeWidth="2" opacity=".28"/></g>
       <g className="entry-ground"><path d="M-70 730 C130 650 300 680 480 735 C650 785 800 770 960 720 C1130 665 1310 670 1680 740 V930 H-70Z" fill="#e4e1d0"/><path d="M-80 760 C100 680 250 710 420 755 C610 810 790 790 960 745 C1160 690 1360 705 1680 770" fill="none" stroke="#1a7167" strokeWidth="80" opacity=".92"/><path d="M-70 760 C130 700 265 735 425 772 C620 818 790 795 980 755 C1170 715 1390 720 1670 780" fill="none" stroke="#d4e1d4" strokeWidth="24" opacity=".95"/></g>
