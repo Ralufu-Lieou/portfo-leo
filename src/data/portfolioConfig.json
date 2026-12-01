@@ -1,26 +1,26 @@
 {
   "metadata": {
-    "title": "Ralph Leo — Lead Product Designer & Product Solutionist",
-    "description": "Ralph Leo is a Product Designer & Product Solutionist with 9+ years of experience shaping enterprise products, complex workflows and scalable design systems.",
+    "title": "Ralph Leo — Lead Product Designer",
+    "description": "Ralph Leo is a Lead Product Designer with 9+ years of experience shaping enterprise products, complex workflows and scalable design systems.",
     "fontFamily": "Unbounded",
     "googleFontUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
   },
   "personal": {
-    "name": "RALFH LEO",
+    "name": "RALPH LEO",
     "initials": "RL",
     "role": "LEAD PRODUCT DESIGNER",
-    "experienceTag": "(Senior Visual Designer · RR Donnelley)",
-    "bio": "Product Designer & Product Solutionist with 9+ years of experience shaping enterprise products and workflow-heavy systems. I translate ambiguous business requirements into clear, scalable product experiences.",
+    "experienceTag": "Product Designer · Enterprise UX · Design Systems",
+    "bio": "I turn complex business and operational challenges into clear, connected digital products. My work brings together product thinking, enterprise UX, information architecture and design systems—helping teams move from fragmented requirements to experiences that can scale.",
     "year": "/PORTFOLIO '26",
     "cubeBadge": "RL·26",
     "email": "ralfhleo@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/ralfhleo/",
+    "linkedin": "https://www.linkedin.com/in/ralph-leo-44b052b5/",
     "location": "Chennai, India",
     "experienceYears": "9+ Years",
     "showreelVideo": "/placeholders/sample-video.mp4"
   },
   "navigation": {
-    "name": "RALFH LEO",
+    "name": "RALPH LEO",
     "monogram": "RL",
     "links": [
       {
@@ -39,32 +39,32 @@
   },
   "about": {
     "tagline": "Designing clarity into complexity",
-    "statement": "I’m a Product Designer & Product Solutionist with 9+ years of experience turning complex business problems into clear, useful digital products.\\n\\nMy work spans enterprise UX, product strategy, information architecture and design systems — connecting user needs, business goals and scalable implementation.",
+    "statement": "I’m a product designer and solutionist focused on making complex systems easier to understand and use. Over 9+ years, I’ve worked across enterprise platforms, operational workflows and digital experiences—connecting user needs with business priorities.\\n\\nI look beyond individual screens to understand the system around them: the people, decisions, information and constraints that shape a product. From defining information architecture to building scalable design systems, I help turn ambiguity into purposeful, usable experiences.",
     "pillars": [
       {
         "step": "01 · Product thinking",
-        "title": "From ambiguity to clarity",
-        "description": "Framing complex business needs, mapping workflows and translating operational challenges into intuitive product experiences."
+        "title": "Make the complex make sense",
+        "description": "Understand the problem behind the brief, map real workflows and translate business constraints into clear product experiences."
       },
       {
         "step": "02 · Systems thinking",
-        "title": "Design that scales",
-        "description": "Building shared foundations, token architecture and reusable patterns for connected enterprise products."
+        "title": "Build beyond the screen",
+        "description": "Shape information architecture, shared foundations and reusable patterns that create consistency across connected products."
       },
       {
         "step": "03 · Design leadership",
-        "title": "Helping teams do their best work",
-        "description": "Mentoring designers, coordinating delivery and strengthening quality through collaboration, reviews and clear design direction."
+        "title": "Help teams deliver better work",
+        "description": "Mentor designers, coordinate priorities, lead design reviews and align stakeholders around a clear design direction."
       }
     ],
     "metrics": [
       {
         "value": "9+",
-        "label": "Years in Design"
+        "label": "Years of Experience"
       },
       {
         "value": "15+",
-        "label": "Connected PIS Tools"
+        "label": "Connected Product Tools"
       },
       {
         "value": "5–6",
@@ -99,113 +99,72 @@
     }
   ],
   "clients": {
-    "tagline": "My clients & collaborations",
-    "headline": "From mobility and healthcare to finance and retail, I’ve worked with teams at —",
-    "logos": [
-      {
-        "name": "Royal Enfield",
-        "src": "https://framerusercontent.com/images/MHPRyvRv1RoTaKYh7LmtCsLVa8Y.png"
-      },
-      {
-        "name": "Hero Motocorp",
-        "src": "https://framerusercontent.com/images/bCdOU2ec9qF5gPXH5QzbG1MbU.png"
-      },
-      {
-        "name": "Astra Tech",
-        "src": "https://framerusercontent.com/images/CKrZXJFpJvNWFQXgM3idIyxGs.png"
-      },
-      {
-        "name": "Fleet Corp",
-        "src": "https://framerusercontent.com/images/wUdyFLfohvj601L21mkMZ5s.png"
-      },
-      {
-        "name": "HealthOne",
-        "src": "https://framerusercontent.com/images/AHjs1xvFieRBJEP6cGQ5DD9bc0.png"
-      },
-      {
-        "name": "Mobility Lab",
-        "src": "https://framerusercontent.com/images/wndnSZWij5ZoDG9zWq2FES7wM.png"
-      },
-      {
-        "name": "Retail Hub",
-        "src": "https://framerusercontent.com/images/uXaPhcvG7hScdBS5Fm69OtyGI3A.png"
-      },
-      {
-        "name": "SaaS Matrix",
-        "src": "https://framerusercontent.com/images/70WCkl1Si4o8QGXxeAy1kHc8utk.png"
-      },
-      {
-        "name": "Onething Design",
-        "src": "https://framerusercontent.com/images/9L06rCoVWr4NtZdYenqhFselpc.png"
-      },
-      {
-        "name": "Design Collective",
-        "src": "https://framerusercontent.com/images/4Jv1KFBO3p79TKg6IjupncYkyI8.png"
-      }
-    ]
+    "tagline": "Selected collaborations",
+    "headline": "Designing digital experiences across enterprise, operations and customer-facing products.",
+    "logos": []
   },
   "featuredProjects": [
     {
       "id": "pis-design-system",
       "title": "Policy Intelligence Suite — Design System",
       "year": "2026",
-      "tagline": "A unified design language for 15+ interconnected enterprise tools",
+      "tagline": "Creating one scalable design language for a connected enterprise ecosystem",
       "video": "/placeholders/sample-video.mp4",
       "poster": "/placeholders/project-1-poster.jpg",
-      "category": "Design Systems · Enterprise SaaS",
+      "category": "Product Strategy · Design Systems · Enterprise SaaS",
       "client": "Policy Intelligence Suite",
-      "role": "Product Design · Design System Strategy",
-      "duration": "Ongoing",
-      "summary": "Building a unified, extensible design system for a suite of 15+ interconnected policy and trade intelligence tools. The work brings shared foundations, semantic tokens, reusable components and governance into one coherent product ecosystem.",
-      "challenge": "The suite includes multiple tools created as separate proof-of-concepts, resulting in inconsistent patterns, duplicated decisions and a fragmented experience. The system needs to scale across products without becoming specific to any single tool.",
-      "solution": "Establishing shared foundations, a primitive-to-semantic token architecture and an atomic component model. The system is being shaped around accessibility, developer implementation, Figma Make compatibility and governed product-specific extensions.",
+      "role": "Product Design · Design System Strategy · Team Alignment",
+      "duration": "Ongoing · System production",
+      "summary": "Leading the design-system direction for the Policy Intelligence Suite, an ecosystem of 15+ interconnected policy and trade intelligence tools. The initiative establishes shared foundations, a clear token architecture and reusable interface patterns so individual products can evolve without fragmenting the overall experience.",
+      "challenge": "The suite grew through multiple product concepts and parallel workstreams. Patterns, foundations and interface decisions were not consistently shared, making it harder to create a coherent experience or scale design and implementation across tools. The challenge was to move beyond a single-product UI kit and define a system that could support the wider ecosystem.",
+      "solution": "Auditing existing product experiences and design assets, then shaping a unified system around approved atomic structure, primitive and semantic tokens, shared foundations, reusable components and practical documentation. The architecture is being designed for accessibility, developer handoff, Figma Make workflows and governed product-specific extensions.",
       "features": [
-        "Unified foundations and semantic design tokens",
+        "Shared foundations and semantic design tokens",
         "Atomic component architecture and reusable patterns",
-        "Scalable system across 15+ interconnected tools",
-        "Documentation, governance and Figma Make compatibility"
+        "A unified system designed to scale across 15+ tools",
+        "Documentation, governance and Figma Make-aware workflows"
       ]
     },
     {
       "id": "cona-tac",
       "title": "CONA — Transport Access Control",
       "year": "Enterprise project",
-      "tagline": "Making vehicle entry and exit workflows more controlled and efficient",
+      "tagline": "Bringing clarity and control to high-traffic logistics operations",
       "video": "/placeholders/sample-video.mp4",
       "poster": "/placeholders/project-2-poster.jpg",
-      "category": "Enterprise UX · Logistics",
+      "category": "Enterprise Product Design · Logistics",
       "client": "Coca-Cola Bottling Company",
-      "role": "UX & Interaction Design",
+      "role": "UX Design · Interaction Design · Workflow Design",
       "duration": "Enterprise initiative",
-      "summary": "A digital gatekeeping solution that supports vehicle entry and exit through QR-based verification, operational dashboards and role-specific workflows.",
-      "challenge": "Gate operations involve multiple roles and handoffs. Drivers, gate checkers, S&R clerks and administrators need a clear, reliable way to verify vehicles and manage movement through the facility.",
-      "solution": "Designing role-based workflows and dashboards for Truck Drivers, Gate Checkers, S&R Clerks, Admins and Super Admins, with QR verification supporting the vehicle check-in and check-out process.",
+      "summary": "A digital Transport Access Control solution for Coca-Cola bottling operations. It supports vehicle movement through QR-based verification, operational dashboards and role-specific workflows for the people managing entry and exit at facility gates.",
+      "challenge": "Vehicle entry and exit depends on several people, checks and handoffs. When information is fragmented or verification is unclear, gate teams have a harder time coordinating vehicle movement and maintaining a reliable operational record.",
+      "solution": "Designed role-specific experiences for truck drivers, gate checkers, S&R clerks, administrators and super administrators. QR-based verification and operational views help teams complete check-in and check-out tasks with clearer status and accountability.",
       "features": [
         "QR-based vehicle entry and exit verification",
-        "Role-based workflows for five operational personas",
-        "Operational dashboards for gate activities",
-        "Clearer handoffs across logistics operations"
+        "Workflows tailored to five operational roles",
+        "Operational views for gate activities and vehicle status",
+        "Clearer handoffs across the gate-management process"
       ]
     },
     {
       "id": "trade-intelligence-platform",
       "title": "Trade Intelligence Platform",
       "year": "2026",
-      "tagline": "Structuring complex policy and trade information into usable workflows",
+      "tagline": "Making dense trade and policy information easier to navigate",
       "video": "/placeholders/sample-video.mp4",
       "poster": "/placeholders/project-3-poster.jpg",
-      "category": "Enterprise UX · Information Architecture",
+      "category": "Product Design · Information Architecture · Enterprise UX",
       "client": "Policy Intelligence Suite",
       "role": "Product Design · Information Architecture",
       "duration": "Product initiative",
-      "summary": "A data- and workflow-heavy platform within the Policy Intelligence Suite. The work focuses on structuring complex information, improving navigation and creating a coherent experience across multiple tools.",
-      "challenge": "Users need to move through dense policy and trade information without losing context. The platform must support multiple tools while remaining consistent with the wider product suite.",
-      "solution": "Shaping information architecture, navigation and reusable interface patterns as part of a broader product experience and shared design-system direction.",
+      "summary": "A data- and workflow-heavy product within the Policy Intelligence Suite. The design work focuses on organizing complex trade and policy information, clarifying navigation and creating patterns that fit into a larger family of connected tools.",
+      "challenge": "Users need to interpret dense information and move between related tools without losing context. The product experience must make complex content approachable while aligning with the wider suite rather than becoming another isolated interface.",
+      "solution": "Shaped the product experience through information architecture, navigation and workflow structuring, using the platform as a proving ground for patterns that can contribute to the wider Policy Intelligence Suite.",
       "features": [
-        "Information architecture for connected tools",
-        "Navigation and workflow structuring",
+        "Information architecture for complex content and workflows",
+        "Navigation that supports connected tools and tasks",
         "Reusable patterns aligned to shared foundations",
-        "Product experience designed for suite-level consistency"
+        "Product decisions considered at suite level"
       ]
     }
   ],
@@ -221,8 +180,8 @@
         "type": "Innovation Pilot",
         "isLive": false,
         "image": "/placeholders/archive-1.jpg",
-        "description": "A reusable quality-control toolkit concept for reviewing brand, content and accessibility consistency across creative outputs.",
-        "details": "A lightweight internal pilot concept with structured checks and a simple issue-tracking format, designed to work within existing tools and workflows.",
+        "description": "An internal innovation pilot exploring a repeatable way to review brand, content and accessibility quality across creative outputs.",
+        "details": "A lightweight toolkit concept built around structured checks and a simple issue-tracking format, designed to fit existing tools and workflows. This is a pilot concept, not a deployed product.",
         "tags": [
           "Innovation",
           "Quality Systems",
@@ -237,8 +196,8 @@
         "type": "Research Dashboard",
         "isLive": false,
         "image": "/placeholders/archive-2.jpg",
-        "description": "A research dashboard designed to help users navigate and interpret structured information.",
-        "details": "Selected work from a broader portfolio of enterprise and research-focused digital experiences.",
+        "description": "A research dashboard focused on making structured information easier to explore and interpret.",
+        "details": "Selected enterprise dashboard work. The case study can be expanded with the original audience, research approach, key workflows and validated outcomes.",
         "tags": [
           "Dashboard UX",
           "Information Design",
@@ -253,8 +212,8 @@
         "type": "Microsite",
         "isLive": false,
         "image": "/placeholders/archive-3.jpg",
-        "description": "A digital microsite supporting the communication of payments research and insights.",
-        "details": "A content-led digital experience focused on presenting research in a clear and accessible format.",
+        "description": "A content-led microsite for communicating payments research and insights.",
+        "details": "Selected digital experience work focused on information hierarchy, content presentation and visual clarity.",
         "tags": [
           "Content Design",
           "Digital Experience",
@@ -269,8 +228,8 @@
         "type": "Workflow Tool",
         "isLive": false,
         "image": "/placeholders/archive-4.jpg",
-        "description": "A workflow-focused tool supporting fleet registration activities.",
-        "details": "Enterprise interaction design for structured operational workflows.",
+        "description": "An enterprise workflow experience supporting fleet registration tasks.",
+        "details": "Selected interaction-design work focused on making operational steps and information easier to complete and understand.",
         "tags": [
           "Enterprise UX",
           "Workflow Design",
@@ -285,8 +244,8 @@
         "type": "Website Redesign",
         "isLive": false,
         "image": "/placeholders/archive-5.jpg",
-        "description": "A website redesign focused on improving clarity, accessibility and the way information is presented.",
-        "details": "Selected experience from a broader range of digital design projects.",
+        "description": "A website redesign focused on clearer information and a more accessible content experience.",
+        "details": "Selected website experience work. Detailed accessibility decisions and outcomes should be added when project evidence is available.",
         "tags": [
           "Accessibility",
           "Information Architecture",
@@ -387,13 +346,13 @@
   "resume": {
     "header": {
       "title": "Curriculum Vitae",
-      "name": "RALFH LEO",
-      "role": "Product Designer & Product Solutionist",
-      "specialization": "Enterprise UX · Product Strategy · Design Systems",
+      "name": "RALPH LEO",
+      "role": "Lead Product Designer",
+      "specialization": "Enterprise UX · Product Thinking · Design Systems",
       "location": "Chennai, India",
       "email": "ralfhleo@gmail.com",
-      "linkedin": "linkedin.com/in/ralfhleo",
-      "linkedinUrl": "https://www.linkedin.com/in/ralfhleo/",
+      "linkedin": "linkedin.com/in/ralph-leo-44b052b5",
+      "linkedinUrl": "https://www.linkedin.com/in/ralph-leo-44b052b5/",
       "experience": "9+ Years"
     },
     "workExperience": [
@@ -401,29 +360,29 @@
         "role": "Senior Visual Designer",
         "company": "RR Donnelley (RRD)",
         "period": "Current",
-        "description": "Working across enterprise digital products and workflow-heavy experiences. Contributing to product design, information architecture, design-system strategy, quality reviews and cross-functional delivery. Currently shaping a unified design system for the Policy Intelligence Suite, spanning 15+ interconnected tools."
+        "description": "Working across enterprise digital products and workflow-heavy experiences, with responsibilities spanning product and interaction design, information architecture, design-system direction, design reviews and cross-functional delivery. Currently leading the design-system direction for the Policy Intelligence Suite, a connected ecosystem of 15+ tools. Alongside hands-on design, I mentor 5–6 designers, coordinate task allocation and workload, review design quality, and work with stakeholders to align priorities and direction."
       }
     ],
     "coreCompetencies": [
-      "Product Design",
+      "Product Design & Product Thinking",
       "Enterprise UX",
-      "Product Strategy",
+      "UX Strategy & Problem Framing",
       "Information Architecture",
-      "Design Systems",
-      "Design Tokens & Foundations",
-      "Interaction Design",
-      "Workflow Design",
-      "Accessibility",
-      "Design Quality & Governance",
-      "Mentoring & Design Collaboration",
-      "Stakeholder Alignment"
+      "Design Systems & Token Architecture",
+      "Interaction & Workflow Design",
+      "Design Direction & Quality Reviews",
+      "Accessibility & Inclusive Design",
+      "Design Leadership & Mentoring",
+      "Workload & Delivery Coordination",
+      "Stakeholder Collaboration",
+      "Cross-functional Communication"
     ],
     "toolsAndTech": [
       "Figma",
       "Figma Make",
       "FigJam",
-      "Design Tokens",
       "Prototyping",
+      "Design Tokens",
       "Interaction Design"
     ]
   },
@@ -448,10 +407,10 @@
         "id": "linkedin",
         "label": "LinkedIn",
         "type": "link",
-        "url": "https://www.linkedin.com/in/ralfhleo/"
+        "url": "https://www.linkedin.com/in/ralph-leo-44b052b5/"
       }
     ],
-    "copyright": "© 2026 RALFH LEO. All rights reserved."
+    "copyright": "© 2026 RALPH LEO. All rights reserved."
   },
   "showreelModal": {
     "title": "Design Showreel",
