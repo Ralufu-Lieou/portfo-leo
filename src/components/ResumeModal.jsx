@@ -25,14 +25,14 @@ export default function ResumeModal({ isOpen, onClose }) {
   };
 
   const header = RESUME_DATA?.header || {};
-  const name = header.name || PORTFOLIO_INFO?.name || "RALFH LEO";
+  const name = header.name || PORTFOLIO_INFO?.name || "RALPH LEO";
   const role = header.role || PORTFOLIO_INFO?.role || "PRODUCT DESIGNER";
   const specialization = header.specialization || "Digital Product Strategist";
   const location = header.location || PORTFOLIO_INFO?.location || "India";
   const email = header.email || PORTFOLIO_INFO?.email || "ralfhleo@gmail.com";
-  const linkedinDisplay = header.linkedin || "linkedin.com/in/ralfhleo";
+  const linkedinDisplay = header.linkedin || "linkedin.com/in/ralph-leo-44b052b5";
   const linkedinUrl = header.linkedinUrl || PORTFOLIO_INFO?.linkedin || "https://www.linkedin.com/in/ralfhleo/";
-  const experienceYears = header.experience || PORTFOLIO_INFO?.experienceYears || "2+ Years";
+  const experienceYears = header.experience || PORTFOLIO_INFO?.experienceYears || "9+ Years";
   const workExperience = RESUME_DATA?.workExperience || [];
   const coreCompetencies = RESUME_DATA?.coreCompetencies || [];
   const toolsAndTech = RESUME_DATA?.toolsAndTech || [];
@@ -72,7 +72,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             <div className="flex items-center gap-3">
               <button
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#A670FF] hover:text-black text-white text-xs font-medium transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#00A86B] hover:text-black text-white text-xs font-medium transition-colors cursor-pointer"
               >
                 <Download size={13} />
                 <span>Save / Print</span>
@@ -96,7 +96,7 @@ export default function ResumeModal({ isOpen, onClose }) {
               <h1 className="font-display font-bold text-3xl md:text-5xl text-white tracking-tight">
                 {name}
               </h1>
-              <p className="text-[#A670FF] text-lg font-normal mt-1">
+              <p className="text-[#00A86B] text-lg font-normal mt-1">
                 {role} · {specialization}
               </p>
               <div className="flex flex-wrap gap-4 text-xs font-mono text-white/60 mt-4">
@@ -118,7 +118,7 @@ export default function ResumeModal({ isOpen, onClose }) {
             {workExperience.length > 0 && (
               <div>
                 <div className="flex items-center gap-2 mb-6 text-sm font-mono uppercase tracking-wider text-white/50">
-                  <Briefcase size={16} className="text-[#A670FF]" />
+                  <Briefcase size={16} className="text-[#00A86B]" />
                   <span>Work Experience</span>
                 </div>
 
@@ -126,7 +126,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                   {workExperience.map((item, idx) => (
                     <div
                       key={idx}
-                      className={`border-l-2 ${idx === 0 ? 'border-[#A670FF]/50' : 'border-white/20'} pl-5 relative`}
+                      className={`border-l-2 ${idx === 0 ? 'border-[#00A86B]/50' : 'border-white/20'} pl-5 relative`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-1">
                         <h3 className="font-display font-semibold text-lg text-white">
@@ -134,7 +134,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                         </h3>
                         <span className="text-xs font-mono text-white/40">{item.period}</span>
                       </div>
-                      <div className={`text-xs font-mono ${idx === 0 ? 'text-[#A670FF]' : 'text-white/60'} mb-2`}>
+                      <div className={`text-xs font-mono ${idx === 0 ? 'text-[#00A86B]' : 'text-white/60'} mb-2`}>
                         {item.company}
                       </div>
                       <p className="text-sm text-white/70 font-light leading-relaxed">
@@ -175,7 +175,7 @@ export default function ResumeModal({ isOpen, onClose }) {
                     {toolsAndTech.map((t, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 rounded-md bg-[#A670FF]/10 border border-[#A670FF]/30 text-xs text-[#A670FF]"
+                        className="px-3 py-1 rounded-md bg-[#00A86B]/10 border border-[#00A86B]/30 text-xs text-[#00A86B]"
                       >
                         {t}
                       </span>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 /* ==========================================================================
@@ -7,20 +7,20 @@
    simply update the font family in --font-primary below!
    ========================================================================== */
 @theme {
-  --font-primary: 'Unbounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-primary: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-sans: var(--font-primary);
-  --font-display: var(--font-primary);
-  --font-accent: var(--font-primary);
+  --font-display: 'Unbounded', var(--font-primary);
+  --font-accent: 'Unbounded', var(--font-primary);
 }
 
 @layer base {
   :root {
     /* Primary font token: update here to propagate everywhere */
-    --font-primary: 'Unbounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-display: var(--font-primary);
-    --font-accent: var(--font-primary);
+    --font-primary: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Unbounded', var(--font-primary);
+    --font-accent: 'Unbounded', var(--font-primary);
 
-    --color-accent: #a670ff;
+    --color-accent: #007B50;
     --color-bg: #000000;
     --color-card: #0a0a0a;
     --color-border: rgba(255, 255, 255, 0.1);
@@ -28,7 +28,7 @@
     /* Dynamic theme properties — driven by framer-motion scroll in App.jsx */
     --theme-bg: #000000;
     --theme-text: #ffffff;
-    --theme-accent: #a670ff;
+    --theme-accent: #007B50;
     --theme-border: rgba(255, 255, 255, 0.1);
   }
 
@@ -285,4 +285,52 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #404040;
+}
+
+/* Ralph Leo portfolio visual system — editorial emerald */
+@layer base {
+  :root {
+    --color-accent: #007B50;
+    --color-accent-strong: #00A86B;
+    --color-bg: #070B09;
+    --color-card: #101713;
+    --color-border: rgba(255,255,255,.12);
+  }
+  html { font-family: 'Geist', sans-serif; }
+  body { letter-spacing: -0.012em; }
+  ::selection { background: #007B50; color: #fff; }
+}
+.font-display, h1, h2, h3, h4 { font-family: 'Unbounded', 'Geist', sans-serif; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #00A86B; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+
+/* Recruiter-focused editorial portfolio */
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+body { background: #080d0a; }
+.portfolio-shell { font-family: 'Geist', sans-serif; }
+.display-heading { font-family: 'Unbounded', 'Geist', sans-serif; font-weight: 500; letter-spacing: -.055em; }
+.hero-section { isolation: isolate; background: radial-gradient(ellipse at 76% 38%, rgba(0,123,80,.19), transparent 42%), #080d0a; }
+.hero-glow { background: radial-gradient(ellipse at 75% 60%, rgba(28,120,83,.16), transparent 55%), linear-gradient(110deg, transparent 45%, rgba(255,255,255,.018)); }
+.hero-grid { background-image: linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 92%); }
+.hero-side-card { filter: drop-shadow(0 30px 80px rgba(0,0,0,.24)); }
+.project-visual { background: radial-gradient(ellipse at 50% 0%, rgba(43,129,93,.28), transparent 58%), #111a15; color: white; }
+.project-visual-grid { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 28px 28px; }
+.project-card { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s, border-color .3s; }
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(11,35,23,.10); border-color: rgba(15,100,64,.24); }
+.archive-card { transition: transform .35s cubic-bezier(.22,1,.36,1), background .3s, border-color .3s; }
+.archive-card:hover { transform: translateY(-3px); }
+.site-header button, .site-header a, button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #34d399; outline-offset: 4px; }
+@media (max-width: 640px) {
+  .hero-section { min-height: auto; padding-top: 142px; padding-bottom: 100px; }
+  .hero-side-card { margin-top: 10px; }
+  .section-light { padding-top: 76px; padding-bottom: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

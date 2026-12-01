@@ -72,7 +72,7 @@ function StickyOverlapProjectCard({
           {/* Left Column: Index, Category & Big Title */}
           <div className="flex-1 w-full lg:max-w-[380px] xl:max-w-[440px] text-left self-center">
             <div className="flex items-center gap-3 mb-3 md:mb-4">
-              <span className="font-mono text-xs md:text-sm text-[#A670FF] font-semibold tracking-widest uppercase">
+              <span className="font-mono text-xs md:text-sm text-[#00A86B] font-semibold tracking-widest uppercase">
                 0{index + 1} / 0{total}
               </span>
               {project.category && (
@@ -99,7 +99,7 @@ function StickyOverlapProjectCard({
           {/* Center Column: 4:3 Video Card (stays sticky in center while clip wipes through) */}
           <div
             onClick={() => onSelectProject(project)}
-            className="group relative flex-1 w-full max-w-[480px] xl:max-w-[540px] aspect-[4/3] rounded-2xl md:rounded-3xl overflow-hidden bg-neutral-950 border border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.85)] cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-[#A670FF]/60 hover:shadow-[0_0_40px_rgba(166,112,255,0.3)] self-center"
+            className="group relative flex-1 w-full max-w-[480px] xl:max-w-[540px] aspect-[4/3] rounded-2xl md:rounded-3xl overflow-hidden bg-neutral-950 border border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.85)] cursor-pointer transition-all duration-300 hover:scale-[1.02] hover:border-[#00A86B]/60 hover:shadow-[0_0_40px_rgba(0,168,107,0.3)] self-center"
           >
             <video
               src={project.video}
@@ -114,7 +114,7 @@ function StickyOverlapProjectCard({
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-300 pointer-events-none" />
 
-            <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 px-4 py-2 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 group-hover:bg-[#A670FF] group-hover:text-black group-hover:border-[#A670FF] group-hover:shadow-[0_0_20px_rgba(166,112,255,0.6)]">
+            <div className="absolute bottom-4 right-4 md:bottom-6 md:right-6 px-4 py-2 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 group-hover:bg-[#00A86B] group-hover:text-black group-hover:border-[#00A86B] group-hover:shadow-[0_0_20px_rgba(0,168,107,0.6)]">
               <span>View Case Study</span>
               <ArrowUpRight size={14} />
             </div>
@@ -133,7 +133,7 @@ function StickyOverlapProjectCard({
 
             <button
               onClick={() => onSelectProject(project)}
-              className="mt-0 lg:mt-5 px-4 py-2 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-[#A670FF] hover:bg-[#A670FF]/15 text-xs font-mono transition-all flex items-center gap-2 cursor-pointer"
+              className="mt-0 lg:mt-5 px-4 py-2 rounded-full border border-white/20 text-white/80 hover:text-white hover:border-[#00A86B] hover:bg-[#00A86B]/15 text-xs font-mono transition-all flex items-center gap-2 cursor-pointer"
             >
               <span>Explore</span>
               <ArrowUpRight size={13} />
@@ -212,7 +212,7 @@ export default function FeaturedProjects({ onSelectProject }) {
                   aria-label={`Jump to project 0${idx + 1}`}
                 >
                   <span className={`h-1.5 rounded-full transition-all duration-300 ${
-                    activeGlobalIndex === idx ? 'w-6 bg-[#A670FF]' : 'w-1.5 bg-white/40 group-hover:bg-white/70'
+                    activeGlobalIndex === idx ? 'w-6 bg-[#00A86B]' : 'w-1.5 bg-white/40 group-hover:bg-white/70'
                   }`} />
                   <span className="font-mono text-xs hidden sm:inline-block">
                     0{idx + 1}

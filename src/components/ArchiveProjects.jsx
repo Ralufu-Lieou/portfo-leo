@@ -32,7 +32,7 @@ export default function ArchiveProjects({ onSelectProject }) {
           initial={{ opacity: 0, y: 10 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-[#A670FF] text-base md:text-xl font-medium tracking-tight mb-2"
+          className="text-[#00A86B] text-base md:text-xl font-medium tracking-tight mb-2"
         >
           {tagline}
         </motion.p>
@@ -41,7 +41,7 @@ export default function ArchiveProjects({ onSelectProject }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="font-display font-medium text-3xl sm:text-4xl md:text-[38px] text-[#EEEEEE] tracking-tight"
+          className="font-display font-medium text-3xl sm:text-4xl md:text-[38px] text-[#F1F5F2] tracking-tight"
         >
           {headline}
         </motion.h2>
@@ -76,7 +76,7 @@ export default function ArchiveProjects({ onSelectProject }) {
                 <span className="font-mono text-xs md:text-sm text-neutral-400 tracking-wider">
                   {item.num}
                 </span>
-                <h3 className="font-display text-xl sm:text-2xl md:text-[26px] font-normal text-[#EEEEEE] group-hover:text-white group-hover:translate-x-2 transition-all duration-300">
+                <h3 className="font-display text-xl sm:text-2xl md:text-[26px] font-normal text-[#F1F5F2] group-hover:text-white group-hover:translate-x-2 transition-all duration-300">
                   {item.title}
                 </h3>
                 {item.isLive && (
@@ -121,13 +121,13 @@ export default function ArchiveProjects({ onSelectProject }) {
 
               {/* Right Column: Year, Tag & Arrow */}
               <div className="flex items-center gap-6 mt-3 md:mt-0 pl-8 md:pl-0 z-10 flex-shrink-0">
-                <span className="text-[#EEEEEE]/80 text-sm md:text-base font-light">
+                <span className="text-[#F1F5F2]/80 text-sm md:text-base font-light">
                   {item.year}
                 </span>
                 <span className="text-white/60 text-xs md:text-sm font-light hidden sm:inline-block">
                   /{item.type}
                 </span>
-                <span className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 group-hover:border-[#A670FF] group-hover:bg-[#A670FF] group-hover:text-black transition-all duration-300">
+                <span className="w-8 h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 group-hover:border-[#00A86B] group-hover:bg-[#00A86B] group-hover:text-black transition-all duration-300">
                   <ArrowUpRight size={15} />
                 </span>
               </div>
