@@ -122,7 +122,7 @@ export default function App() {
   const accentColor = useTransform(
     scrollYProgress,
     [0, 0.04, 0.22, 0.78, 0.96, 1],
-    ['#A670FF', '#A670FF', '#7C3AED', '#7C3AED', '#A670FF', '#A670FF']
+    ['#00A86B', '#00A86B', '#007B50', '#007B50', '#00A86B', '#00A86B']
   );
 
   // Border color adapts
@@ -157,7 +157,7 @@ export default function App() {
 
   return (
     <motion.div
-      className="min-h-screen relative selection:bg-[#A670FF] selection:text-black font-sans"
+      className="min-h-screen relative selection:bg-[#00A86B] selection:text-black font-sans"
       style={{
         backgroundColor: bgColor,
         color: textColor,
