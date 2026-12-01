@@ -191,6 +191,7 @@ export default function App() {
         <ArchiveProjects onSelectProject={(p) => setSelectedProject(p)} />
 
         {/* Section 6: Out of Office / 300vh Pinned Card Scatter Explosion */}
+        <DesignLeadership />
         <OutOfOffice />
       </main>
 
