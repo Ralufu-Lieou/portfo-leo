@@ -4,7 +4,6 @@ import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import CubeSection from './components/CubeSection';
-import ClientsScrollSection from './components/ClientsScrollSection';
 import FeaturedProjects from './components/FeaturedProjects';
 import ArchiveProjects from './components/ArchiveProjects';
 import OutOfOffice from './components/OutOfOffice';
@@ -181,16 +180,13 @@ export default function App() {
         {/* Section 2: Cube Section (Left Sticky Cube with NO mouse interaction + Right Content Only) */}
         <CubeSection ref={aboutSectionRef} />
 
-        {/* Section 3: Logos Section (Horizontal Scroll respectively with Page Scroll after Cube Section) */}
-        <ClientsScrollSection />
-
-        {/* Section 4: Flagship Video Projects */}
+        {/* Featured case studies */}
         <FeaturedProjects onSelectProject={(p) => setSelectedProject(p)} />
 
-        {/* Section 5: Archive & Personal Projects with Magnetic Cursor Preview */}
+        {/* Additional selected work */}
         <ArchiveProjects onSelectProject={(p) => setSelectedProject(p)} />
 
-        {/* Section 6: Out of Office / 300vh Pinned Card Scatter Explosion */}
+        {/* Leadership and personal perspective */}
         <DesignLeadership />
         <OutOfOffice />
       </main>
