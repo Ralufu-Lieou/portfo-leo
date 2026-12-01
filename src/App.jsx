@@ -29,14 +29,7 @@ function CaseStudyDialog({ project, onClose }) {
 }
 
 function IntroScreen({ entering, onEnter }) {
-  const moveCanvas = event => {
-    if (event.pointerType === 'touch') return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty('--mx', (((event.clientX-rect.left)/rect.width-.5)*2).toFixed(3));
-    event.currentTarget.style.setProperty('--my', (((event.clientY-rect.top)/rect.height-.5)*2).toFixed(3));
-  };
-  const resetCanvas = event => { event.currentTarget.style.setProperty('--mx','0'); event.currentTarget.style.setProperty('--my','0'); };
-  return <section className={entering ? 'entry-screen is-entering' : 'entry-screen'} onPointerMove={moveCanvas} onPointerLeave={resetCanvas}>
+  return <section className={entering ? 'entry-screen is-entering' : 'entry-screen'}>
     <div className="entry-paper"/>
     <svg className="entry-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Painterly landscape with a tree, orange sun, distant mountains and teal brushstrokes">
       <defs>
