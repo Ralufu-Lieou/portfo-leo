@@ -47,7 +47,7 @@ export default function CaseStudyModal({ project, onClose }) {
           {/* Top Bar */}
           <div className="flex-shrink-0 flex items-center justify-between px-6 py-4 border-b border-white/10 bg-neutral-900/80 sticky top-0 z-20 backdrop-blur-md">
             <div className="flex items-center gap-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#A670FF]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#00A86B]" />
               <span className="text-xs uppercase font-mono tracking-wider text-white/60">
                 {project.category || project.type}
               </span>
@@ -75,7 +75,7 @@ export default function CaseStudyModal({ project, onClose }) {
                 {project.title}
               </h2>
               {project.tagline && (
-                <p className="text-lg md:text-xl text-[#A670FF] mt-2 font-light">
+                <p className="text-lg md:text-xl text-[#00A86B] mt-2 font-light">
                   {project.tagline}
                 </p>
               )}
@@ -110,7 +110,7 @@ export default function CaseStudyModal({ project, onClose }) {
                     key={idx}
                     className="p-5 rounded-xl bg-white/[0.03] border border-white/10 flex flex-col"
                   >
-                    <span className="font-display font-bold text-2xl md:text-3xl text-[#A670FF]">
+                    <span className="font-display font-bold text-2xl md:text-3xl text-[#00A86B]">
                       {m.value}
                     </span>
                     <span className="text-xs md:text-sm text-white/60 font-light mt-1">
@@ -132,7 +132,7 @@ export default function CaseStudyModal({ project, onClose }) {
                 </p>
               </div>
               <div>
-                <h4 className="text-sm font-mono uppercase tracking-wider text-[#A670FF] mb-3">
+                <h4 className="text-sm font-mono uppercase tracking-wider text-[#00A86B] mb-3">
                   The Design Solution
                 </h4>
                 <p className="text-sm md:text-base text-white/70">
@@ -150,7 +150,7 @@ export default function CaseStudyModal({ project, onClose }) {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {project.features.map((feature, fIdx) => (
                     <div key={fIdx} className="flex items-center gap-3 text-sm text-white/80 font-light">
-                      <CheckCircle2 size={16} className="text-[#A670FF] flex-shrink-0" />
+                      <CheckCircle2 size={16} className="text-[#00A86B] flex-shrink-0" />
                       <span>{feature}</span>
                     </div>
                   ))}
