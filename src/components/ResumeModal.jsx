@@ -25,14 +25,14 @@ export default function ResumeModal({ isOpen, onClose }) {
   };
 
   const header = RESUME_DATA?.header || {};
-  const name = header.name || PORTFOLIO_INFO?.name || "RALFH LEO";
+  const name = header.name || PORTFOLIO_INFO?.name || "RALPH LEO";
   const role = header.role || PORTFOLIO_INFO?.role || "PRODUCT DESIGNER";
   const specialization = header.specialization || "Digital Product Strategist";
   const location = header.location || PORTFOLIO_INFO?.location || "India";
   const email = header.email || PORTFOLIO_INFO?.email || "ralfhleo@gmail.com";
-  const linkedinDisplay = header.linkedin || "linkedin.com/in/ralfhleo";
+  const linkedinDisplay = header.linkedin || "linkedin.com/in/ralph-leo-44b052b5";
   const linkedinUrl = header.linkedinUrl || PORTFOLIO_INFO?.linkedin || "https://www.linkedin.com/in/ralfhleo/";
-  const experienceYears = header.experience || PORTFOLIO_INFO?.experienceYears || "2+ Years";
+  const experienceYears = header.experience || PORTFOLIO_INFO?.experienceYears || "9+ Years";
   const workExperience = RESUME_DATA?.workExperience || [];
   const coreCompetencies = RESUME_DATA?.coreCompetencies || [];
   const toolsAndTech = RESUME_DATA?.toolsAndTech || [];
