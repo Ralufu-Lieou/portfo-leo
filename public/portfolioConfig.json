@@ -1,22 +1,22 @@
 {
   "metadata": {
-    "title": "RALFH LEO — Product Designer / Portfolio '26",
-    "description": "Portfolio of RALFH LEO, Product Designer with 2+ years of experience across automotive, SaaS and consumer platforms. Transforming complex systems into effortless digital products.",
+    "title": "Ralph Leo — Lead Product Designer & Product Solutionist",
+    "description": "Ralph Leo is a Product Designer & Product Solutionist with 9+ years of experience shaping enterprise products, complex workflows and scalable design systems.",
     "fontFamily": "Unbounded",
-    "googleFontUrl": "https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&display=swap"
+    "googleFontUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
   },
   "personal": {
     "name": "RALFH LEO",
     "initials": "RL",
-    "role": "PRODUCT DESIGNER",
-    "experienceTag": "(Currently at RRD Design)",
-    "bio": "with 2+ years of experience across automotive, SaaS and consumer platforms. Currently exploring AI powered design process in building 0 to 1 products used by thousands.",
+    "role": "LEAD PRODUCT DESIGNER",
+    "experienceTag": "(Senior Visual Designer · RR Donnelley)",
+    "bio": "Product Designer & Product Solutionist with 9+ years of experience shaping enterprise products and workflow-heavy systems. I translate ambiguous business requirements into clear, scalable product experiences.",
     "year": "/PORTFOLIO '26",
     "cubeBadge": "RL·26",
     "email": "ralfhleo@gmail.com",
     "linkedin": "https://www.linkedin.com/in/ralfhleo/",
-    "location": "India",
-    "experienceYears": "2+ Years",
+    "location": "Chennai, India",
+    "experienceYears": "9+ Years",
     "showreelVideo": "/placeholders/sample-video.mp4"
   },
   "navigation": {
@@ -38,42 +38,42 @@
     ]
   },
   "about": {
-    "tagline": "Hey, I'm Ralph",
-    "statement": "A design strategist working on digital products that turn complexity into clarity, purpose and a little more human.\n\nAligning design decisions with the business goals to drive engagement.",
+    "tagline": "Designing clarity into complexity",
+    "statement": "I’m a Product Designer & Product Solutionist with 9+ years of experience turning complex business problems into clear, useful digital products.\\n\\nMy work spans enterprise UX, product strategy, information architecture and design systems — connecting user needs, business goals and scalable implementation.",
     "pillars": [
       {
-        "step": "01 · Systems",
-        "title": "0 → 1 Architecture",
-        "description": "Transforming ambiguous problem spaces into validated user flows, scalable design tokens, and production systems."
+        "step": "01 · Product thinking",
+        "title": "From ambiguity to clarity",
+        "description": "Framing complex business needs, mapping workflows and translating operational challenges into intuitive product experiences."
       },
       {
-        "step": "02 · Mission Critical",
-        "title": "Automotive & SaaS",
-        "description": "Designing low-cognitive-load cockpits, telematics platforms, and complex enterprise data workflows."
+        "step": "02 · Systems thinking",
+        "title": "Design that scales",
+        "description": "Building shared foundations, token architecture and reusable patterns for connected enterprise products."
       },
       {
-        "step": "03 · Craft & AI",
-        "title": "Intelligent Velocity",
-        "description": "Leveraging AI-assisted prototyping and tactile micro-interactions to build responsive, lovable web apps."
+        "step": "03 · Design leadership",
+        "title": "Helping teams do their best work",
+        "description": "Mentoring designers, coordinating delivery and strengthening quality through collaboration, reviews and clear design direction."
       }
     ],
     "metrics": [
       {
-        "value": "2+",
-        "label": "Years Experience"
+        "value": "9+",
+        "label": "Years in Design"
       },
       {
-        "value": "12+",
-        "label": "Shipped Products"
+        "value": "15+",
+        "label": "Connected PIS Tools"
       },
       {
-        "value": "100k+",
-        "label": "Active Users"
+        "value": "5–6",
+        "label": "Designers Mentored"
       }
     ],
     "availability": {
-      "show": true,
-      "text": "Available for selective advisory"
+      "show": false,
+      "text": ""
     }
   },
   "cubeImages": [
@@ -146,193 +146,151 @@
   },
   "featuredProjects": [
     {
-      "id": "fleet-management",
-      "title": "Fleet Management System",
-      "year": "2025",
-      "tagline": "Intelligent Telematics & Fleet Monitoring Platform",
+      "id": "pis-design-system",
+      "title": "Policy Intelligence Suite — Design System",
+      "year": "2026",
+      "tagline": "A unified design language for 15+ interconnected enterprise tools",
       "video": "/placeholders/sample-video.mp4",
       "poster": "/placeholders/project-1-poster.jpg",
-      "category": "Automotive SaaS",
-      "client": "Global Logistics Leader",
-      "role": "Lead Product Designer",
-      "duration": "6 Months",
-      "summary": "A unified enterprise platform delivering real-time vehicle telematics, route optimization algorithms, predictive maintenance warnings, and driver health analytics across 10,000+ active fleet vehicles.",
-      "challenge": "Dispatch managers were juggling five disparate legacy interfaces with slow refresh rates, high cognitive load, and delayed emergency response times.",
-      "solution": "Designed a clean, dark-mode cockpit with hierarchical information density, real-time map clustering, and single-click driver dispatch workflows that reduced reaction times by 42%.",
-      "metrics": [
-        {
-          "label": "Fleet Vehicles Monitored",
-          "value": "10,000+"
-        },
-        {
-          "label": "Dispatch Response Time",
-          "value": "-42%"
-        },
-        {
-          "label": "Telemetry Ingestion Rate",
-          "value": "1.2M/sec"
-        }
-      ],
+      "category": "Design Systems · Enterprise SaaS",
+      "client": "Policy Intelligence Suite",
+      "role": "Product Design · Design System Strategy",
+      "duration": "Ongoing",
+      "summary": "Building a unified, extensible design system for a suite of 15+ interconnected policy and trade intelligence tools. The work brings shared foundations, semantic tokens, reusable components and governance into one coherent product ecosystem.",
+      "challenge": "The suite includes multiple tools created as separate proof-of-concepts, resulting in inconsistent patterns, duplicated decisions and a fragmented experience. The system needs to scale across products without becoming specific to any single tool.",
+      "solution": "Establishing shared foundations, a primitive-to-semantic token architecture and an atomic component model. The system is being shaped around accessibility, developer implementation, Figma Make compatibility and governed product-specific extensions.",
       "features": [
-        "Dynamic Route Optimization & Geofencing",
-        "Predictive Maintenance AI Diagnostic Cards",
-        "Driver Fatigue Detection & Real-time Alerts",
-        "Custom Enterprise Data Analytics Dashboard"
+        "Unified foundations and semantic design tokens",
+        "Atomic component architecture and reusable patterns",
+        "Scalable system across 15+ interconnected tools",
+        "Documentation, governance and Figma Make compatibility"
       ]
     },
     {
-      "id": "royal-enfield",
-      "title": "Royal Enfield’s Digital Ecosystem",
-      "year": "Live since 2025",
-      "tagline": "Connected Rider App & In-Cluster Companion Experience",
+      "id": "cona-tac",
+      "title": "CONA — Transport Access Control",
+      "year": "Enterprise project",
+      "tagline": "Making vehicle entry and exit workflows more controlled and efficient",
       "video": "/placeholders/sample-video.mp4",
       "poster": "/placeholders/project-2-poster.jpg",
-      "category": "Connected Mobility",
-      "client": "Royal Enfield",
-      "role": "Senior UI/UX Designer",
-      "duration": "8 Months",
-      "summary": "An end-to-end digital experience connecting the rider's motorcycle cluster with their mobile app, turn-by-turn navigation, ride metrics, and community ride events.",
-      "challenge": "Riders needed distraction-free navigation while cruising on highways, with high contrast visibility under direct sunlight and seamless Bluetooth LE auto-reconnect.",
-      "solution": "Engineered high-contrast, minimalist cluster HUD states combined with an intuitive companion app featuring offline topographic map routing and one-tap emergency SOS beaconing.",
-      "metrics": [
-        {
-          "label": "Active Riders Daily",
-          "value": "250K+"
-        },
-        {
-          "label": "App Store Rating",
-          "value": "4.8 ★"
-        },
-        {
-          "label": "Ride Miles Tracked",
-          "value": "45M+"
-        }
-      ],
+      "category": "Enterprise UX · Logistics",
+      "client": "Coca-Cola Bottling Company",
+      "role": "UX & Interaction Design",
+      "duration": "Enterprise initiative",
+      "summary": "A digital gatekeeping solution that supports vehicle entry and exit through QR-based verification, operational dashboards and role-specific workflows.",
+      "challenge": "Gate operations involve multiple roles and handoffs. Drivers, gate checkers, S&R clerks and administrators need a clear, reliable way to verify vehicles and manage movement through the facility.",
+      "solution": "Designing role-based workflows and dashboards for Truck Drivers, Gate Checkers, S&R Clerks, Admins and Super Admins, with QR verification supporting the vehicle check-in and check-out process.",
       "features": [
-        "Turn-by-Turn Head-Up Tripper Navigation",
-        "Tripmeter & Lean Angle Riding Telemetry",
-        "Community Ride Planner & Group Sync",
-        "Digital Service History & Roadside Assistance"
+        "QR-based vehicle entry and exit verification",
+        "Role-based workflows for five operational personas",
+        "Operational dashboards for gate activities",
+        "Clearer handoffs across logistics operations"
       ]
     },
     {
-      "id": "smart-switch",
-      "title": "Smart Switch Automation",
+      "id": "trade-intelligence-platform",
+      "title": "Trade Intelligence Platform",
       "year": "2026",
-      "tagline": "Next-Gen IoT Smart Home Touch Controller",
+      "tagline": "Structuring complex policy and trade information into usable workflows",
       "video": "/placeholders/sample-video.mp4",
       "poster": "/placeholders/project-3-poster.jpg",
-      "category": "Hardware & IoT Interface",
-      "client": "NextGen Automation",
-      "role": "Interaction & Product Designer",
-      "duration": "5 Months",
-      "summary": "A sleek embedded touch glass interface and companion mobile application enabling contextual ambient lighting, energy monitoring, and AI-scheduled device automation.",
-      "challenge": "Traditional smart switch controls are cluttered with complex menus, making physical micro-interactions slow and unintuitive for all age groups in a home.",
-      "solution": "Created haptic-feedback spatial micro-gestures and dynamic ambient lighting themes that adapt to the time of day, room occupancy, and energy conservation goals.",
-      "metrics": [
-        {
-          "label": "Energy Consumption",
-          "value": "-28%"
-        },
-        {
-          "label": "User Interaction Latency",
-          "value": "<15ms"
-        },
-        {
-          "label": "Setup Completion Rate",
-          "value": "98%"
-        }
-      ],
+      "category": "Enterprise UX · Information Architecture",
+      "client": "Policy Intelligence Suite",
+      "role": "Product Design · Information Architecture",
+      "duration": "Product initiative",
+      "summary": "A data- and workflow-heavy platform within the Policy Intelligence Suite. The work focuses on structuring complex information, improving navigation and creating a coherent experience across multiple tools.",
+      "challenge": "Users need to move through dense policy and trade information without losing context. The platform must support multiple tools while remaining consistent with the wider product suite.",
+      "solution": "Shaping information architecture, navigation and reusable interface patterns as part of a broader product experience and shared design-system direction.",
       "features": [
-        "Spatial Multi-Touch Glass Slider Controls",
-        "Context-Aware Circadian Lighting Routines",
-        "Real-time Wattage & Grid Cost Analysis",
-        "Matter & Apple HomeKit Universal Protocol"
+        "Information architecture for connected tools",
+        "Navigation and workflow structuring",
+        "Reusable patterns aligned to shared foundations",
+        "Product experience designed for suite-level consistency"
       ]
     }
   ],
   "archive": {
-    "tagline": "There’s more",
-    "headline": "Work work workk",
+    "tagline": "More selected work",
+    "headline": "A range of problems. One design practice.",
     "projects": [
       {
-        "id": "puzzleyou",
+        "id": "brand-qc",
         "num": "01",
-        "title": "PuzzleYou - Game Design",
-        "year": "2023",
-        "type": "Personal Project",
+        "title": "Brand QC Toolkit",
+        "year": "2026",
+        "type": "Innovation Pilot",
         "isLive": false,
         "image": "/placeholders/archive-1.jpg",
-        "description": "An engaging mobile puzzle game exploring spatial cognition, haptic feedback loops, and minimalist typography.",
-        "details": "Conducted research on cognitive psychology and tactile reward systems. Built interactive micro-animations with physics-based springs and custom SVG particle bursts.",
+        "description": "A reusable quality-control toolkit concept for reviewing brand, content and accessibility consistency across creative outputs.",
+        "details": "A lightweight internal pilot concept with structured checks and a simple issue-tracking format, designed to work within existing tools and workflows.",
         "tags": [
-          "Mobile UI",
-          "Game Mechanics",
-          "Design Systems"
+          "Innovation",
+          "Quality Systems",
+          "Accessibility"
         ]
       },
       {
-        "id": "elderly-infotainment",
+        "id": "gear-dashboard",
         "num": "02",
-        "title": "Elderly Ergonomic Infotainment Screen",
-        "year": "2023",
-        "type": "Personal Project",
+        "title": "GEAR Research Dashboard",
+        "year": "Enterprise project",
+        "type": "Research Dashboard",
         "isLive": false,
         "image": "/placeholders/archive-2.jpg",
-        "description": "Inclusive in-vehicle touchscreen interface designed for senior drivers with high contrast, oversized target areas, and voice-assisted confirmations.",
-        "details": "Designed according to WCAG AAA guidelines and SAE ergonomic automotive standards. Features ambient voice feedback, zero-depth menu hierarchies, and anti-glare typography.",
+        "description": "A research dashboard designed to help users navigate and interpret structured information.",
+        "details": "Selected work from a broader portfolio of enterprise and research-focused digital experiences.",
         "tags": [
-          "Accessibility",
-          "Automotive UI",
-          "HMI Design"
+          "Dashboard UX",
+          "Information Design",
+          "Research"
         ]
       },
       {
-        "id": "employee-wellbeing",
+        "id": "payments-research",
         "num": "03",
-        "title": "Employee Wellbeing IoT Application",
-        "year": "2024",
-        "type": "Personal Project",
+        "title": "Payments Research Microsite",
+        "year": "Client project",
+        "type": "Microsite",
         "isLive": false,
         "image": "/placeholders/archive-3.jpg",
-        "description": "Workplace ergonomic companion tracking posture, desk height, and screen time to promote healthy habits in corporate environments.",
-        "details": "Integrated Bluetooth desk sensor telemetry into a cheerful, non-intrusive desktop widget with gentle micro-break reminders and team posture challenges.",
+        "description": "A digital microsite supporting the communication of payments research and insights.",
+        "details": "A content-led digital experience focused on presenting research in a clear and accessible format.",
         "tags": [
-          "IoT Software",
-          "Ergonomics",
-          "Behavioral Design"
+          "Content Design",
+          "Digital Experience",
+          "Visual Design"
         ]
       },
       {
-        "id": "jsl-report",
+        "id": "fleet-registration",
         "num": "04",
-        "title": "JSL Annual Report '24",
-        "year": "2024",
-        "type": "Client Project",
-        "isLive": true,
+        "title": "Fleet Registration Tool",
+        "year": "Enterprise project",
+        "type": "Workflow Tool",
+        "isLive": false,
         "image": "/placeholders/archive-4.jpg",
-        "description": "An interactive, data-dense digital annual report featuring animated financial charts, ESG impact visualizers, and leadership letters.",
-        "details": "Crafted interactive scrollytelling experiences for stakeholder disclosure. Boosted average investor session duration from 1.5 minutes to 7.8 minutes.",
+        "description": "A workflow-focused tool supporting fleet registration activities.",
+        "details": "Enterprise interaction design for structured operational workflows.",
         "tags": [
-          "Data Visualization",
-          "Editorial UI",
-          "Creative Development"
+          "Enterprise UX",
+          "Workflow Design",
+          "Interaction Design"
         ]
       },
       {
-        "id": "motoverse-website",
+        "id": "autism-society",
         "num": "05",
-        "title": "Royal Enfield Motoverse Website",
-        "year": "2025",
-        "type": "Client Project",
-        "isLive": true,
+        "title": "Autism Society Website Redesign",
+        "year": "Selected project",
+        "type": "Website Redesign",
+        "isLive": false,
         "image": "/placeholders/archive-5.jpg",
-        "description": "Official festival website for Royal Enfield Motoverse, India's largest motorcycle culture and music festival held in Goa.",
-        "details": "Designed high-octane visual identity with 3D motorcycle customizers, artist schedule timelines, ticket checkout flows, and interactive festival venue maps.",
+        "description": "A website redesign focused on improving clarity, accessibility and the way information is presented.",
+        "details": "Selected experience from a broader range of digital design projects.",
         "tags": [
-          "Event Platform",
-          "3D Interactive",
-          "High Conversion"
+          "Accessibility",
+          "Information Architecture",
+          "Web Design"
         ]
       }
     ]
@@ -430,47 +388,43 @@
     "header": {
       "title": "Curriculum Vitae",
       "name": "RALFH LEO",
-      "role": "Product Designer",
-      "specialization": "Digital Product Strategist",
-      "location": "India",
+      "role": "Product Designer & Product Solutionist",
+      "specialization": "Enterprise UX · Product Strategy · Design Systems",
+      "location": "Chennai, India",
       "email": "ralfhleo@gmail.com",
       "linkedin": "linkedin.com/in/ralfhleo",
       "linkedinUrl": "https://www.linkedin.com/in/ralfhleo/",
-      "experience": "2+ Years"
+      "experience": "9+ Years"
     },
     "workExperience": [
       {
-        "role": "Product Designer",
-        "company": "Onething Design",
-        "period": "2024 — Present",
-        "description": "Spearheaded 0-to-1 design strategy and UI execution for key automotive, IoT, and enterprise clients. Partnered with engineering teams to deploy micro-interactions and scalable design systems for platforms serving 250,000+ active daily users."
-      },
-      {
-        "role": "UI/UX & Interaction Designer",
-        "company": "Digital Products & SaaS Studio",
-        "period": "2022 — 2024",
-        "description": "Designed user interfaces and interactive prototypes for SaaS analytics dashboards, telematics portals, and consumer applications. Conducted user testing and usability heuristic audits."
+        "role": "Senior Visual Designer",
+        "company": "RR Donnelley (RRD)",
+        "period": "Current",
+        "description": "Working across enterprise digital products and workflow-heavy experiences. Contributing to product design, information architecture, design-system strategy, quality reviews and cross-functional delivery. Currently shaping a unified design system for the Policy Intelligence Suite, spanning 15+ interconnected tools."
       }
     ],
     "coreCompetencies": [
       "Product Design",
-      "Design Strategy",
+      "Enterprise UX",
+      "Product Strategy",
+      "Information Architecture",
       "Design Systems",
-      "HMI & Automotive UX",
+      "Design Tokens & Foundations",
       "Interaction Design",
-      "User Research",
-      "AI-powered Workflows",
-      "Prototyping"
+      "Workflow Design",
+      "Accessibility",
+      "Design Quality & Governance",
+      "Mentoring & Design Collaboration",
+      "Stakeholder Alignment"
     ],
     "toolsAndTech": [
       "Figma",
-      "Framer",
-      "React",
-      "Tailwind CSS",
-      "GSAP",
-      "Framer Motion",
-      "Spline 3D",
-      "ProtoPie"
+      "Figma Make",
+      "FigJam",
+      "Design Tokens",
+      "Prototyping",
+      "Interaction Design"
     ]
   },
   "footer": {
