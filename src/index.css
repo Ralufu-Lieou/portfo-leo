@@ -16,9 +16,9 @@
 @layer base {
   :root {
     /* Primary font token: update here to propagate everywhere */
-    --font-primary: 'Unbounded', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-display: var(--font-primary);
-    --font-accent: var(--font-primary);
+    --font-primary: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Unbounded', var(--font-primary);
+    --font-accent: 'Unbounded', var(--font-primary);
 
     --color-accent: #007B50;
     --color-bg: #000000;
