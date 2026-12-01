@@ -379,7 +379,7 @@ html{scroll-behavior:smooth}
 .entry-content h1 span{color:#ed6827}
 .entry-content p{margin:24px 0 46px;color:#17463e;font-size:clamp(9px,.85vw,13px);font-weight:600;letter-spacing:.28em;white-space:nowrap}
 .entry-content p i{font-style:normal;color:#ed6827;padding:0 9px}
-.entry-cta{height:62px;min-width:280px;border:1.5px solid #e96b2b;border-radius:40px;padding:6px 7px 6px 28px;background:rgba(255,249,235,.2);display:inline-flex;align-items:center;justify-content:space-between;gap:36px;color:#103b34;font:600 15px/1 inherit;cursor:pointer;transition:background .35s,color .35s,border-color .35s,box-shadow .35s,transform .35s}
+.entry-cta{height:62px;min-width:280px;border:1.5px solid #e96b2b;border-radius:40px;padding:6px 7px 6px 28px;background:rgba(255,249,235,.2);display:inline-flex;align-items:center;justify-content:space-between;gap:36px;color:#103b34;font-family:inherit;font-size:15px;font-weight:600;line-height:1;cursor:pointer;transition:background .35s,color .35s,border-color .35s,box-shadow .35s,transform .35s}
 .entry-cta b{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#103b34;background:#ed702f;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .35s}
 .entry-cta:hover{background:#103b34;color:#fff8e9;border-color:#103b34;box-shadow:0 12px 32px #103b3420;transform:translateY(-2px)}
 .entry-cta:hover b{background:#fff0d6;transform:translateX(3px)}
