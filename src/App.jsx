@@ -28,23 +28,45 @@ function CaseStudyDialog({ project, onClose }) {
   </motion.div>}</AnimatePresence>;
 }
 export default function App() {
-  const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false);
+  const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false);
   const email=PORTFOLIO_INFO.email || 'ralfhleo@gmail.com';
   const scrollTo=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false);};
+  const enterExperience=()=>{if(entering)return;setEntering(true);window.setTimeout(()=>{document.getElementById('notes')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setEntering(false);},1050);};
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
   return <div className="mind-site">
-    <header className="mind-header"><a href="#top" className="mind-mark">RL<span>®</span></a><nav className={menuOpen?'mind-nav is-open':'mind-nav'}><button onClick={()=>scrollTo('work')}>Selected work</button><button onClick={()=>scrollTo('notes')}>Fragments</button><button onClick={()=>scrollTo('about')}>About</button><button onClick={()=>setResumeOpen(true)}>Résumé ↗</button><a href={`mailto:${email}`}>Let's talk ↗</a></nav><button className="mind-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
+    <header className="portal-header"><a href="#top" className="portal-brand">Ralph Leo<span>.</span></a><nav className={menuOpen?'portal-nav is-open':'portal-nav'}><button onClick={()=>scrollTo('work')}>Works</button><button onClick={()=>scrollTo('about')}>Process</button><button onClick={()=>scrollTo('notes')}>Playlab</button><button onClick={()=>scrollTo('about')}>About</button><button onClick={()=>setResumeOpen(true)}>Résumé ↗</button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main>
-      <section id="top" className="mind-hero">
-        <div className="mind-hero-top"><Label>Independent mind. Product designer by profession.</Label><span>CHENNAI, INDIA&nbsp; / &nbsp;AVAILABLE FOR THE RIGHT THING</span></div>
-        <motion.div className="mind-title" initial={{opacity:0,y:28}} animate={{opacity:1,y:0}} transition={{duration:.8,ease}}>
-          <h1>I make<br/><i>connections.</i></h1><div className="mind-title-aside"><span className="scribble-mark">R.</span><p>Between people and products.<br/>Between a thought and a form.<br/>Between the complicated and the clear.</p><button onClick={()=>scrollTo('work')}>Enter the portfolio <ArrowDownRight size={18}/></button></div>
-        </motion.div>
-        <div className="mind-hero-art" aria-label="Abstract hand-drawn letterform composition"><span className="art-word">THINK<br/>AGAIN<span>.</span></span><svg viewBox="0 0 900 270" role="img" aria-label="Hand drawn flowing line"><path d="M5 205 C110 18 160 270 275 126 S430 24 480 152 S625 260 695 102 S820 35 895 118" fill="none" stroke="currentColor" strokeWidth="1.2"/><path d="M30 236 C145 45 190 285 310 145 S450 56 515 180 S660 272 725 127 S840 63 900 147" fill="none" stroke="currentColor" strokeWidth=".7" opacity=".5"/></svg><span className="art-caption">A THOUGHT IS NEVER A STRAIGHT LINE — 001</span></div>
-        <div className="mind-hero-bottom"><span>RALPH LEO&nbsp; / &nbsp;PRODUCT DESIGNER & VISUAL THINKER</span><span>9+ YEARS MAKING COMPLEXITY FEEL HUMAN</span></div>
+      <section id="top" className={entering?'portal-hero is-entering':'portal-hero'}>
+        <div className="portal-grain"/>
+        <div className="portal-canopy" aria-hidden="true"><span/><span/><span/><span/></div>
+        <div className="portal-copy">
+          <p className="portal-kicker"><span/> A DESIGN EXPERIENCE</p>
+          <h1>An Experience<br/>Called <em>Ralph.</em></h1>
+          <p className="portal-roles">PRODUCT DESIGNER <i>/</i> VISUAL THINKER <i>/</i> WRITER</p>
+          <button className="portal-enter" onClick={enterExperience} disabled={entering}><span>{entering?'Entering…':'Walk Through'}</span><b><ArrowUpRight size={19}/></b></button>
+          <p className="portal-caption">A curious mind. A world of ideas. Come in.</p>
+        </div>
+        <div className="portal-world" aria-label="A monumental architectural R forms a glowing doorway">
+          <div className="portal-disc"/>
+          <div className="portal-letter">
+            <div className="portal-r-stem"/>
+            <div className="portal-r-bowl"/>
+            <div className="portal-r-leg"/>
+            <div className="portal-opening">
+              <div className="portal-arch arch-one"/><div className="portal-arch arch-two"/><div className="portal-arch arch-three"/>
+              <div className="portal-destination"><span className="portal-horizon"/></div>
+              <div className="portal-walker"><i/><b/><span/></div>
+            </div>
+          </div>
+          <div className="portal-floor"><span className="portal-light-trail"/></div>
+          <span className="portal-orbit orbit-one"/><span className="portal-orbit orbit-two"/>
+        </div>
+        <div className="portal-side-index"><span className="active"/><i/><i/><i/></div>
+        <button className="portal-scroll" onClick={()=>scrollTo('notes')}><span className="scroll-mouse"><i/></span> SCROLL TO EXPLORE <ArrowDownRight size={14}/></button>
+        <div className="portal-footnote"><span>01 — THE BEGINNING</span><span>CHENNAI, INDIA&nbsp; · &nbsp;9+ YEARS IN DESIGN</span></div>
+        <div className="portal-transition-wash"/>
       </section>
-
       <section id="notes" className="mind-fragments">
         <div className="mind-section-head"><Label>01 / A FEW FRAGMENTS</Label><p>Some things make more sense when you don't explain them too quickly.</p></div>
         <div className="fragment-grid">
