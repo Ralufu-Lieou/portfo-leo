@@ -465,3 +465,23 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){
  .entry-screen *, .entry-screen *::before,.entry-screen *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Generative brushwork intro canvas */
+.entry-screen{background:#f6eddd;isolation:isolate}
+.entry-canvas{position:absolute!important;z-index:-1!important;inset:0!important;display:block;width:100%!important;height:100%!important;object-fit:fill;pointer-events:none}
+.entry-content{z-index:2}
+.entry-paper{z-index:-2}
+.entry-hint{z-index:2}
+.entry-wipe{z-index:5}
+@media(max-width:1000px) and (min-width:601px){
+ .entry-canvas{inset:0!important;width:100%!important;height:100%!important}
+ .entry-content{width:47%;margin-right:0}
+}
+@media(max-width:600px){
+ .entry-screen{height:100svh!important;min-height:720px!important;padding:0 24px 78px!important;align-items:flex-end!important;justify-content:flex-start!important;background:#f6eddd}
+ .entry-canvas{inset:0 auto auto 0!important;width:100%!important;height:62svh!important}
+ .entry-content{width:100%!important;margin:0!important}
+ .entry-content h1{font-size:clamp(54px,13vw,76px)!important;white-space:normal!important}
+ .entry-content p{font-size:9px!important;letter-spacing:.13em!important;line-height:1.8!important;margin:14px 0 24px!important}
+ .entry-cta{width:min(100%,320px)!important;min-width:0!important;min-height:56px!important}
+}
