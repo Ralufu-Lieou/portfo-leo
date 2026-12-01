@@ -69,37 +69,7 @@ export default function App() {
   if (!hasEntered) return <IntroScreen entering={entering} onEnter={enterExperience}/>;
   return <div className="mind-site">
     <header className="portal-header"><a href="#top" className="portal-brand">Ralph Leo<span>.</span></a><nav className={menuOpen?'portal-nav is-open':'portal-nav'}><button onClick={()=>scrollTo('work')}>Works</button><button onClick={()=>scrollTo('about')}>Process</button><button onClick={()=>scrollTo('notes')}>Playlab</button><button onClick={()=>scrollTo('about')}>About</button><button onClick={()=>setResumeOpen(true)}>Résumé ↗</button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
-    <main>
-      <section id="top" className={entering?'portal-hero is-entering':'portal-hero'}>
-        <div className="portal-grain"/>
-        <div className="portal-canopy" aria-hidden="true"><span/><span/><span/><span/></div>
-        <div className="portal-copy">
-          <p className="portal-kicker"><span/> A DESIGN EXPERIENCE</p>
-          <h1>An Experience<br/>Called <em>Ralph.</em></h1>
-          <p className="portal-roles">PRODUCT DESIGNER <i>/</i> VISUAL THINKER <i>/</i> WRITER</p>
-          <button className="portal-enter" onClick={enterExperience} disabled={entering}><span>{entering?'Entering…':'Walk Through'}</span><b><ArrowUpRight size={19}/></b></button>
-          <p className="portal-caption">A curious mind. A world of ideas. Come in.</p>
-        </div>
-        <div className="portal-world" aria-label="A monumental architectural R forms a glowing doorway">
-          <div className="portal-disc"/>
-          <div className="portal-letter">
-            <div className="portal-r-stem"/>
-            <div className="portal-r-bowl"/>
-            <div className="portal-r-leg"/>
-            <div className="portal-opening">
-              <div className="portal-arch arch-one"/><div className="portal-arch arch-two"/><div className="portal-arch arch-three"/>
-              <div className="portal-destination"><span className="portal-horizon"/></div>
-              <div className="portal-walker"><i/><b/><span/></div>
-            </div>
-          </div>
-          <div className="portal-floor"><span className="portal-light-trail"/></div>
-          <span className="portal-orbit orbit-one"/><span className="portal-orbit orbit-two"/>
-        </div>
-        <div className="portal-side-index"><span className="active"/><i/><i/><i/></div>
-        <button className="portal-scroll" onClick={()=>scrollTo('notes')}><span className="scroll-mouse"><i/></span> SCROLL TO EXPLORE <ArrowDownRight size={14}/></button>
-        <div className="portal-footnote"><span>01 — THE BEGINNING</span><span>CHENNAI, INDIA&nbsp; · &nbsp;9+ YEARS IN DESIGN</span></div>
-        <div className="portal-transition-wash"/>
-      </section>
+    <main id="top">
       <section id="notes" className="mind-fragments">
         <div className="mind-section-head"><Label>01 / A FEW FRAGMENTS</Label><p>Some things make more sense when you don't explain them too quickly.</p></div>
         <div className="fragment-grid">
