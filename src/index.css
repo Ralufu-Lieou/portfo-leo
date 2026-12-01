@@ -306,3 +306,31 @@ a, button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Recruiter-focused editorial portfolio */
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+body { background: #080d0a; }
+.portfolio-shell { font-family: 'Geist', sans-serif; }
+.display-heading { font-family: 'Unbounded', 'Geist', sans-serif; font-weight: 500; letter-spacing: -.055em; }
+.hero-section { isolation: isolate; background: radial-gradient(ellipse at 76% 38%, rgba(0,123,80,.19), transparent 42%), #080d0a; }
+.hero-glow { background: radial-gradient(ellipse at 75% 60%, rgba(28,120,83,.16), transparent 55%), linear-gradient(110deg, transparent 45%, rgba(255,255,255,.018)); }
+.hero-grid { background-image: linear-gradient(rgba(255,255,255,.075) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.075) 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(to bottom, black, transparent 92%); }
+.hero-side-card { filter: drop-shadow(0 30px 80px rgba(0,0,0,.24)); }
+.project-visual { background: radial-gradient(ellipse at 50% 0%, rgba(43,129,93,.28), transparent 58%), #111a15; color: white; }
+.project-visual-grid { background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 28px 28px; }
+.project-card { transition: transform .45s cubic-bezier(.22,1,.36,1), box-shadow .45s, border-color .3s; }
+.project-card:hover { transform: translateY(-5px); box-shadow: 0 24px 60px rgba(11,35,23,.10); border-color: rgba(15,100,64,.24); }
+.archive-card { transition: transform .35s cubic-bezier(.22,1,.36,1), background .3s, border-color .3s; }
+.archive-card:hover { transform: translateY(-3px); }
+.site-header button, .site-header a, button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #34d399; outline-offset: 4px; }
+@media (max-width: 640px) {
+  .hero-section { min-height: auto; padding-top: 142px; padding-bottom: 100px; }
+  .hero-side-card { margin-top: 10px; }
+  .section-light { padding-top: 76px; padding-bottom: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
