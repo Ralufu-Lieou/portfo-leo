@@ -27,13 +27,46 @@ function CaseStudyDialog({ project, onClose }) {
     </motion.article>
   </motion.div>}</AnimatePresence>;
 }
+
+function IntroScreen({ entering, onEnter }) {
+  const moveCanvas = event => {
+    if (event.pointerType === 'touch') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--mx', (((event.clientX-rect.left)/rect.width-.5)*2).toFixed(3));
+    event.currentTarget.style.setProperty('--my', (((event.clientY-rect.top)/rect.height-.5)*2).toFixed(3));
+  };
+  const resetCanvas = event => { event.currentTarget.style.setProperty('--mx','0'); event.currentTarget.style.setProperty('--my','0'); };
+  return <section className={entering ? 'entry-screen is-entering' : 'entry-screen'} onPointerMove={moveCanvas} onPointerLeave={resetCanvas}>
+    <div className="entry-paper"/>
+    <svg className="entry-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Painterly landscape with a tree, orange sun, distant mountains and teal brushstrokes">
+      <defs>
+        <linearGradient id="entryMountain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#8bbab0"/><stop offset="1" stopColor="#d7e2d6"/></linearGradient>
+        <linearGradient id="entryRock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#164c45"/><stop offset=".55" stopColor="#0b302c"/><stop offset="1" stopColor="#071f20"/></linearGradient>
+        <radialGradient id="entrySun"><stop offset="0" stopColor="#ffb34d"/><stop offset=".78" stopColor="#f47721"/><stop offset="1" stopColor="#e85c19"/></radialGradient>
+        <filter id="entryGlow"><feGaussianBlur stdDeviation="24"/></filter>
+      </defs>
+      <g className="entry-back-brush"><path d="M-100 250 C90 -80 260 -150 420 -110 C300 20 180 135 80 340" fill="none" stroke="#0e6259" strokeWidth="110" strokeLinecap="round" opacity=".92"/><path d="M-80 220 C100 -70 250 -120 390 -95" fill="none" stroke="#2b887b" strokeWidth="22" strokeLinecap="round" opacity=".65"/><path d="M1000 880 C1210 730 1370 690 1700 610" fill="none" stroke="#0d6259" strokeWidth="115" strokeLinecap="round" opacity=".92"/><path d="M1030 870 C1280 740 1450 700 1680 635" fill="none" stroke="#4b9b8d" strokeWidth="17" strokeLinecap="round" opacity=".65"/></g>
+      <g className="entry-horizon"><path d="M-50 650 L80 520 210 585 340 485 470 570 610 500 760 600 910 520 1060 615 1200 540 1390 640 1650 540 V900 H-50Z" fill="url(#entryMountain)" opacity=".72"/><path d="M-80 720 L150 590 300 655 490 555 660 670 840 570 1030 680 1240 575 1450 690 1690 600 V900 H-80Z" fill="#7ea9a0" opacity=".55"/></g>
+      <g className="entry-sun-wrap"><circle cx="390" cy="435" r="198" fill="#f47b24" opacity=".2" filter="url(#entryGlow)"/><circle cx="390" cy="435" r="190" fill="url(#entrySun)"/><circle cx="390" cy="435" r="183" fill="none" stroke="#ffd08b" strokeWidth="2" opacity=".28"/></g>
+      <g className="entry-ground"><path d="M-70 730 C130 650 300 680 480 735 C650 785 800 770 960 720 C1130 665 1310 670 1680 740 V930 H-70Z" fill="#e4e1d0"/><path d="M-80 760 C100 680 250 710 420 755 C610 810 790 790 960 745 C1160 690 1360 705 1680 770" fill="none" stroke="#1a7167" strokeWidth="80" opacity=".92"/><path d="M-70 760 C130 700 265 735 425 772 C620 818 790 795 980 755 C1170 715 1390 720 1670 780" fill="none" stroke="#d4e1d4" strokeWidth="24" opacity=".95"/></g>
+      <g className="entry-cliff"><path d="M-40 700 C70 650 145 635 250 660 C330 680 390 680 500 730 L650 850 H-40Z" fill="url(#entryRock)"/><path d="M-20 698 C90 654 170 652 255 677 C340 705 390 700 500 746" fill="none" stroke="#b96b31" strokeWidth="5" opacity=".65"/><path d="M30 750 L170 690 270 730 365 710 500 790" fill="none" stroke="#4c8171" strokeWidth="8" opacity=".5"/></g>
+      <g className="entry-tree"><path d="M110 700 C130 615 100 570 122 515 C135 475 122 438 140 395 M130 550 C90 505 75 470 45 445 M126 525 C170 485 190 455 220 430 M132 475 C110 440 95 415 92 380 M150 485 C180 450 215 435 250 420" fill="none" stroke="#102e28" strokeWidth="13" strokeLinecap="round"/><path d="M-10 435 C-5 365 65 345 115 365 C145 300 220 325 230 365 C300 335 350 390 320 440 C360 485 300 520 250 492 C205 535 145 505 130 485 C65 525 5 495 -10 435Z" fill="#153c2e"/><g fill="#d78a2f" opacity=".95"><circle cx="28" cy="392" r="10"/><circle cx="70" cy="365" r="8"/><circle cx="112" cy="386" r="9"/><circle cx="165" cy="355" r="8"/><circle cx="210" cy="390" r="10"/><circle cx="266" cy="410" r="8"/><circle cx="300" cy="445" r="7"/><circle cx="75" cy="455" r="8"/><circle cx="180" cy="465" r="9"/></g><g fill="#2b6a4e"><circle cx="45" cy="420" r="28"/><circle cx="105" cy="405" r="32"/><circle cx="170" cy="415" r="35"/><circle cx="245" cy="430" r="30"/><circle cx="290" cy="465" r="24"/></g></g>
+      <g className="entry-birds" fill="#123d36"><path d="M555 190 q18 -17 35 0 q-17 -8 -35 0Z"/><path d="M620 205 q14 -14 28 0 q-14 -7 -28 0Z"/><path d="M680 172 q16 -16 32 0 q-16 -7 -32 0Z"/></g>
+      <g className="entry-person" fill="#092b27"><circle cx="438" cy="652" r="12"/><path d="M429 666 Q440 655 451 669 L456 704 L429 704Z"/><path d="M432 700 L420 735 L431 738 L445 708 L456 737 L467 735 L452 699Z"/></g>
+    </svg>
+    <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1>Ralph Leo<span>.</span></h1><p>PRODUCT DESIGNER <i>•</i> PRODUCT SOLUTIONIST</p><button className="entry-cta" onClick={onEnter} disabled={entering}><span>{entering ? 'Entering…' : 'Enter My World'}</span><b><ArrowUpRight size={20}/></b></button></motion.div></div>
+    <div className="entry-hint">MOVE AROUND. TAKE A MOMENT.</div><div className="entry-wipe"/>
+  </section>;
+}
+
 export default function App() {
-  const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false);
+  const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(false);
   const email=PORTFOLIO_INFO.email || 'ralfhleo@gmail.com';
   const scrollTo=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false);};
-  const enterExperience=()=>{if(entering)return;setEntering(true);window.setTimeout(()=>{document.getElementById('notes')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});setEntering(false);},1050);};
+  const enterExperience=()=>{if(entering)return;setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},1250);};
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
+  if (!hasEntered) return <IntroScreen entering={entering} onEnter={enterExperience}/>;
   return <div className="mind-site">
     <header className="portal-header"><a href="#top" className="portal-brand">Ralph Leo<span>.</span></a><nav className={menuOpen?'portal-nav is-open':'portal-nav'}><button onClick={()=>scrollTo('work')}>Works</button><button onClick={()=>scrollTo('about')}>Process</button><button onClick={()=>scrollTo('notes')}>Playlab</button><button onClick={()=>scrollTo('about')}>About</button><button onClick={()=>setResumeOpen(true)}>Résumé ↗</button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main>
