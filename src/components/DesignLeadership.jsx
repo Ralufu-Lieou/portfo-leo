@@ -1,6 +1,5 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ABOUT_DATA } from '../data/portfolioData';
 
 const practices = [
   {
