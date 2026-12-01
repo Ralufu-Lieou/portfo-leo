@@ -79,43 +79,43 @@ export default function App() {
   return <div className="portfolio-shell">
     <header className="site-header">
       <div className="header-inner">
-        <a href="#top" className="wordmark" aria-label="Ralph Leo, back to top">ralph leo<span>.</span></a>
+        <a href="#top" className="wordmark" aria-label="Ralph Leo, back to top">RL<span>↗</span></a>
         <nav className="desktop-nav" aria-label="Main navigation">
-          <button onClick={() => scrollTo('work')}>Work</button>
-          <button onClick={() => scrollTo('about')}>About</button>
-          <button onClick={() => setResumeOpen(true)}>Resume <ArrowUpRight size={13}/></button>
-          <a className="nav-contact" href={`mailto:${email}`}>Let’s talk <ArrowUpRight size={14}/></a>
+          <button onClick={() => scrollTo('work')}>The work</button>
+          <button onClick={() => scrollTo('about')}>A little context</button>
+          <button onClick={() => setResumeOpen(true)}>Résumé <ArrowUpRight size={13}/></button>
+          <a className="nav-contact" href={`mailto:${email}`}>Say hello <ArrowUpRight size={14}/></a>
         </nav>
         <button className="mobile-menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
       </div>
       <AnimatePresence>{menuOpen && <motion.nav className="mobile-nav" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
-        <button onClick={() => scrollTo('work')}>Work</button><button onClick={() => scrollTo('about')}>About</button><button onClick={() => { setResumeOpen(true); setMenuOpen(false); }}>Resume</button><a href={`mailto:${email}`}>Contact</a>
+        <button onClick={() => scrollTo('work')}>The work</button><button onClick={() => scrollTo('about')}>A little context</button><button onClick={() => { setResumeOpen(true); setMenuOpen(false); }}>Résumé</button><a href={`mailto:${email}`}>Say hello</a>
       </motion.nav>}</AnimatePresence>
     </header>
 
     <main>
       <section id="top" className="hero-section">
         <div className="hero-inner">
-          <motion.div className="hero-copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7, ease }}>
-            <Eyebrow>Independent thinking. Connected experiences.</Eyebrow>
-            <h1>Thoughtful<br/><em>by design.</em></h1>
+          <motion.div className="hero-copy" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .8, ease }}>
+            <Eyebrow>Well, this is a little different.</Eyebrow>
+            <h1>Not quite<br/><em>the usual.</em></h1>
             <div className="hero-lower">
-              <p>I’m Ralph Leo — a product designer shaping clear, considered experiences for complex products and the people who use them.</p>
-              <div className="hero-actions"><button className="text-link" onClick={() => scrollTo('work')}>Explore selected work <ArrowDownRight size={17}/></button><button className="quiet-link" onClick={() => setResumeOpen(true)}>View résumé <ArrowUpRight size={15}/></button></div>
+              <p>There's a person behind this. I'm <strong>Ralph Leo</strong> — a product designer who likes making complicated things feel surprisingly simple.</p>
+              <div className="hero-actions"><button className="text-link" onClick={() => scrollTo('work')}>Curious? Have a look <ArrowDownRight size={17}/></button><button className="quiet-link" onClick={() => setResumeOpen(true)}>Or go straight to my résumé <ArrowUpRight size={15}/></button></div>
             </div>
           </motion.div>
-          <motion.div className="hero-signature" initial={{ opacity: 0, scale: .94, rotate: -5 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: .9, delay: .15, ease }}>
-            <div className="signature-ring ring-a"/><div className="signature-ring ring-b"/><div className="signature-core">RL<span>✳</span></div>
-            <span className="signature-caption">PRODUCT DESIGN<br/>CHENNAI · INDIA</span>
+          <motion.div className="hero-signature" initial={{ opacity: 0, scale: .94, rotate: 4 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1, delay: .12, ease }} aria-label="Abstract editorial composition">
+            <span className="hero-orbit hero-orbit-one"/><span className="hero-orbit hero-orbit-two"/><span className="hero-shape hero-shape-one"/><span className="hero-shape hero-shape-two"/><span className="hero-shape hero-shape-three"/>
+            <span className="hero-art-note">A STUDY IN<br/>MAKING SENSE</span><span className="hero-art-index">01—26</span>
           </motion.div>
         </div>
-        <div className="hero-foot"><span>PRODUCT DESIGNER&nbsp; / &nbsp;9+ YEARS</span><span>SCROLL TO EXPLORE <span className="scroll-line"/></span></div>
+        <div className="hero-foot"><span>PRODUCT DESIGNER&nbsp; / &nbsp;9+ YEARS</span><span>THERE'S MORE BELOW <span className="scroll-line"/></span></div>
       </section>
 
       <section id="work" className="work-section section-wrap">
         <div className="section-intro">
-          <SectionLabel number="01">SELECTED WORK</SectionLabel>
-          <div className="section-intro-copy"><h2>Complexity, made<br/><em>clearer.</em></h2><p>A selection of product and systems work shaped around real workflows, connected experiences and thoughtful decisions.</p></div>
+          <SectionLabel number="01">THE WORK, OF COURSE</SectionLabel>
+          <div className="section-intro-copy"><h2>So, what have<br/><em>you been making?</em></h2><p>A selection of product and systems work shaped around real workflows, connected experiences and thoughtful decisions.</p></div>
         </div>
         <div className="projects-list">
           {FEATURED_PROJECTS.slice(0, 3).map((project, index) => <motion.article className={`project-row project-row-${index + 1}`} key={project.id} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .12 }} transition={{ duration: .55, ease }}>
@@ -124,7 +124,7 @@ export default function App() {
               <div className="project-meta"><span>0{index + 1} / {project.category?.split('·')[0]?.trim() || 'PRODUCT DESIGN'}</span><span>{project.year}</span></div>
               <h3>{project.title}</h3>
               <p>{project.tagline || project.summary}</p>
-              <button className="project-open" onClick={() => setSelectedProject(project)}>View project <ArrowUpRight size={16}/></button>
+              <button className="project-open" onClick={() => setSelectedProject(project)}>Take a closer look <ArrowUpRight size={16}/></button>
             </div>
           </motion.article>)}
         </div>
@@ -132,9 +132,9 @@ export default function App() {
 
       <section id="about" className="about-section">
         <div className="section-wrap">
-          <SectionLabel number="02">A LITTLE ABOUT HOW I WORK</SectionLabel>
+          <SectionLabel number="02">A LITTLE CONTEXT</SectionLabel>
           <div className="about-main">
-            <h2>Good design<br/>starts <em>before</em><br/>the screen.</h2>
+            <h2>What makes<br/>things <em>click?</em></h2>
             <div className="about-copy"><p>{ABOUT_DATA?.statement?.split('\n\n')[0] || PORTFOLIO_INFO.bio}</p><p>{ABOUT_DATA?.statement?.split('\n\n')[1] || 'I connect user needs with business priorities through thoughtful product design.'}</p><button className="text-link" onClick={() => setResumeOpen(true)}>A little more about my experience <ArrowUpRight size={16}/></button></div>
           </div>
           <div className="principles">
@@ -145,20 +145,20 @@ export default function App() {
 
       <section className="leadership-section">
         <div className="section-wrap leadership-inner">
-          <div><SectionLabel number="03">BEYOND THE INTERFACE</SectionLabel><h2>Better work<br/>happens <em>together.</em></h2></div>
+          <div><SectionLabel number="03">THE PEOPLE PART</SectionLabel><h2>Good work<br/>doesn't happen<br/><em>alone.</em></h2></div>
           <div className="leadership-copy"><p>I enjoy helping people find clarity in the work — from shaping a direction and making space for good ideas to mentoring designers and bringing teams together.</p><div className="leadership-facts"><div><strong>5–6</strong><span>Designers mentored</span></div><div><strong>15+</strong><span>Connected product tools</span></div><div><strong>9+</strong><span>Years of experience</span></div></div></div>
         </div>
       </section>
 
       <section className="archive-section section-wrap">
-        <div className="archive-heading"><SectionLabel number="04">ALSO IN THE MIX</SectionLabel><p>Different contexts. The same curiosity.</p></div>
+        <div className="archive-heading"><SectionLabel number="04">A FEW MORE THINGS</SectionLabel><p>Different contexts. The same curiosity.</p></div>
         <div className="archive-list">{ARCHIVE_PROJECTS.slice(0, 5).map((item, index) => <button key={item.id} className="archive-item" onClick={() => setSelectedProject(item)}><span className="archive-number">0{index + 1}</span><span className="archive-title">{item.title}</span><span className="archive-type">{item.type || item.tags?.[0] || 'Selected project'}</span><ArrowUpRight size={17}/></button>)}</div>
       </section>
 
       <footer className="site-footer">
         <div className="section-wrap">
-          <SectionLabel number="05">HAVE SOMETHING IN MIND?</SectionLabel>
-          <div className="footer-main"><h2>Let’s make<br/><em>it meaningful.</em></h2><a href={`mailto:${email}`} className="footer-email">{email}<ArrowUpRight size={19}/></a></div>
+          <SectionLabel number="05">ONE LAST THING</SectionLabel>
+          <div className="footer-main"><h2>Well, shall we<br/><em>make something?</em></h2><a href={`mailto:${email}`} className="footer-email">Let's talk <ArrowUpRight size={19}/></a></div>
           <div className="footer-bottom"><span>© {new Date().getFullYear()} Ralph Leo</span><span>Chennai, India</span><div><button onClick={() => setResumeOpen(true)}><Download size={14}/> Résumé</button><a href={PORTFOLIO_INFO.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={13}/></a><button onClick={copyEmail}>{copied ? <Check size={14}/> : <Copy size={14}/>} {copied ? 'Copied' : 'Copy email'}</button></div></div>
         </div>
       </footer>
