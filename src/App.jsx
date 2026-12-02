@@ -52,7 +52,7 @@ function SpatialArtwork() {
     el.style.setProperty('--shift-y', `${ny * -5}px`);
   };
   return <div ref={ref} className="spatial-artwork" onPointerMove={move} onPointerLeave={reset}>
-    <img src="/images/ralph-approved-intro.webp" alt="" draggable="false" />
+    <img src="/images/scene-01-landscape.webp" alt="" draggable="false" />
   </div>;
 }
 
