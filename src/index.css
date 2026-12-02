@@ -1251,3 +1251,39 @@ html{scroll-behavior:smooth}
     letter-spacing:.18em!important;
   }
 }
+
+
+/* Desktop CTA hover: preserve label visibility and apply a complete, deterministic hover state. */
+@media(min-width:601px){
+  .entry-content .entry-cta{
+    color:#103b34!important;
+    background:rgba(255,249,235,.2)!important;
+  }
+  .entry-content .entry-cta span{
+    display:inline-block!important;
+    visibility:visible!important;
+    opacity:1!important;
+    color:inherit!important;
+    transition:color .25s ease!important;
+  }
+  .entry-content .entry-cta:hover,
+  .entry-content .entry-cta:focus-visible{
+    background:#103b34!important;
+    color:#fff8e9!important;
+    border-color:#103b34!important;
+    box-shadow:0 12px 32px rgba(16,59,52,.16)!important;
+    transform:translateY(-2px)!important;
+  }
+  .entry-content .entry-cta:hover span,
+  .entry-content .entry-cta:focus-visible span{
+    visibility:visible!important;
+    opacity:1!important;
+    color:#fff8e9!important;
+  }
+  .entry-content .entry-cta:hover b,
+  .entry-content .entry-cta:focus-visible b{
+    background:#fff0d6!important;
+    color:#103b34!important;
+    transform:translateX(3px)!important;
+  }
+}
