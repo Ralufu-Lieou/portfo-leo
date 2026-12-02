@@ -91,8 +91,16 @@ export default function App() {
     const ctx=gsap.context(()=>{
       const intro=root.querySelector('.mind-section-head');
       const cards=gsap.utils.toArray(root.querySelectorAll('.fragment'));
-      gsap.from(intro,{y:34,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:root,start:'top 78%',once:true}});
-      gsap.from(cards,{y:58,opacity:0,rotate:1.2,duration:1.05,ease:'power3.out',stagger:.16,clearProps:'transform',scrollTrigger:{trigger:root,start:'top 72%',once:true}});
+      const thread=root.querySelector('.fragment-thread-path');
+      const bridge=root.querySelector('.fragment-bridge');
+      gsap.from(intro,{y:28,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:root,start:'top 78%',once:true}});
+      gsap.from(cards,{y:42,opacity:0,duration:1.1,ease:'power3.out',stagger:.2,clearProps:'transform',scrollTrigger:{trigger:root,start:'top 70%',once:true}});
+      if(thread){
+        const length=thread.getTotalLength();
+        gsap.set(thread,{strokeDasharray:length,strokeDashoffset:length});
+        gsap.to(thread,{strokeDashoffset:0,duration:2.2,ease:'power2.inOut',scrollTrigger:{trigger:root,start:'top 68%',once:true}});
+      }
+      gsap.from(bridge,{y:22,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:bridge,start:'top 88%',once:true}});
     },root);
     return ()=>ctx.revert();
   },[]);
@@ -108,12 +116,21 @@ export default function App() {
     <main id="top">
       <BeyondScreen entering={entering} onExplore={()=>scrollTo("notes")}/>
       <section id="notes" ref={fragmentsRef} className="mind-fragments">
-        <div className="mind-section-head"><Label>01 / A FEW FRAGMENTS</Label><p>Some things make more sense when you don't explain them too quickly.</p></div>
+        <div className="fragment-opening">
+          <div className="mind-section-head"><Label>01 / A FEW FRAGMENTS</Label><p>Before the work takes shape, there is a moment of noticing.</p></div>
+          <p className="fragment-opening-line">A thought. A question.<br/><em>A different way of seeing.</em></p>
+          <span className="fragment-opening-note">A FEW THINGS THAT SHAPE HOW I THINK <span>↓</span></span>
+        </div>
         <div className="fragment-grid">
+          <svg className="fragment-thread" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+            <path className="fragment-thread-path" d="M-30 310 C110 310 130 260 250 278 S430 365 560 270 S770 175 900 250 S1080 340 1230 150"/>
+            <circle cx="250" cy="278" r="5"/><circle cx="560" cy="270" r="5"/><circle cx="900" cy="250" r="5"/>
+          </svg>
           <article className="fragment fragment-large"><span className="fragment-index">THOUGHT / 01</span><p>Not everything<br/>needs to be<br/><em>obvious.</em></p><span className="fragment-foot">Sometimes the interesting part is what you discover.</span></article>
           <article className="fragment fragment-dark"><span className="fragment-index">OBSERVATION / 02</span><div className="fragment-hand">What if<br/>we looked<br/><i>again?</i></div><span className="fragment-foot">Curiosity is a useful design tool.</span></article>
           <article className="fragment fragment-note"><span className="fragment-index">A NOTE TO SELF / 03</span><p>I like ideas that arrive unexpectedly, stay a little longer, and make you see something familiar differently.</p><span className="fragment-foot">IMAGINATION → EXPRESSION → CONNECTION</span></article>
         </div>
+        <div className="fragment-bridge"><span>AND THAT'S WHERE THE WORK BEGINS</span><p>Ideas are good.<br/><em>Making them work</em> is better.</p><button onClick={()=>scrollTo("work")}>Follow the thread <ArrowDownRight size={17}/></button></div>
       </section>
 
       <section id="work" className="mind-work">
