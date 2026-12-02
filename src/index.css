@@ -1017,3 +1017,37 @@ html{scroll-behavior:smooth}
     flex-basis:clamp(48px,4.6vw,62px)!important;
   }
 }
+
+
+/* Refined desktop identity: slightly smaller, shifted left, with a light modern serif role line. */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&display=swap');
+@media(min-width:1001px){
+  .entry-content{
+    right:8.5%!important;
+    width:min(38vw,730px)!important;
+  }
+  .entry-content .entry-wordmark{
+    width:100%!important;
+    max-width:100%!important;
+  }
+  .entry-content > div > p{
+    font-family:'Cormorant Garamond',Georgia,serif!important;
+    font-weight:300!important;
+    font-size:clamp(22px,1.9vw,29px)!important;
+    letter-spacing:.28em!important;
+    line-height:1.25!important;
+    color:rgba(16,59,52,.72)!important;
+    margin:18px auto 34px!important;
+  }
+  .entry-content .entry-cta{
+    width:min(50%,410px)!important;
+    height:clamp(60px,5.7vw,72px)!important;
+    min-height:clamp(60px,5.7vw,72px)!important;
+    font-size:clamp(13px,.95vw,16px)!important;
+  }
+  .entry-content .entry-cta b{
+    width:clamp(46px,4.2vw,56px)!important;
+    height:clamp(46px,4.2vw,56px)!important;
+    flex-basis:clamp(46px,4.2vw,56px)!important;
+  }
+}
