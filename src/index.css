@@ -1193,3 +1193,18 @@ html{scroll-behavior:smooth}
     margin-top:0!important;
   }
 }
+
+
+/* Mobile role descriptor: increase legibility and keep it visually attached to the wordmark. */
+@media(max-width:600px){
+  .entry-content > div > p{
+    font-family:'Geist',Arial,sans-serif!important;
+    font-size:clamp(13px,3.4vw,15px)!important;
+    font-weight:400!important;
+    letter-spacing:.2em!important;
+    line-height:1.4!important;
+    margin:12px 0 22px!important;
+    text-align:center!important;
+    color:rgba(16,59,52,.82)!important;
+  }
+}
