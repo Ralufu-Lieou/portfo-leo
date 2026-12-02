@@ -1407,3 +1407,21 @@ html{scroll-behavior:smooth}
   .portal-nav button{font-size:16px!important}
   .portal-nav .portal-resume{padding:12px 18px!important}
 }
+
+
+/* Refine navigation scale to a quieter, more balanced 14–16px range. */
+@media(min-width:801px){
+  .portal-nav{gap:clamp(30px,3.2vw,48px)!important}
+  .portal-nav button{font-size:16px!important;font-weight:500!important}
+  .portal-nav .portal-resume{gap:8px!important;padding:12px 24px!important}
+  .portal-nav .portal-resume svg{width:18px;height:18px}
+}
+@media(min-width:561px) and (max-width:800px){
+  .portal-nav{gap:22px!important}
+  .portal-nav button{font-size:15px!important}
+  .portal-nav .portal-resume{padding:11px 18px!important}
+}
+@media(max-width:560px){
+  .portal-nav button{font-size:14px!important}
+  .portal-nav .portal-resume{padding:11px 16px!important}
+}
