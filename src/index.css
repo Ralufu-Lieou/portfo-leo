@@ -1158,3 +1158,24 @@ html{scroll-behavior:smooth}
     flex-basis:clamp(54px,4.3vw,60px)!important;
   }
 }
+
+
+/* Compact CTA refinement: reduce pill footprint and arrow proportion together. */
+@media(min-width:1001px){
+  .entry-content .entry-cta{
+    width:min(52%,390px)!important;
+    height:clamp(58px,4.9vw,66px)!important;
+    min-height:clamp(58px,4.9vw,66px)!important;
+    padding:4px!important;
+    gap:8px!important;
+    font-size:clamp(13px,.88vw,15px)!important;
+  }
+  .entry-content .entry-cta span{
+    padding-left:clamp(8px,1.3vw,16px)!important;
+  }
+  .entry-content .entry-cta b{
+    width:clamp(48px,3.8vw,54px)!important;
+    height:clamp(48px,3.8vw,54px)!important;
+    flex-basis:clamp(48px,3.8vw,54px)!important;
+  }
+}
