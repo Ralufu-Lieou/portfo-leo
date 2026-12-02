@@ -644,3 +644,66 @@ html{scroll-behavior:smooth}
     transform:translateX(-50%)!important;
   }
 }
+
+
+/* Mobile intro: show the CTA's active visual state and keep it in proportion
+   with the name instead of letting it dominate the composition. */
+@media(max-width:600px){
+  .entry-content h1{
+    font-size:clamp(44px,11vw,58px)!important;
+    line-height:1!important;
+    letter-spacing:-.065em!important;
+  }
+  .entry-content p{
+    margin:12px 0 20px!important;
+    font-size:clamp(7px,1.9vw,8px)!important;
+    letter-spacing:.1em!important;
+    line-height:1.65!important;
+  }
+  .entry-cta{
+    display:inline-flex!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    min-height:48px!important;
+    height:48px!important;
+    padding:5px 6px 5px 19px!important;
+    gap:20px!important;
+    background:#103b34!important;
+    color:#fff8e9!important;
+    border:1.5px solid #103b34!important;
+    border-radius:40px!important;
+    box-shadow:0 8px 22px rgba(16,59,52,.16)!important;
+    transform:none!important;
+    font-size:12px!important;
+  }
+  .entry-cta b{
+    width:36px!important;
+    height:36px!important;
+    flex:0 0 36px!important;
+    background:#fff0d6!important;
+    color:#103b34!important;
+    transform:none!important;
+  }
+  .entry-cta:hover,
+  .entry-cta:focus-visible{
+    background:#103b34!important;
+    color:#fff8e9!important;
+    border-color:#103b34!important;
+    transform:none!important;
+  }
+  .entry-cta:hover b,
+  .entry-cta:focus-visible b{
+    background:#fff0d6!important;
+    transform:none!important;
+  }
+  .entry-cta:focus-visible{
+    outline:2px solid #ed702f!important;
+    outline-offset:4px!important;
+  }
+}
+@media(max-width:380px){
+  .entry-content h1{font-size:44px!important}
+  .entry-cta{min-height:46px!important;height:46px!important;padding-left:16px!important;gap:16px!important;font-size:11px!important}
+  .entry-cta b{width:34px!important;height:34px!important;flex-basis:34px!important}
+}
