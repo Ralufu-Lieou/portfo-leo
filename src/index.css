@@ -620,3 +620,27 @@ html{scroll-behavior:smooth}
   .entry-content p{font-size:7px!important;letter-spacing:.1em!important}
   .entry-cta{min-height:50px!important}
 }
+
+
+/* Mobile intro: centre the content group within the artwork */
+@media(max-width:600px){
+  .entry-content{
+    left:50%!important;right:auto!important;
+    width:calc(100% - 40px)!important;
+    max-width:360px!important;
+    transform:translateX(-50%)!important;
+    text-align:center!important;
+  }
+  .entry-content h1,
+  .entry-content p{text-align:center!important}
+  .entry-cta{
+    margin-left:auto!important;margin-right:auto!important;
+  }
+}
+@media(max-width:380px){
+  .entry-content{
+    left:50%!important;right:auto!important;
+    width:calc(100% - 32px)!important;
+    transform:translateX(-50%)!important;
+  }
+}
