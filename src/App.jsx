@@ -39,9 +39,9 @@ function BeyondScreen({ onExplore }) {
     <div className="question-hero-atmosphere" aria-hidden="true"/><div className="question-hero-grain" aria-hidden="true"/>
     <div className="question-hero-copy">
       <div className="question-hero-kicker"><span>01</span> / THE ENTRANCE</div>
-      <h1 id="question-hero-title">Every world<br/>begins <em>somewhere<span>.</span></em></h1>
+      <h1 id="question-hero-title">What if<span>?</span></h1>
       <div className="question-hero-role">PRODUCT DESIGNER <i/> CHENNAI, INDIA</div>
-      <p>9+ years shaping enterprise products and turning complex problems into meaningful digital experiences.</p>
+      <p className="question-hero-lead">Every meaningful change begins with a question.</p><p className="question-hero-experience">9+ years shaping enterprise products and meaningful digital experiences.</p>
       <button className="question-hero-cta" onClick={onExplore}>Enter My World <ArrowRight size={18}/></button>
     </div>
     <div className="question-hero-visual" aria-hidden="true">
@@ -80,10 +80,6 @@ export default function App() {
         .from(".question-hero-foot",{autoAlpha:0,y:8,duration:.5},"-=.45");
       gsap.to(".question-orbit path",{strokeDashoffset:0,duration:2.8,ease:"power2.inOut",delay:.8});
       gsap.to(".question-aperture",{opacity:.82,duration:2.2,yoyo:true,repeat:-1,ease:"sine.inOut"});
-
-      // Let the mountain layer drift more slowly than the page.
-      const landscape=root.querySelector(".beyond-landscape");
-      if(landscape) gsap.to(landscape,{yPercent:-4,ease:"none",scrollTrigger:{trigger:".beyond-screen",start:"top top",end:"bottom top",scrub:1}});
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
         if(heading.closest(".mind-fragments")) return;
