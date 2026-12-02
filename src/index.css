@@ -854,3 +854,14 @@ html{scroll-behavior:smooth}
     margin:0!important;
   }
 }
+
+
+/* Descriptor-only refinement: larger type, centred within its own text row. */
+@media(min-width:1001px){
+  .entry-content > div > p{
+    width:100%!important;
+    text-align:center!important;
+    font-size:clamp(17px,1.45vw,22px)!important;
+    letter-spacing:.3em!important;
+  }
+}
