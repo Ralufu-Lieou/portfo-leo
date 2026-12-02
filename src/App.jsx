@@ -66,8 +66,8 @@ function IntroScreen({ entering, onEnter }) {
 }
 
 
-function BeyondScreen({ onExplore }) {
-  return <section className="beyond-screen" aria-labelledby="beyond-title">
+function BeyondScreen({ onExplore, entering }) {
+  return <section className={entering ? "beyond-screen is-revealing" : "beyond-screen"} aria-labelledby="beyond-title">
     <div className="beyond-landscape" aria-hidden="true"><img src="/images/scene-02-landscape.webp" alt="" draggable="false" /></div>
     <div className="beyond-wash" aria-hidden="true" />
     <div className="beyond-copy">
@@ -83,14 +83,14 @@ export default function App() {
   const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(false);
   const email=PORTFOLIO_INFO.email || 'ralfhleo@gmail.com';
   const scrollTo=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false);};
-  const enterExperience=()=>{if(entering)return;setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);},1200);};
+  const enterExperience=()=>{if(entering)return;setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);},850);};
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
   return <>
   <div className="mind-site">
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Ralph Leo home"><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
-      <BeyondScreen onExplore={()=>scrollTo("notes")}/>
+      <BeyondScreen entering={entering} onExplore={()=>scrollTo("notes")}/>
       <section id="notes" className="mind-fragments">
         <div className="mind-section-head"><Label>01 / A FEW FRAGMENTS</Label><p>Some things make more sense when you don't explain them too quickly.</p></div>
         <div className="fragment-grid">
