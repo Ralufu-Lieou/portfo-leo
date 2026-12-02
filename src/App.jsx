@@ -35,23 +35,18 @@ function CaseStudyDialog({ project, onClose }) {
 
 
 function BeyondScreen({ onExplore }) {
-  return <section className="question-hero" aria-labelledby="question-hero-title">
-    <div className="question-hero-atmosphere" aria-hidden="true"/><div className="question-hero-grain" aria-hidden="true"/>
-    <div className="question-hero-copy">
-      <div className="question-hero-kicker"><span>01</span> / THE ENTRANCE</div>
-      <h1 id="question-hero-title">What if<span>?</span></h1>
-      <div className="question-hero-role">PRODUCT DESIGNER <i/> CHENNAI, INDIA</div>
-      <p className="question-hero-lead">Every meaningful change begins with a question.</p><p className="question-hero-experience">9+ years shaping enterprise products and meaningful digital experiences.</p>
-      <button className="question-hero-cta" onClick={onExplore}>Enter My World <ArrowRight size={18}/></button>
+  return <section className="clarity-hero" aria-labelledby="clarity-title">
+    <div className="clarity-hero-top"><span className="clarity-index">INDEPENDENT DESIGN PRACTICE <i/> CHENNAI, INDIA</span><span className="clarity-edition">PORTFOLIO / 2026</span></div>
+    <div className="clarity-hero-main"><div className="clarity-copy">
+      <p className="clarity-overline"><span/> PRODUCT DESIGNER &amp; PRODUCT SOLUTIONIST</p>
+      <h1 id="clarity-title">I make<br/>complex things<br/><em>make sense.</em></h1>
+      <p className="clarity-intro">I turn ambiguity into clear, useful digital experiences — connecting business needs, people and technology.</p>
+      <div className="clarity-actions"><button className="clarity-primary" onClick={onExplore}>Explore selected work <ArrowDownRight size={17}/></button><span className="clarity-scroll-note">SCROLL TO EXPLORE <span>↓</span></span></div>
     </div>
-    <div className="question-hero-visual" aria-hidden="true">
-      <div className="question-hero-haze"/><div className="question-floor"/>
-      <div className="question-monolith question-monolith-back"/><div className="question-monolith question-monolith-front"/>
-      <div className="question-aperture"/><div className="question-beam"/><div className="question-shadow">?</div>
-      <div className="question-observer"><span className="observer-hair"/><span className="observer-head"/><span className="observer-glasses"/><span className="observer-body"/><span className="observer-arm"/><span className="observer-pants"/><span className="observer-shoe observer-shoe-one"/><span className="observer-shoe observer-shoe-two"/></div>
-      <svg className="question-orbit" viewBox="0 0 900 520" preserveAspectRatio="none"><path d="M10 380 C180 360 230 315 350 300 S610 270 700 175 S790 85 880 100"/><circle cx="10" cy="380" r="5"/><circle cx="880" cy="100" r="5"/></svg>
-    </div>
-    <div className="question-hero-foot"><span>RALPH LEO / PRODUCT DESIGNER</span><span>SCROLL TO QUESTION <b>↓</b></span><span>01 — 07</span></div>
+    <div className="clarity-art" aria-hidden="true"><div className="clarity-art-label clarity-art-label-top">A DIFFERENT WAY<br/>OF LOOKING AT IT</div>
+      <div className="clarity-object"><div className="clarity-object-back"/><div className="clarity-object-face"/><div className="clarity-object-cut"/><div className="clarity-object-orbit"/><div className="clarity-object-dot"/><span className="clarity-object-number">01</span></div>
+      <div className="clarity-art-label clarity-art-label-bottom">QUESTION THE OBVIOUS <span>↗</span></div></div></div>
+    <div className="clarity-proof"><div className="clarity-proof-intro">THOUGHTFUL BY DESIGN.<br/>PRACTICAL BY NATURE.</div><div><strong>9+</strong><span>YEARS IN DESIGN</span></div><div><strong>15+</strong><span>CONNECTED PRODUCT TOOLS</span></div><div><strong>01</strong><span>FOCUS: MAKING COMPLEXITY CLEAR</span></div></div>
   </section>;
 }
 
@@ -67,35 +62,26 @@ export default function App() {
     if(!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cleanups=[];
     const ctx=gsap.context(()=>{
-      // Scene 01: the environment, observer and question reveal as one composition.
+      // Scene 01: curiosity through a single visual idea, confidence through evidence.
       const heroTl=gsap.timeline({defaults:{ease:"power3.out"}});
-      heroTl.from(".question-hero-kicker",{y:12,autoAlpha:0,duration:.55})
-        .from(".question-hero h1",{y:34,autoAlpha:0,duration:.9},"-=.2")
-        .from(".question-hero-role, .question-hero-copy > p",{y:16,autoAlpha:0,duration:.65,stagger:.1},"-=.42")
-        .from(".question-hero-cta",{y:12,autoAlpha:0,duration:.55},"-=.28")
-        .from(".question-monolith",{y:22,autoAlpha:0,duration:1,stagger:.12},"-=.9")
-        .from(".question-observer",{y:12,autoAlpha:0,duration:.7},"-=.48")
-        .from(".question-shadow",{scale:.88,autoAlpha:0,transformOrigin:"center",duration:1.2,ease:"power2.out"},"-=.7")
-        .from(".question-beam",{scaleY:0,transformOrigin:"bottom",duration:1.1,ease:"power2.out"},"-=.85")
-        .from(".question-hero-foot",{autoAlpha:0,y:8,duration:.5},"-=.45");
-      gsap.to(".question-orbit path",{strokeDashoffset:0,duration:2.8,ease:"power2.inOut",delay:.8});
-      gsap.to(".question-aperture",{opacity:.82,duration:2.2,yoyo:true,repeat:-1,ease:"sine.inOut"});
+      heroTl.from(".clarity-hero-top",{y:12,autoAlpha:0,duration:.5})
+        .from(".clarity-overline",{y:12,autoAlpha:0,duration:.5},"-=.15")
+        .from(".clarity-copy h1",{y:38,autoAlpha:0,duration:.9},"-=.15")
+        .from(".clarity-intro",{y:18,autoAlpha:0,duration:.6},"-=.4")
+        .from(".clarity-actions",{y:14,autoAlpha:0,duration:.55},"-=.25")
+        .from(".clarity-object",{scale:.92,rotate:-3,autoAlpha:0,duration:1.1,ease:"power3.out"},"-=.8")
+        .from(".clarity-proof > *",{y:12,autoAlpha:0,duration:.5,stagger:.1},"-=.45");
+      gsap.to(".clarity-object-orbit",{rotate:360,duration:38,ease:"none",repeat:-1,transformOrigin:"center"});
+
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
         if(heading.closest(".mind-fragments")) return;
         gsap.from(heading,{y:28,autoAlpha:0,duration:.78,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 84%",once:true}});
       });
 
-      // Scene 02: the first question opens the monolith into a series of layers.
-      const discoveryTl=gsap.timeline({scrollTrigger:{trigger:".question-scene",start:"top 72%",once:true}});
-      discoveryTl.from(".question-scene-kicker",{y:14,autoAlpha:0,duration:.45,ease:"power3.out"})
-        .from(".question-scene-title",{y:30,autoAlpha:0,duration:.75,ease:"power3.out"},"-=.18")
-        .from(".question-scene-intro",{y:18,autoAlpha:0,duration:.58,ease:"power3.out"},"-=.38")
-        .from(".question-layer",{x:36,autoAlpha:0,duration:.9,stagger:.16,ease:"power3.out"},"-=.22")
-        .from(".question-scene-mark",{scale:.7,autoAlpha:0,transformOrigin:"center",duration:.8,ease:"back.out(1.5)"},"-=.48")
-        .from(".question-scene-note",{y:18,autoAlpha:0,duration:.58,ease:"power3.out"},"-=.35");
-      gsap.to(".question-scene-light",{xPercent:22,ease:"none",scrollTrigger:{trigger:".question-scene",start:"top bottom",end:"bottom top",scrub:1}});
-      gsap.to(".question-scene-line",{strokeDashoffset:0,ease:"none",scrollTrigger:{trigger:".question-scene",start:"top 70%",end:"bottom 55%",scrub:1}});
+      // Scene 02: the thinking behind the work, revealed in three deliberate steps.
+      gsap.from(".clarity-chapter-head > *",{y:26,autoAlpha:0,duration:.75,stagger:.12,ease:"power3.out",scrollTrigger:{trigger:".clarity-chapter",start:"top 72%",once:true}});
+      gsap.from(".clarity-principles article",{y:30,autoAlpha:0,duration:.7,stagger:.15,ease:"power3.out",scrollTrigger:{trigger:".clarity-principles",start:"top 78%",once:true}});
       gsap.from(root.querySelectorAll(".mind-work-intro > *"),{y:38,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".mind-work-intro",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".mind-project"),{y:48,autoAlpha:0,duration:.9,ease:"power3.out",stagger:.16,scrollTrigger:{trigger:".mind-projects",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".method-heading > *"),{y:36,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".method-heading",start:"top 82%",once:true}});
@@ -139,20 +125,13 @@ export default function App() {
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Return to top" onClick={event=>{event.preventDefault();scrollTo("top");}}><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
       <BeyondScreen onExplore={()=>scrollTo("notes")}/>
-      <section id="notes" ref={fragmentsRef} className="mind-fragments question-scene" aria-labelledby="question-scene-title">
-        <div className="question-scene-copy">
-          <div className="question-scene-kicker"><span>02</span> / THE QUESTION</div>
-          <h2 id="question-scene-title" className="question-scene-title">Why is it<br/><em>this way?</em></h2>
-          <p className="question-scene-intro">The first answer is rarely the whole story. Look closer, challenge what feels familiar, and discover what might be missing.</p>
-          <div className="question-scene-prompts"><span><b>01</b> Observe what is there.</span><span><b>02</b> Question why it exists.</span><span><b>03</b> Imagine what could change.</span></div>
-          <p className="question-scene-note">Curiosity is not a detour. It is where better experiences begin.</p>
-        </div>
-        <div className="question-scene-stage" aria-hidden="true">
-          <div className="question-scene-glow"/><div className="question-layer question-layer-one"/><div className="question-layer question-layer-two"/><div className="question-layer question-layer-three"/>
-          <div className="question-scene-aperture"/><div className="question-scene-mark">?</div><div className="question-scene-light"/>
-          <svg className="question-scene-connectors" viewBox="0 0 760 560" preserveAspectRatio="none"><path className="question-scene-line" d="M42 430 C160 410 185 300 300 315 S465 360 520 230 S640 125 720 100"/><circle cx="42" cy="430" r="4"/><circle cx="300" cy="315" r="4"/><circle cx="520" cy="230" r="4"/><circle cx="720" cy="100" r="4"/></svg>
-          <div className="question-scene-caption"><span>LOOK CLOSER</span><span>THERE IS MORE THAN ONE WAY THROUGH</span></div>
-        </div>
+      <section id="notes" ref={fragmentsRef} className="mind-fragments clarity-chapter" aria-labelledby="clarity-chapter-title">
+        <div className="clarity-chapter-head"><div><span className="clarity-chapter-index">01 / THE WAY I THINK</span><h2 id="clarity-chapter-title">Good design starts<br/>before the screen.</h2></div><p>It starts by understanding what is difficult, who it affects, and what a better outcome should look like.</p></div>
+        <div className="clarity-principles">
+          <article><span>01</span><div className="clarity-principle-shape shape-observe"><i/><b/></div><h3>Look closer.</h3><p>Understand the real problem, not just the request on the surface.</p></article>
+          <article><span>02</span><div className="clarity-principle-shape shape-connect"><i/><b/><em/></div><h3>Connect the dots.</h3><p>Bring business goals, user needs and system constraints together.</p></article>
+          <article><span>03</span><div className="clarity-principle-shape shape-simplify"><i/><b/></div><h3>Make it make sense.</h3><p>Turn complexity into experiences people can navigate with confidence.</p></article>
+        </div><div className="clarity-chapter-foot"><span>THE QUESTION IS THE STARTING POINT.</span><span>THE OUTCOME IS WHAT MATTERS. <b>↓</b></span></div>
       </section>
 
       <section id="work" className="mind-work">
