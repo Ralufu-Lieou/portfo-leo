@@ -89,7 +89,8 @@ export default function App() {
   if (!hasEntered) return <IntroScreen entering={entering} onEnter={enterExperience}/>;
   return <div className="mind-site">
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Ralph Leo home"><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
-    <main id="top">\n      <BeyondScreen onExplore={()=>scrollTo("notes")}/>
+    <main id="top">
+      <BeyondScreen onExplore={()=>scrollTo("notes")}/>
       <section id="notes" className="mind-fragments">
         <div className="mind-section-head"><Label>01 / A FEW FRAGMENTS</Label><p>Some things make more sense when you don't explain them too quickly.</p></div>
         <div className="fragment-grid">
