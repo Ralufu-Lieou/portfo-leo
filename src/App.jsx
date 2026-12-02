@@ -112,12 +112,16 @@ export default function App() {
         gsap.from(heading,{y:28,autoAlpha:0,duration:.78,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 84%",once:true}});
       });
 
-      // The first content chapter unfolds in a left → centre → right rhythm.
-      const fragmentsTl=gsap.timeline({scrollTrigger:{trigger:".mind-fragments",start:"top 78%",once:true}});
-      fragmentsTl.from(".mind-fragments .mind-section-head",{y:24,autoAlpha:0,duration:.68,ease:"power3.out"})
-        .from(".fragment-large",{x:-34,autoAlpha:0,duration:.78,ease:"power3.out"},"-=.12")
-        .from(".fragment-dark",{y:34,autoAlpha:0,duration:.82,ease:"power3.out"},"-=.38")
-        .from(".fragment-note",{x:34,autoAlpha:0,duration:.78,ease:"power3.out"},"-=.38");
+      // Scene 3: the visitor arrives in a clearing and discovers its first landmarks.
+      const discoveryTl=gsap.timeline({scrollTrigger:{trigger:".mind-fragments",start:"top 74%",once:true}});
+      discoveryTl.from(".world-scene-kicker",{y:14,autoAlpha:0,duration:.45,ease:"power3.out"})
+        .from(".world-scene-title",{y:30,autoAlpha:0,duration:.75,ease:"power3.out"},"-=.18")
+        .from(".world-scene-intro",{y:18,autoAlpha:0,duration:.58,ease:"power3.out"},"-=.38")
+        .from(".world-sun",{scale:.7,autoAlpha:0,transformOrigin:"center",duration:1.1,ease:"back.out(1.5)"},"-=.22")
+        .from(".world-signpost",{y:28,autoAlpha:0,duration:.7,ease:"power3.out"},"-=.58")
+        .from(".world-discovery",{y:28,autoAlpha:0,rotate:1.2,duration:.72,ease:"power3.out",stagger:.14,clearProps:"transform"},"-=.28");
+      gsap.to(".world-hills-far",{yPercent:-5,ease:"none",scrollTrigger:{trigger:".mind-fragments",start:"top bottom",end:"bottom top",scrub:1}});
+      gsap.to(".world-path",{yPercent:-7,ease:"none",scrollTrigger:{trigger:".mind-fragments",start:"top bottom",end:"bottom top",scrub:1}});
       gsap.from(root.querySelectorAll(".mind-work-intro > *"),{y:38,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".mind-work-intro",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".mind-project"),{y:48,autoAlpha:0,duration:.9,ease:"power3.out",stagger:.16,scrollTrigger:{trigger:".mind-projects",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".method-heading > *"),{y:36,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".method-heading",start:"top 82%",once:true}});
@@ -163,13 +167,54 @@ export default function App() {
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Return to intro" onClick={event=>{event.preventDefault();returnToIntro();}}><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
       <BeyondScreen entering={entering} onExplore={()=>scrollTo("notes")}/>
-      <section id="notes" ref={fragmentsRef} className="mind-fragments">
-        <div className="mind-section-head"><Label>01 / A FEW FRAGMENTS</Label><p>Some things make more sense when you don't explain them too quickly.</p></div>
-        <div className="fragment-grid">
-          <article className="fragment fragment-large"><span className="fragment-index">THOUGHT / 01</span><p>Not everything<br/>needs to be<br/><em>obvious.</em></p><span className="fragment-foot">Sometimes the interesting part is what you discover.</span></article>
-          <article className="fragment fragment-dark"><span className="fragment-index">OBSERVATION / 02</span><div className="fragment-hand">What if<br/>we looked<br/><i>again?</i></div><span className="fragment-foot">Curiosity is a useful design tool.</span></article>
-          <article className="fragment fragment-note"><span className="fragment-index">A NOTE TO SELF / 03</span><p>I like ideas that arrive unexpectedly, stay a little longer, and make you see something familiar differently.</p><span className="fragment-foot">IMAGINATION → EXPRESSION → CONNECTION</span></article>
+      <section id="notes" ref={fragmentsRef} className="mind-fragments world-scene" aria-labelledby="world-scene-title">
+        <div className="world-scene-heading">
+          <div className="world-scene-kicker"><span>01</span> / FIRST DISCOVERIES</div>
+          <h2 id="world-scene-title" className="world-scene-title">A world of <i>thoughts.</i></h2>
+          <p className="world-scene-intro">Step a little further. This is where ideas gather, curiosity takes the lead, and familiar things begin to look different.</p>
         </div>
+        <div className="world-scene-stage" aria-label="An illustrated valley with a winding path and signpost">
+          <svg className="world-landscape-svg" viewBox="0 0 1440 650" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="world-landscape-title">
+            <title id="world-landscape-title">A winding path through a quiet green valley</title>
+            <defs>
+              <linearGradient id="worldSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e9e2d3"/><stop offset="100%" stopColor="#f5ead8"/></linearGradient>
+              <linearGradient id="worldFarHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#a7c4a9"/><stop offset="100%" stopColor="#d0d7bd"/></linearGradient>
+              <linearGradient id="worldNearHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#527e68"/><stop offset="100%" stopColor="#214d40"/></linearGradient>
+              <linearGradient id="worldPath" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e6d6b8"/><stop offset="100%" stopColor="#bba987"/></linearGradient>
+              <radialGradient id="worldGlow"><stop offset="0%" stopColor="#f7d99b" stopOpacity=".85"/><stop offset="100%" stopColor="#f7d99b" stopOpacity="0"/></radialGradient>
+            </defs>
+            <rect width="1440" height="650" fill="url(#worldSky)"/>
+            <circle className="world-sun" cx="1090" cy="150" r="160" fill="url(#worldGlow)"/>
+            <circle cx="1090" cy="150" r="43" fill="#e7b86e" opacity=".8"/>
+            <path className="world-hills-far" d="M0 330 Q130 210 270 285 T550 280 Q700 170 850 260 T1160 250 Q1300 200 1440 275 L1440 650 L0 650Z" fill="url(#worldFarHill)" opacity=".9"/>
+            <path d="M0 405 Q160 280 320 355 T620 330 Q790 255 960 340 T1250 320 Q1360 290 1440 350 L1440 650 L0 650Z" fill="#91b49a" opacity=".8"/>
+            <path d="M0 465 Q180 330 390 420 T760 400 Q950 325 1110 405 T1440 390 L1440 650 L0 650Z" fill="#719b7f"/>
+            <path d="M0 520 Q190 390 390 475 T760 465 Q980 370 1150 470 T1440 455 L1440 650 L0 650Z" fill="url(#worldNearHill)"/>
+            <path className="world-path" d="M690 650 C650 570 770 545 770 485 C770 430 670 420 710 370 C760 305 930 330 1015 285 C1075 252 1040 220 1090 195" fill="none" stroke="url(#worldPath)" strokeWidth="62" strokeLinecap="round" opacity=".96"/>
+            <path d="M690 650 C650 570 770 545 770 485 C770 430 670 420 710 370 C760 305 930 330 1015 285 C1075 252 1040 220 1090 195" fill="none" stroke="#f4e8d1" strokeWidth="2" strokeDasharray="5 14" strokeLinecap="round" opacity=".8"/>
+            <g opacity=".85" fill="#234f40">
+              <path d="M130 520l28-92 28 92h-18l25 42h-70l25-42z"/><path d="M230 480l22-72 22 72h-14l20 34h-56l20-34z"/>
+              <path d="M1190 485l31-104 31 104h-20l26 45h-74l26-45z"/><path d="M1300 520l24-80 24 80h-16l22 36h-56l22-36z"/>
+            </g>
+            <g fill="#d4ad70" opacity=".9"><circle cx="360" cy="472" r="4"/><circle cx="385" cy="458" r="3"/><circle cx="1060" cy="420" r="4"/><circle cx="1080" cy="430" r="3"/><circle cx="520" cy="520" r="3"/></g>
+            <g className="world-signpost" transform="translate(360 350)">
+              <path d="M0 0v178" stroke="#654f39" strokeWidth="12" strokeLinecap="round"/>
+              <path d="M-4 18h154l-18 38H-4z" fill="#f2e6d1" stroke="#725d43" strokeWidth="3"/>
+              <path d="M-4 67h-118l18 38H-4z" fill="#d5a46d" stroke="#725d43" strokeWidth="3"/>
+              <text x="18" y="43" fontSize="16" letterSpacing="2" fill="#315342" fontFamily="Georgia,serif">IDEAS</text>
+              <text x="-94" y="92" fontSize="14" letterSpacing="1.5" fill="#fff8e9" fontFamily="Georgia,serif">WONDER</text>
+            </g>
+            <g opacity=".8" fill="#fff8e9"><path d="M180 190q28-24 55 0q24-18 47 4q-18 5-33 3q-28 9-69-7z"/><path d="M650 125q22-20 44 0q20-14 38 3q-15 5-28 3q-23 8-54-6z"/></g>
+          </svg>
+          <div className="world-stage-caption"><span>FOLLOW THE PATH</span><span>THERE'S MORE AROUND THE BEND <b>↗</b></span></div>
+        </div>
+        <div className="world-discoveries-intro"><span>THREE THINGS TO NOTICE</span><p>Take your time. Every discovery offers a different way of seeing.</p></div>
+        <div className="fragment-grid world-discoveries">
+          <article className="fragment fragment-large world-discovery"><span className="fragment-index">DISCOVERY / 01</span><p>Not everything<br/>needs to be<br/><em>obvious.</em></p><span className="fragment-foot">Sometimes the interesting part is what you discover.</span></article>
+          <article className="fragment fragment-dark world-discovery"><span className="fragment-index">DISCOVERY / 02</span><div className="fragment-hand">What if<br/>we looked<br/><i>again?</i></div><span className="fragment-foot">Curiosity is a useful design tool.</span></article>
+          <article className="fragment fragment-note world-discovery"><span className="fragment-index">DISCOVERY / 03</span><p>I like ideas that arrive unexpectedly, stay a little longer, and make you see something familiar differently.</p><span className="fragment-foot">IMAGINATION → EXPRESSION → CONNECTION</span></article>
+        </div>
+        <div className="world-scene-exit"><span>THE PATH CONTINUES</span><span>UP AHEAD — THINGS I'VE MADE</span><span className="world-exit-mark">↘</span></div>
       </section>
 
       <section id="work" className="mind-work">
