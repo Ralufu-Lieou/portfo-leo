@@ -707,3 +707,35 @@ html{scroll-behavior:smooth}
   .entry-cta{min-height:46px!important;height:46px!important;padding-left:16px!important;gap:16px!important;font-size:11px!important}
   .entry-cta b{width:34px!important;height:34px!important;flex-basis:34px!important}
 }
+
+
+/* Mobile intro: increase the overall content scale for phone readability. */
+@media(max-width:600px){
+  .entry-content h1{
+    font-size:clamp(52px,11.5vw,68px)!important;
+    line-height:1!important;
+  }
+  .entry-content p{
+    font-size:clamp(8px,2vw,10px)!important;
+    letter-spacing:.11em!important;
+    margin:14px 0 22px!important;
+  }
+  .entry-cta{
+    min-height:52px!important;
+    height:52px!important;
+    padding:6px 7px 6px 21px!important;
+    gap:22px!important;
+    font-size:13px!important;
+  }
+  .entry-cta b{
+    width:38px!important;
+    height:38px!important;
+    flex-basis:38px!important;
+  }
+}
+@media(max-width:380px){
+  .entry-content h1{font-size:clamp(48px,13vw,54px)!important}
+  .entry-content p{font-size:8px!important;letter-spacing:.09em!important}
+  .entry-cta{min-height:48px!important;height:48px!important;font-size:12px!important}
+  .entry-cta b{width:36px!important;height:36px!important;flex-basis:36px!important}
+}
