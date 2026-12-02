@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Copy, Download, Menu, X } from 'lucide-react';
 import { PORTFOLIO_INFO, FEATURED_PROJECTS, ARCHIVE_PROJECTS, ABOUT_DATA } from './data/portfolioData';
 import ResumeModal from './components/ResumeModal';
@@ -81,6 +84,18 @@ function BeyondScreen({ onExplore, entering }) {
 }
 
 export default function App() {
+  const fragmentsRef=useRef(null);
+  useEffect(()=>{
+    const root=fragmentsRef.current;
+    if(!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ctx=gsap.context(()=>{
+      const intro=root.querySelector('.mind-section-head');
+      const cards=gsap.utils.toArray(root.querySelectorAll('.fragment'));
+      gsap.from(intro,{y:34,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:root,start:'top 78%',once:true}});
+      gsap.from(cards,{y:58,opacity:0,rotate:1.2,duration:1.05,ease:'power3.out',stagger:.16,clearProps:'transform',scrollTrigger:{trigger:root,start:'top 72%',once:true}});
+    },root);
+    return ()=>ctx.revert();
+  },[]);
   const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(false);
   const email=PORTFOLIO_INFO.email || 'ralfhleo@gmail.com';
   const scrollTo=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false);};
@@ -92,7 +107,7 @@ export default function App() {
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Ralph Leo home"><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
       <BeyondScreen entering={entering} onExplore={()=>scrollTo("notes")}/>
-      <section id="notes" className="mind-fragments">
+      <section id="notes" ref={fragmentsRef} className="mind-fragments">
         <div className="mind-section-head"><Label>01 / A FEW FRAGMENTS</Label><p>Some things make more sense when you don't explain them too quickly.</p></div>
         <div className="fragment-grid">
           <article className="fragment fragment-large"><span className="fragment-index">THOUGHT / 01</span><p>Not everything<br/>needs to be<br/><em>obvious.</em></p><span className="fragment-foot">Sometimes the interesting part is what you discover.</span></article>
