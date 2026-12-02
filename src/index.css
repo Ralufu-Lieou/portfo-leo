@@ -816,3 +816,41 @@ html{scroll-behavior:smooth}
     margin:0!important;
   }
 }
+
+
+/* Desktop composition correction: use the open sky, protect the illustrated focal area. */
+@media(min-width:1001px){
+  .entry-screen{
+    justify-content:flex-end!important;
+    align-items:center!important;
+    padding:clamp(48px,5.5vw,92px)!important;
+  }
+  .entry-content{
+    width:min(55vw,900px)!important;
+    max-width:900px!important;
+    margin:0 0 0 auto!important;
+    text-align:left!important;
+    transform:none!important;
+  }
+  .entry-content .entry-wordmark-heading{
+    width:100%!important;
+    text-align:left!important;
+  }
+  .entry-content .entry-wordmark{
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+  }
+  .entry-content > div > p{
+    margin:26px 0 34px!important;
+    text-align:left!important;
+    font-size:clamp(13px,1.05vw,17px)!important;
+    letter-spacing:.28em!important;
+    line-height:1.5!important;
+    color:#103b34!important;
+    text-shadow:0 1px 12px rgba(245,237,219,.55);
+  }
+  .entry-content .entry-cta{
+    margin:0!important;
+  }
+}
