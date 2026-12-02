@@ -1464,3 +1464,19 @@ html{scroll-behavior:smooth}
   .beyond-copy p{margin-top:17px!important;line-height:1.55!important}
   .beyond-cta{margin-top:23px!important}
 }
+
+
+/* Scene hand-off: keep Scene 2's copy quiet until the intro artwork has cleared. */
+.beyond-screen.is-revealing .beyond-copy{
+  opacity:0!important;
+  visibility:hidden!important;
+}
+.beyond-screen:not(.is-revealing) .beyond-copy{
+  visibility:visible;
+}
+@media(prefers-reduced-motion:reduce){
+  .beyond-screen.is-revealing .beyond-copy{
+    opacity:1!important;
+    visibility:visible!important;
+  }
+}
