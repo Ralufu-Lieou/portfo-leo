@@ -749,3 +749,19 @@ html{scroll-behavior:smooth}
   font-kerning:normal;
   font-feature-settings:"kern" 1,"liga" 1;
 }
+
+
+/* Custom traced Ralph Leo wordmark — semantic heading with responsive SVG artwork. */
+.entry-content .entry-wordmark-heading{
+  width:100%!important;margin:0!important;padding:0!important;
+  font-size:inherit!important;line-height:0!important;
+  letter-spacing:normal!important;white-space:normal!important;
+}
+.entry-content .entry-wordmark{
+  display:block!important;width:100%!important;max-width:700px!important;
+  height:auto!important;object-fit:contain!important;margin:0 auto!important;
+}
+@media(max-width:600px){
+  .entry-content .entry-wordmark-heading,
+  .entry-content .entry-wordmark{width:100%!important;max-width:360px!important;margin:0 auto!important}
+}
