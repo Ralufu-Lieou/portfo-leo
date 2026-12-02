@@ -1208,3 +1208,18 @@ html{scroll-behavior:smooth}
     color:rgba(16,59,52,.82)!important;
   }
 }
+
+
+/* Geometric rounded sans-serif identity descriptor (Gilroy-inspired direction). */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap');
+.entry-content > div > p{
+  font-family:'Outfit',sans-serif!important;
+  font-weight:400!important;
+}
+@media(max-width:600px){
+  .entry-content > div > p{
+    font-family:'Outfit',sans-serif!important;
+    font-weight:400!important;
+    letter-spacing:.18em!important;
+  }
+}
