@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Check, Copy, Download, Menu, X } from 'lucide-react';
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Copy, Download, Menu, X } from 'lucide-react';
 import { PORTFOLIO_INFO, FEATURED_PROJECTS, ARCHIVE_PROJECTS, ABOUT_DATA } from './data/portfolioData';
 import ResumeModal from './components/ResumeModal';
 
@@ -65,6 +65,20 @@ function IntroScreen({ entering, onEnter }) {
   </section>;
 }
 
+
+function BeyondScreen({ onExplore }) {
+  return <section className="beyond-screen" aria-labelledby="beyond-title">
+    <div className="beyond-landscape" aria-hidden="true"><img src="/images/ralph-approved-intro.webp" alt="" draggable="false" /></div>
+    <div className="beyond-wash" aria-hidden="true" />
+    <div className="beyond-copy">
+      <motion.h1 id="beyond-title" initial={{opacity:0,y:22}} animate={{opacity:1,y:0}} transition={{duration:.8,delay:.15,ease}}>What’s beyond<br/><em>my world?</em></motion.h1>
+      <motion.p initial={{opacity:0,y:16}} animate={{opacity:1,y:0}} transition={{duration:.75,delay:.3,ease}}>Explore how I see problems differently, connect ideas and turn complexity into meaningful product experiences.</motion.p>
+      <motion.button className="beyond-cta" onClick={onExplore} initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.7,delay:.45,ease}}>Explore My World <ArrowRight size={19} strokeWidth={1.7}/></motion.button>
+    </div>
+    <span className="beyond-coordinate" aria-hidden="true">A LITTLE FURTHER IN</span>
+  </section>;
+}
+
 export default function App() {
   const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(false);
   const email=PORTFOLIO_INFO.email || 'ralfhleo@gmail.com';
@@ -74,8 +88,9 @@ export default function App() {
   const featured=FEATURED_PROJECTS.slice(0,3);
   if (!hasEntered) return <IntroScreen entering={entering} onEnter={enterExperience}/>;
   return <div className="mind-site">
-    <header className="portal-header"><a href="#top" className="portal-brand">Ralph Leo<span>.</span></a><nav className={menuOpen?'portal-nav is-open':'portal-nav'}><button onClick={()=>scrollTo('work')}>Works</button><button onClick={()=>scrollTo('about')}>Process</button><button onClick={()=>scrollTo('notes')}>Playlab</button><button onClick={()=>scrollTo('about')}>About</button><button onClick={()=>setResumeOpen(true)}>Résumé ↗</button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
+    <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Ralph Leo home"><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
+      <BeyondScreen onExplore={()=>scrollTo("notes")}/>
       <section id="notes" className="mind-fragments">
         <div className="mind-section-head"><Label>01 / A FEW FRAGMENTS</Label><p>Some things make more sense when you don't explain them too quickly.</p></div>
         <div className="fragment-grid">
