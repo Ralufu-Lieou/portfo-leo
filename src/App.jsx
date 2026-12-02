@@ -29,105 +29,37 @@ function CaseStudyDialog({ project, onClose }) {
 }
 
 
-function BrushworkCanvas() {
-  const canvasRef = useRef(null);
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let frame = 0;
-    let resizeObserver;
-    let seed = 31;
-    const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-    const stroke = (points, color, width, alpha=1) => {
-      ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width;
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
-      ctx.moveTo(points[0][0],points[0][1]);
-      for(let i=1;i<points.length;i++) ctx.quadraticCurveTo(points[i-1][0],points[i-1][1],points[i][0],points[i][1]);
-      ctx.stroke(); ctx.restore();
-    };
-    const blob = (x,y,rx,ry,color) => { ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,rx,ry,rand()*.3,0,Math.PI*2);ctx.fill(); };
-    const brushBand = (pathFn, base, palette, count, width) => {
-      for(let i=0;i<count;i++){
-        const t=i/(count-1), offset=(t-.5)*width;
-        const pts=pathFn(offset);
-        stroke(pts,palette[i%palette.length],Math.max(1,width/(count*1.25)),.32+rand()*.5);
-      }
-      for(let i=0;i<Math.floor(count*.7);i++){
-        const off=(rand()-.5)*width*1.2;
-        const pts=pathFn(off);
-        const start=rand()*.75, end=Math.min(1,start+.08+rand()*.25);
-        const p0=pts[0],p1=pts[1],p2=pts[2];
-        const x=p0[0]*(1-start)+p1[0]*start, y=p0[1]*(1-start)+p1[1]*start;
-        const ex=p1[0]*(1-end)+p2[0]*end, ey=p1[1]*(1-end)+p2[1]*end;
-        stroke([[x,y],[x+(ex-x)*.55,y+(ey-y)*.55],[ex,ey]],palette[Math.floor(rand()*palette.length)],1+rand()*3,.4+rand()*.4);
-      }
-    };
-    const draw = () => {
-      const rect=canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
-      const w=Math.max(1,rect.width),h=Math.max(1,rect.height);
-      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      ctx.fillStyle='#f6eddd';ctx.fillRect(0,0,w,h);
-      const mobile=w<650;
-      const scale=mobile?w/1600:Math.max(w/1600,h/900);
-      const ox=mobile?0:(w-1600*scale)/2, oy=mobile?0:(h-900*scale)/2;
-      ctx.save();ctx.translate(ox,oy);ctx.scale(scale,scale);
-      seed=31;
-      // Warm paper wash and subtle grain
-      ctx.fillStyle='#f6eddd';ctx.fillRect(0,0,1600,900);
-      const wash=ctx.createRadialGradient(420,390,30,420,390,650);wash.addColorStop(0,'#fff3dc');wash.addColorStop(1,'#f6eddd');ctx.fillStyle=wash;ctx.fillRect(0,0,1600,900);
-      // Distant misty mountain ranges
-      const mountain=(pts,color)=>{ctx.beginPath();ctx.moveTo(pts[0][0],900);pts.forEach(p=>ctx.lineTo(p[0],p[1]));ctx.lineTo(1600,900);ctx.closePath();ctx.fillStyle=color;ctx.fill();};
-      mountain([[0,360],[90,250],[180,310],[300,205],[420,300],[560,210],[700,335],[850,225],[1010,350],[1190,245],[1370,345],[1510,260],[1600,300]],'#b5d0c6');
-      mountain([[0,470],[130,345],[260,420],[430,300],[580,435],[740,315],[910,450],[1080,350],[1260,465],[1430,355],[1600,430]],'#82b3a8');
-      mountain([[0,560],[160,440],[300,505],[500,390],[680,540],[850,410],[1040,545],[1210,425],[1400,550],[1600,450]],'#4f9387');
-      // Atmospheric dry-brush ridges
-      for(let i=0;i<120;i++){const x=rand()*1600,y=310+rand()*330;stroke([[x,y],[x+20+rand()*40,y-3+rand()*7],[x+50+rand()*70,y+rand()*5]],['#e5e6d3','#d4e3d7','#a6c9bc'][i%3],1+rand()*2,.18+rand()*.22);}
-      // Sun, layered pigment rather than a flat circle
-      const sun=ctx.createRadialGradient(390,420,15,390,420,205);sun.addColorStop(0,'#ffb84f');sun.addColorStop(.58,'#f8892d');sun.addColorStop(1,'#eb5b19');
-      ctx.beginPath();ctx.arc(390,420,190,0,Math.PI*2);ctx.fillStyle=sun;ctx.fill();
-      for(let i=0;i<950;i++){const a=rand()*Math.PI*2,r=Math.sqrt(rand())*184,x=390+Math.cos(a)*r,y=420+Math.sin(a)*r;blob(x,y,1+rand()*4,.7+rand()*3,['#ffd18a','#e85e1d','#fff0c8'][i%3]);}
-      // Distant sunlit ridge
-      stroke([[0,650],[180,625],[360,650],[520,610],[690,655],[860,610],[1050,665],[1260,620],[1460,665],[1600,640]],'#d7e3d7',34,.85);
-      // Foreground cliff silhouette and painted planes
-      mountain([[0,670],[120,640],[230,655],[345,705],[480,735],[610,825],[0,900]],'#0b302b');
-      mountain([[0,730],[160,670],[300,700],[470,780],[620,900],[0,900]],'#123f38');
-      stroke([[0,690],[130,650],[250,670],[365,710],[490,740]],'#d18a43',5,.75);
-      stroke([[30,790],[170,735],[285,780],[390,750],[530,835]],'#4c8175',8,.55);
-      // A tree with hand-drawn branching structure
-      const branches=[[[115,700],[130,595],[118,510],[140,410]],[[126,570],[70,510],[35,445]],[[125,535],[190,475],[240,420]],[[135,485],[105,430],[90,365]],[[155,490],[210,440],[270,405]],[[120,610],[70,575],[25,540]],[[145,545],[220,510],[295,470]]];
-      branches.forEach((p,i)=>stroke(p,'#102e28',i===0?15:5+rand()*5,.98));
-      // Irregular canopy masses with small leaf marks
-      const canopy=[[-10,400,110,75],[70,365,105,65],[165,375,115,70],[260,420,90,65],[15,455,85,55],[185,445,105,58]];
-      canopy.forEach(([x,y,rx,ry],i)=>{blob(x,y,rx,ry,i%2?'#123c31':'#0d332b');});
-      for(let i=0;i<620;i++){const x=rand()*390-35,y=330+rand()*175;const inside=canopy.some(([cx,cy,rx,ry])=>((x-cx)/rx)**2+((y-cy)/ry)**2<1);if(inside)blob(x,y,1+rand()*3,1+rand()*2,i%5===0?'#d58b32':i%3===0?'#2b7056':'#174b3d');}
-      // Small figure looking out over the landscape
-      blob(445,650,11,12,'#092d28');ctx.fillStyle='#092d28';ctx.beginPath();ctx.moveTo(435,665);ctx.lineTo(453,665);ctx.lineTo(460,713);ctx.lineTo(431,713);ctx.closePath();ctx.fill();stroke([[438,708],[426,741]],'#092d28',8);stroke([[451,708],[463,738]],'#092d28',8);
-      // Sweeping teal brushwork across the upper edge and lower foreground
-      brushBand(o=>[[-90+o,255],[40+o,10],[175+o,-70],[360+o,-80],[510+o,-35]],'#0e6259',['#0b554e','#176f65','#258b7e','#4e9c8d'],52,125);
-      brushBand(o=>[[970+o,900],[1130+o,790],[1320+o,710],[1510+o,650],[1710+o,610]],'#0e6259',['#0b514a','#146b61','#2a8a7d','#64a99b'],55,120);
-      // Broken dry-brush flicks around the painted strokes
-      for(let i=0;i<150;i++){const top=i<75,x=top?rand()*490-80:1000+rand()*700,y=top?rand()*260-80:620+rand()*300;const len=10+rand()*95;stroke([[x,y],[x+len*.5,y-5-rand()*10],[x+len,y-8-rand()*16]],i%4===0?'#e8e4d5':i%3===0?'#75b6a7':'#0b514a',1+rand()*3,.25+rand()*.45);}
-      // Birds
-      const bird=(x,y,s)=>{stroke([[x-s,y],[x,y-s*.55],[x+s,y]],'#123d36',3.5);};
-      bird(560,190,18);bird(625,210,13);bird(680,165,17);
-      // Fine paper grain
-      for(let i=0;i<2600;i++){const x=rand()*1600,y=rand()*900;ctx.fillStyle=rand()>.5?'rgba(80,67,42,.045)':'rgba(255,255,255,.16)';ctx.fillRect(x,y,1+rand()*1.2,1+rand()*1.2);}
-      ctx.restore();
-    };
-    const observer=new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);});
-    observer.observe(canvas);
-    draw();
-    return()=>{observer.disconnect();cancelAnimationFrame(frame);};
-  },[]);
-  return <canvas ref={canvasRef} className="entry-art entry-canvas" aria-label="An original generative painterly landscape in teal, orange and warm paper tones" role="img"/>;
+function SpatialArtwork() {
+  const ref = useRef(null);
+  const reset = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty('--tilt-x', '0deg');
+    el.style.setProperty('--tilt-y', '0deg');
+    el.style.setProperty('--shift-x', '0px');
+    el.style.setProperty('--shift-y', '0px');
+  };
+  const move = event => {
+    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const nx = (event.clientX - rect.left) / rect.width - .5;
+    const ny = (event.clientY - rect.top) / rect.height - .5;
+    el.style.setProperty('--tilt-y', `${nx * 2.2}deg`);
+    el.style.setProperty('--tilt-x', `${-ny * 1.6}deg`);
+    el.style.setProperty('--shift-x', `${nx * -7}px`);
+    el.style.setProperty('--shift-y', `${ny * -5}px`);
+  };
+  return <div ref={ref} className="spatial-artwork" onPointerMove={move} onPointerLeave={reset}>
+    <img src="/images/ralph-approved-intro.webp" alt="" draggable="false" />
+  </div>;
 }
 
 function IntroScreen({ entering, onEnter }) {
   return <section className={entering ? 'entry-screen is-entering' : 'entry-screen'}>
     <div className="entry-paper"/>
-    <BrushworkCanvas />
+    <SpatialArtwork />
     <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1>Ralph Leo<span>.</span></h1><p>PRODUCT DESIGNER <i>•</i> PRODUCT SOLUTIONIST</p><button className="entry-cta" onClick={onEnter} disabled={entering}><span>{entering ? 'Entering…' : 'Enter My World'}</span><b><ArrowUpRight size={20}/></b></button></motion.div></div>
     <div className="entry-hint">MOVE AROUND. TAKE A MOMENT.</div><div className="entry-wipe"/>
   </section>;
