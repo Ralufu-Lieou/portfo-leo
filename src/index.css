@@ -865,3 +865,63 @@ html{scroll-behavior:smooth}
     letter-spacing:.3em!important;
   }
 }
+
+
+/* Desktop intro proportions matched to the supplied reference composition. */
+@media(min-width:1001px){
+  .entry-screen{
+    justify-content:center!important;
+    align-items:center!important;
+    padding:clamp(36px,4.5vw,64px)!important;
+  }
+  .entry-content{
+    width:min(94vw,1240px)!important;
+    max-width:1240px!important;
+    margin:0 auto!important;
+    text-align:center!important;
+    transform:none!important;
+  }
+  .entry-content .entry-wordmark-heading{
+    width:100%!important;
+    text-align:center!important;
+  }
+  .entry-content .entry-wordmark{
+    display:block!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 auto!important;
+  }
+  .entry-content > div > p{
+    width:100%!important;
+    margin:clamp(18px,2.5vw,34px) auto clamp(48px,7vw,92px)!important;
+    text-align:center!important;
+    font-size:clamp(18px,1.85vw,25px)!important;
+    line-height:1.3!important;
+    letter-spacing:.42em!important;
+    color:#111!important;
+    text-shadow:none!important;
+  }
+  .entry-content .entry-cta{
+    display:flex!important;
+    width:min(53vw,700px)!important;
+    max-width:700px!important;
+    min-width:0!important;
+    height:clamp(76px,12.5vw,164px)!important;
+    min-height:clamp(76px,12.5vw,164px)!important;
+    margin:0 auto!important;
+    padding:clamp(7px,.8vw,12px)!important;
+    justify-content:space-between!important;
+    gap:20px!important;
+    border-radius:999px!important;
+    font-size:clamp(16px,1.8vw,25px)!important;
+  }
+  .entry-content .entry-cta span{
+    flex:1 1 auto!important;
+    text-align:center!important;
+  }
+  .entry-content .entry-cta b{
+    width:clamp(56px,9vw,118px)!important;
+    height:clamp(56px,9vw,118px)!important;
+    flex:0 0 clamp(56px,9vw,118px)!important;
+  }
+}
