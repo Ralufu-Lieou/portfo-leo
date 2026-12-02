@@ -779,3 +779,40 @@ html{scroll-behavior:smooth}
     margin:14px 0 22px!important;
   }
 }
+
+
+/* Editorial intro direction: oversized left-aligned wordmark with a quiet role line. */
+@media(min-width:601px){
+  .entry-screen{
+    justify-content:flex-start!important;
+    align-items:center!important;
+    padding:clamp(32px,5.5vw,88px)!important;
+  }
+  .entry-content{
+    width:min(88vw,1320px)!important;
+    max-width:1320px!important;
+    margin:0!important;
+    text-align:left!important;
+    transform:none!important;
+  }
+  .entry-content .entry-wordmark-heading{
+    width:100%!important;
+    text-align:left!important;
+  }
+  .entry-content .entry-wordmark{
+    width:100%!important;
+    max-width:100%!important;
+    margin:0!important;
+  }
+  .entry-content > div > p{
+    margin:clamp(22px,3vw,38px) 0 clamp(34px,4.2vw,58px)!important;
+    text-align:left!important;
+    font-size:clamp(15px,1.35vw,20px)!important;
+    line-height:1.4!important;
+    letter-spacing:.34em!important;
+    color:#103b34!important;
+  }
+  .entry-content .entry-cta{
+    margin:0!important;
+  }
+}
