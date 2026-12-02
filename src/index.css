@@ -1345,3 +1345,17 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){
  .entry-screen.is-entering .spatial-artwork img{transition:none!important}
 }
+
+
+/* Seamless entry: keep the destination mounted beneath the intro so the image never remounts mid-zoom. */
+.entry-screen{position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;min-height:0!important;z-index:1000!important;opacity:1;transition:opacity .24s ease .88s;}
+.entry-screen.is-entering{opacity:0;pointer-events:none;}
+.entry-screen.is-entering .spatial-artwork img{transform:scale(1.72)!important;transform-origin:50% 50%!important;transition:transform 1.12s cubic-bezier(.65,0,.25,1)!important;}
+.entry-screen.is-entering .entry-content{opacity:1!important;transform:none!important;transition:none!important;}
+.entry-screen.is-entering .entry-wipe{display:none!important;}
+.beyond-landscape img{object-position:center center!important;transform:scale(1.72)!important;transform-origin:50% 50%!important;}
+@media(max-width:600px){
+ .entry-screen.is-entering .spatial-artwork img{transform:scale(1.62)!important;transform-origin:30% 50%!important;}
+ .beyond-landscape img{object-position:30% center!important;transform:scale(1.62)!important;transform-origin:30% 50%!important;}
+}
+@media(prefers-reduced-motion:reduce){.entry-screen{transition:none!important}.entry-screen.is-entering .spatial-artwork img{transition:none!important}}
