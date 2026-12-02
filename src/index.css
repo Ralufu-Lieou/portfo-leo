@@ -925,3 +925,65 @@ html{scroll-behavior:smooth}
     flex:0 0 clamp(56px,9vw,118px)!important;
   }
 }
+
+
+/* Final desktop placement: keep the complete intro inside the open sky to the right. */
+@media(min-width:1001px){
+  .entry-screen{
+    display:block!important;
+    padding:0!important;
+  }
+  .entry-content{
+    position:absolute!important;
+    z-index:5!important;
+    top:43%!important;
+    right:5.5%!important;
+    left:auto!important;
+    width:min(45vw,900px)!important;
+    max-width:900px!important;
+    margin:0!important;
+    transform:translateY(-50%)!important;
+    text-align:center!important;
+  }
+  .entry-content .entry-wordmark-heading{
+    width:100%!important;
+    margin:0 auto!important;
+  }
+  .entry-content .entry-wordmark{
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 auto!important;
+  }
+  .entry-content > div > p{
+    width:100%!important;
+    margin:24px auto 48px!important;
+    text-align:center!important;
+    font-size:clamp(17px,1.45vw,22px)!important;
+    letter-spacing:.32em!important;
+    line-height:1.35!important;
+    color:#103b34!important;
+    text-shadow:0 1px 12px rgba(245,237,219,.65)!important;
+  }
+  .entry-content .entry-cta{
+    width:min(62%,560px)!important;
+    min-width:0!important;
+    height:clamp(72px,7.5vw,92px)!important;
+    min-height:clamp(72px,7.5vw,92px)!important;
+    margin:0 auto!important;
+    padding:6px!important;
+    gap:16px!important;
+    border-radius:999px!important;
+    font-size:clamp(15px,1.15vw,19px)!important;
+    background:rgba(255,249,235,.78)!important;
+    backdrop-filter:blur(3px);
+  }
+  .entry-content .entry-cta span{
+    flex:1 1 auto!important;
+    text-align:center!important;
+  }
+  .entry-content .entry-cta b{
+    width:clamp(54px,5.4vw,72px)!important;
+    height:clamp(54px,5.4vw,72px)!important;
+    flex:0 0 clamp(54px,5.4vw,72px)!important;
+  }
+}
