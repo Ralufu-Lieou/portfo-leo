@@ -1241,3 +1241,13 @@ html{scroll-behavior:smooth}
     font-size:clamp(16px,1.1vw,18px)!important;
   }
 }
+
+
+/* Mobile-only: enlarge the role descriptor without changing the lockup or CTA layout. */
+@media(max-width:600px){
+  .entry-content > div > p{
+    font-size:clamp(16px,4.4vw,18px)!important;
+    font-weight:400!important;
+    letter-spacing:.18em!important;
+  }
+}
