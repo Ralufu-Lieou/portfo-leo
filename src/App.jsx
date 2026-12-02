@@ -27,7 +27,7 @@ function CaseStudyDialog({ project, onClose }) {
         {project.summary && <div className="dialog-overview"><p className="eyebrow">Overview</p><p>{project.summary}</p></div>}
         {project.features?.length > 0 && <div className="dialog-overview"><p className="eyebrow">Key focus areas</p><ul>{project.features.map(item=><li key={item}><Check size={15}/>{item}</li>)}</ul></div>}
       </div>
-    </motion.article>
+    </article>
   </motion.div>}</AnimatePresence>;
 }
 
@@ -93,8 +93,8 @@ export default function App() {
   useEffect(()=>{
     const root=siteRef.current;
     if(!root || !hasEntered || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cleanups=[];
     const ctx=gsap.context(()=>{
-      const hero= root.querySelector(".beyond-copy");
       const heroTl=gsap.timeline({defaults:{ease:"power3.out"}});
       heroTl.from(".beyond-identity",{y:18,autoAlpha:0,duration:.65})
         .from(".beyond-copy h1",{y:48,autoAlpha:0,duration:1.05},"-=.28")
@@ -130,10 +130,10 @@ export default function App() {
         visual.addEventListener("pointermove",onMove);
         visual.addEventListener("pointerenter",onEnter);
         visual.addEventListener("pointerleave",onLeave);
-        ctx.add(()=>{visual.removeEventListener("pointermove",onMove);visual.removeEventListener("pointerenter",onEnter);visual.removeEventListener("pointerleave",onLeave);});
+        cleanups.push(()=>{visual.removeEventListener("pointermove",onMove);visual.removeEventListener("pointerenter",onEnter);visual.removeEventListener("pointerleave",onLeave);});
       });
     },root);
-    return ()=>ctx.revert();
+    return ()=>{cleanups.forEach(cleanup=>cleanup());ctx.revert();};
   },[hasEntered]);
   const email=PORTFOLIO_INFO.email || 'ralfhleo@gmail.com';
   const scrollTo=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false);};
@@ -158,7 +158,7 @@ export default function App() {
       <section id="work" className="mind-work">
         <div className="mind-section-head"><Label>02 / SELECTED WORK</Label><p>Real problems. Connected systems. Thoughtful outcomes.</p></div>
         <div className="mind-work-intro"><h2>Ideas are good.<br/><i>Making them work</i><br/>is better.</h2><p>My work sits where product thinking meets visual clarity — designing experiences for complex workflows, enterprise platforms and the people who rely on them.</p></div>
-        <div className="mind-projects">{featured.map((project,index)=><motion.article key={project.id} className={`mind-project mind-project-${index+1}`} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.55,ease}}>
+        <div className="mind-projects">{featured.map((project,index)=><article key={project.id} className={`mind-project mind-project-${index+1}`}>
           <button className="mind-project-visual" onClick={()=>setSelectedProject(project)} aria-label={`Open ${project.title}`}><span className="visual-index">0{index+1} — SELECTED CASE</span><span className={`visual-symbol visual-symbol-${index+1}`}>{index===0?'P':index===1?'↗':'T'}</span><span className="visual-coordinate">RL / 2026</span></button>
           <div className="mind-project-info"><div><Label>{project.category || 'PRODUCT DESIGN'} / {project.year || '2026'}</Label><h3>{project.title}</h3><p>{project.tagline || project.summary}</p></div><button onClick={()=>setSelectedProject(project)} aria-label={`Read ${project.title}`}>Explore the thinking <ArrowUpRight size={19}/></button></div>
         </motion.article>)}</div>
