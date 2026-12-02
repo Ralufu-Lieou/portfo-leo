@@ -765,3 +765,17 @@ html{scroll-behavior:smooth}
   .entry-content .entry-wordmark-heading,
   .entry-content .entry-wordmark{width:100%!important;max-width:360px!important;margin:0 auto!important}
 }
+
+
+/* Final intro descriptor: single, slightly more prominent role title. */
+.entry-content > div > p{
+  font-size:clamp(11px,.95vw,15px)!important;
+  letter-spacing:.24em!important;
+}
+@media(max-width:600px){
+  .entry-content > div > p{
+    font-size:clamp(9px,2.25vw,11px)!important;
+    letter-spacing:.13em!important;
+    margin:14px 0 22px!important;
+  }
+}
