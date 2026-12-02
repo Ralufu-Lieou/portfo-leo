@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-gsap.registerPlugin(ScrollTrigger);
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Copy, Download, Menu, X } from 'lucide-react';
 import { PORTFOLIO_INFO, FEATURED_PROJECTS, ARCHIVE_PROJECTS, ABOUT_DATA } from './data/portfolioData';
 import ResumeModal from './components/ResumeModal';
@@ -95,19 +96,28 @@ export default function App() {
     if(!root || !hasEntered || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cleanups=[];
     const ctx=gsap.context(()=>{
+      // Scene 2 waits until Scene 1 has cleared, then reveals as one thought.
       const heroTl=gsap.timeline({defaults:{ease:"power3.out"}});
-      heroTl.from(".beyond-identity",{y:18,autoAlpha:0,duration:.65})
-        .from(".beyond-copy h1",{y:48,autoAlpha:0,duration:1.05},"-=.28")
-        .from(".beyond-copy > p",{y:20,autoAlpha:0,duration:.7},"-=.48")
-        .from(".beyond-cta",{y:14,autoAlpha:0,duration:.6},"-=.35");
+      heroTl.from(".beyond-identity",{y:16,autoAlpha:0,duration:.55})
+        .from(".beyond-copy h1",{y:38,autoAlpha:0,duration:.9},"-=.18")
+        .from(".beyond-copy > p",{y:16,autoAlpha:0,duration:.62},"-=.38")
+        .from(".beyond-cta",{y:12,autoAlpha:0,duration:.52},"-=.3");
 
-      const landscape=root.querySelector(".beyond-landscape img");
-      if(landscape) gsap.to(landscape,{yPercent:9,ease:"none",scrollTrigger:{trigger:".beyond-screen",start:"top top",end:"bottom top",scrub:1}});
+      // Let the mountain layer drift more slowly than the page.
+      const landscape=root.querySelector(".beyond-landscape");
+      if(landscape) gsap.to(landscape,{yPercent:-4,ease:"none",scrollTrigger:{trigger:".beyond-screen",start:"top top",end:"bottom top",scrub:1}});
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
-        gsap.from(heading,{y:34,autoAlpha:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 84%",once:true}});
+        if(heading.closest(".mind-fragments")) return;
+        gsap.from(heading,{y:28,autoAlpha:0,duration:.78,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 84%",once:true}});
       });
-      gsap.from(root.querySelectorAll(".fragment"),{y:54,autoAlpha:0,duration:.9,ease:"power3.out",stagger:.14,scrollTrigger:{trigger:".fragment-grid",start:"top 82%",once:true}});
+
+      // The first content chapter unfolds in a left → centre → right rhythm.
+      const fragmentsTl=gsap.timeline({scrollTrigger:{trigger:".mind-fragments",start:"top 78%",once:true}});
+      fragmentsTl.from(".mind-fragments .mind-section-head",{y:24,autoAlpha:0,duration:.68,ease:"power3.out"})
+        .from(".fragment-large",{x:-34,autoAlpha:0,duration:.78,ease:"power3.out"},"-=.12")
+        .from(".fragment-dark",{y:34,autoAlpha:0,duration:.82,ease:"power3.out"},"-=.38")
+        .from(".fragment-note",{x:34,autoAlpha:0,duration:.78,ease:"power3.out"},"-=.38");
       gsap.from(root.querySelectorAll(".mind-work-intro > *"),{y:38,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".mind-work-intro",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".mind-project"),{y:48,autoAlpha:0,duration:.9,ease:"power3.out",stagger:.16,scrollTrigger:{trigger:".mind-projects",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".method-heading > *"),{y:36,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".method-heading",start:"top 82%",once:true}});
@@ -136,7 +146,14 @@ export default function App() {
     return ()=>{cleanups.forEach(cleanup=>cleanup());ctx.revert();};
   },[hasEntered]);
   const email=PORTFOLIO_INFO.email || 'ralfhleo@gmail.com';
-  const scrollTo=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false);};
+  const scrollTo=id=>{
+    const target=document.getElementById(id);
+    if(target){
+      gsap.killTweensOf(window);
+      gsap.to(window,{duration:1.12,ease:"power3.inOut",scrollTo:{y:target,offsetY:0,autoKill:true}});
+    }
+    setMenuOpen(false);
+  };
   const enterExperience=()=>{if(entering)return;setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);},850);};
   const returnToIntro=()=>{setEntering(false);setHasEntered(false);setMenuOpen(false);if(window.lenis){window.lenis.scrollTo(0,{immediate:true});}else{window.scrollTo(0,0);}};
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
