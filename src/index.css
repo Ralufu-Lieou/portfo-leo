@@ -1480,3 +1480,6 @@ html{scroll-behavior:smooth}
     visibility:visible!important;
   }
 }
+
+/* GSAP ScrollTo owns programmatic navigation; disable native smooth-scroll conflict. */
+html{scroll-behavior:auto!important}
