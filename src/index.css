@@ -1593,3 +1593,17 @@ html{scroll-behavior:auto!important}
     transform: translateY(-50%) !important;
   }
 }
+
+
+/* Scene 01 — final content-box refinement */
+@media (min-width: 1001px) {
+  .entry-content {
+    top: calc(54% - 10px) !important;
+    transform: translateY(-50%) scale(0.9) !important;
+    transform-origin: center center !important;
+  }
+
+  .entry-content > div > p {
+    color: #0d3928 !important;
+  }
+}
