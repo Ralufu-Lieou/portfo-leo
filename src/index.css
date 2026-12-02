@@ -758,7 +758,7 @@ html{scroll-behavior:smooth}
   letter-spacing:normal!important;white-space:normal!important;
 }
 .entry-content .entry-wordmark{
-  display:block!important;width:100%!important;max-width:700px!important;
+  display:block!important;width:100%!important;max-width:630px!important;
   height:auto!important;object-fit:contain!important;margin:0 auto!important;
 }
 @media(max-width:600px){
