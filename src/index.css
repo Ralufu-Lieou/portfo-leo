@@ -1579,3 +1579,17 @@ html{scroll-behavior:auto!important}
   .world-discovery{transition:none}
   .world-discovery:hover{transform:none}
 }
+
+
+/* Scene 01 content placement refinement — artwork remains untouched. */
+@media (min-width: 1001px) {
+  .entry-content {
+    top: 54% !important;
+    left: 39% !important;
+    right: auto !important;
+    width: min(42vw, 760px) !important;
+    max-width: 760px !important;
+    margin: 0 !important;
+    transform: translateY(-50%) !important;
+  }
+}
