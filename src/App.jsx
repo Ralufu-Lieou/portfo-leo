@@ -68,7 +68,7 @@ function IntroScreen({ entering, onEnter }) {
 
 function BeyondScreen({ onExplore }) {
   return <section className="beyond-screen" aria-labelledby="beyond-title">
-    <div className="beyond-landscape" aria-hidden="true"><img src="/images/ralph-approved-intro.webp" alt="" draggable="false" /></div>
+    <div className="beyond-landscape" aria-hidden="true"><img src="/images/scene-02-landscape.webp" alt="" draggable="false" /></div>
     <div className="beyond-wash" aria-hidden="true" />
     <div className="beyond-copy">
       <h1 id="beyond-title">What’s beyond<br/><em>my world?</em></h1>
