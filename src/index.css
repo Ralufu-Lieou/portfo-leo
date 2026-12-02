@@ -514,19 +514,6 @@ html{scroll-behavior:smooth}
 }
 
 
-/* Intro microcopy: quietly anchored beneath the primary action */
-.entry-content .entry-hint{
-  position:static;left:auto;bottom:auto;z-index:auto;
-  display:block;margin:20px 0 0 2px;
-  color:rgba(23,70,62,.48);font-size:8px;font-weight:500;
-  letter-spacing:.19em;line-height:1.5;text-align:left;
-  pointer-events:none;
-}
-@media(max-width:600px){
-  .entry-content .entry-hint{margin-top:16px;font-size:7px;letter-spacing:.16em}
-}
-
-
 /* Mobile intro composition: complete artwork first, readable content below */
 @media(max-width:600px){
   .entry-screen{
