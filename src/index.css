@@ -987,3 +987,33 @@ html{scroll-behavior:smooth}
     flex:0 0 clamp(54px,5.4vw,72px)!important;
   }
 }
+
+
+/* Fine-tune desktop intro scale, descriptor tracking and colour. */
+@media(min-width:1001px){
+  .entry-content{
+    width:min(41vw,790px)!important;
+  }
+  .entry-content .entry-wordmark{
+    width:100%!important;
+    max-width:100%!important;
+  }
+  .entry-content > div > p{
+    font-size:clamp(17px,1.4vw,21px)!important;
+    letter-spacing:.43em!important;
+    color:rgba(16,59,52,.72)!important;
+    margin:22px auto 42px!important;
+  }
+  .entry-content .entry-cta{
+    width:min(52%,460px)!important;
+    height:clamp(64px,6.4vw,78px)!important;
+    min-height:clamp(64px,6.4vw,78px)!important;
+    font-size:clamp(14px,1vw,17px)!important;
+    padding:5px!important;
+  }
+  .entry-content .entry-cta b{
+    width:clamp(48px,4.6vw,62px)!important;
+    height:clamp(48px,4.6vw,62px)!important;
+    flex-basis:clamp(48px,4.6vw,62px)!important;
+  }
+}
