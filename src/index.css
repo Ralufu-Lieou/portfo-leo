@@ -1128,3 +1128,33 @@ html{scroll-behavior:smooth}
     flex-basis:clamp(54px,4.4vw,62px)!important;
   }
 }
+
+
+/* Compact reference match: align the group and tighten its proportions. */
+@media(min-width:1001px){
+  .entry-content{
+    right:calc(8.5% + 140px)!important;
+    width:min(38vw,730px)!important;
+  }
+  .entry-content > div > p{
+    font-family:'Geist',Arial,sans-serif!important;
+    font-weight:300!important;
+    font-size:clamp(17px,1.25vw,20px)!important;
+    letter-spacing:.56em!important;
+    line-height:1.35!important;
+    margin:22px auto 36px!important;
+    color:rgba(16,59,52,.72)!important;
+  }
+  .entry-content .entry-cta{
+    width:min(60%,450px)!important;
+    height:clamp(68px,6.1vw,76px)!important;
+    min-height:clamp(68px,6.1vw,76px)!important;
+    padding:5px!important;
+    font-size:clamp(14px,.98vw,16px)!important;
+  }
+  .entry-content .entry-cta b{
+    width:clamp(54px,4.3vw,60px)!important;
+    height:clamp(54px,4.3vw,60px)!important;
+    flex-basis:clamp(54px,4.3vw,60px)!important;
+  }
+}
