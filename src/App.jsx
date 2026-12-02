@@ -103,9 +103,26 @@ export default function App() {
         .from(".beyond-copy > p",{y:16,autoAlpha:0,duration:.62},"-=.38")
         .from(".beyond-cta",{y:12,autoAlpha:0,duration:.52},"-=.3");
 
-      // Let the mountain layer drift more slowly than the page.
+      // Pin Scene 02 as a scroll-led passage; the next chapter rises into view.
+      const beyond=root.querySelector(".beyond-screen");
       const landscape=root.querySelector(".beyond-landscape");
-      if(landscape) gsap.to(landscape,{yPercent:-4,ease:"none",scrollTrigger:{trigger:".beyond-screen",start:"top top",end:"bottom top",scrub:1}});
+      if(beyond && landscape){
+        const passage=gsap.timeline({scrollTrigger:{trigger:beyond,start:"top top",end:"+=85%",pin:true,pinSpacing:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+        passage.to(landscape,{scale:1.12,yPercent:-5,ease:"none"},0)
+          .to(".beyond-copy",{yPercent:-22,autoAlpha:0,ease:"none"},0.18)
+          .to(".beyond-coordinate",{autoAlpha:0,y:12,ease:"none"},0.12);
+      }
+
+      // Scene 03 enters with layered depth as the visitor scrolls forward.
+      const world=root.querySelector(".mind-fragments");
+      if(world){
+        const worldTl=gsap.timeline({scrollTrigger:{trigger:world,start:"top bottom",end:"top top",scrub:1}});
+        worldTl.fromTo(".world-scene-heading",{y:90,autoAlpha:.35},{y:0,autoAlpha:1,ease:"none"},0)
+          .fromTo(".world-scene-stage",{y:110,scale:1.06},{y:0,scale:1,ease:"none"},0)
+          .fromTo(".world-stage-caption",{y:18,autoAlpha:0},{y:0,autoAlpha:1,ease:"none"},0.25);
+        gsap.to(".world-hills-far",{yPercent:-9,ease:"none",scrollTrigger:{trigger:world,start:"top bottom",end:"bottom top",scrub:1}});
+        gsap.to(".world-path",{yPercent:-13,ease:"none",scrollTrigger:{trigger:world,start:"top bottom",end:"bottom top",scrub:1}});
+      }
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
         if(heading.closest(".mind-fragments")) return;
@@ -158,7 +175,7 @@ export default function App() {
     }
     setMenuOpen(false);
   };
-  const enterExperience=()=>{if(entering)return;setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);},850);};
+  const enterExperience=()=>{if(entering)return;window.scrollTo(0,0);setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);requestAnimationFrame(()=>{ScrollTrigger.refresh();window.scrollTo(0,0);});},850);};
   const returnToIntro=()=>{gsap.killTweensOf(window);setEntering(false);setHasEntered(false);setMenuOpen(false);if(window.lenis){window.lenis.scrollTo(0,{immediate:true});}else{window.scrollTo(0,0);}};
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
