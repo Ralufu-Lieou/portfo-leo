@@ -1223,3 +1223,21 @@ html{scroll-behavior:smooth}
     letter-spacing:.18em!important;
   }
 }
+
+
+/* CTA label refinement: give the compact pill a stronger, more confident voice. */
+.entry-content .entry-cta{
+  font-size:clamp(16px,1.15vw,18px)!important;
+  font-weight:600!important;
+}
+@media(max-width:600px){
+  .entry-content .entry-cta{
+    font-size:clamp(16px,4.1vw,18px)!important;
+    font-weight:600!important;
+  }
+}
+@media(min-width:1001px){
+  .entry-content .entry-cta{
+    font-size:clamp(16px,1.1vw,18px)!important;
+  }
+}
