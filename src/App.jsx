@@ -71,8 +71,9 @@ function BeyondScreen({ onExplore, entering }) {
     <div className="beyond-landscape" aria-hidden="true"><img src="/images/scene-02-landscape.webp" alt="" draggable="false" /></div>
     <div className="beyond-wash" aria-hidden="true" />
     <div className="beyond-copy">
+      <div className="beyond-identity">RALPH LEO <span>/</span> PRODUCT DESIGNER <span>/</span> 9+ YEARS</div>
       <h1 id="beyond-title">What’s beyond<br/><em>my world?</em></h1>
-      <p>Explore how I see problems differently, connect ideas and turn complexity into meaningful product experiences.</p>
+      <p>Product Designer shaping complex problems into intuitive, meaningful digital experiences.</p>
       <button className="beyond-cta" onClick={onExplore}>Explore My World <ArrowRight size={19} strokeWidth={1.7}/></button>
     </div>
     <span className="beyond-coordinate" aria-hidden="true">A LITTLE FURTHER IN</span>
