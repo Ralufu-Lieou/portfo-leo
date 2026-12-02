@@ -85,7 +85,6 @@ function BeyondScreen({ onExplore, entering }) {
 
 export default function App() {
   const siteRef=useRef(null);
-  const fragmentsRef=useRef(null);
   const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(false);
 
   // GSAP owns the portfolio motion system. Each chapter reveals as one
