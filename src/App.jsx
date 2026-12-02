@@ -84,19 +84,57 @@ function BeyondScreen({ onExplore, entering }) {
 }
 
 export default function App() {
+  const siteRef=useRef(null);
   const fragmentsRef=useRef(null);
+  const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(false);
+
+  // GSAP owns the portfolio motion system. Each chapter reveals as one
+  // continuous narrative, and all animations are reverted when returning home.
   useEffect(()=>{
-    const root=fragmentsRef.current;
-    if(!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const root=siteRef.current;
+    if(!root || !hasEntered || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const ctx=gsap.context(()=>{
-      const intro=root.querySelector('.mind-section-head');
-      const cards=gsap.utils.toArray(root.querySelectorAll('.fragment'));
-      gsap.from(intro,{y:34,opacity:0,duration:.85,ease:'power3.out',scrollTrigger:{trigger:root,start:'top 78%',once:true}});
-      gsap.from(cards,{y:58,opacity:0,rotate:1.2,duration:1.05,ease:'power3.out',stagger:.16,clearProps:'transform',scrollTrigger:{trigger:root,start:'top 72%',once:true}});
+      const hero= root.querySelector(".beyond-copy");
+      const heroTl=gsap.timeline({defaults:{ease:"power3.out"}});
+      heroTl.from(".beyond-identity",{y:18,autoAlpha:0,duration:.65})
+        .from(".beyond-copy h1",{y:48,autoAlpha:0,duration:1.05},"-=.28")
+        .from(".beyond-copy > p",{y:20,autoAlpha:0,duration:.7},"-=.48")
+        .from(".beyond-cta",{y:14,autoAlpha:0,duration:.6},"-=.35");
+
+      const landscape=root.querySelector(".beyond-landscape img");
+      if(landscape) gsap.to(landscape,{yPercent:9,ease:"none",scrollTrigger:{trigger:".beyond-screen",start:"top top",end:"bottom top",scrub:1}});
+
+      gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
+        gsap.from(heading,{y:34,autoAlpha:0,duration:.85,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 84%",once:true}});
+      });
+      gsap.from(root.querySelectorAll(".fragment"),{y:54,autoAlpha:0,duration:.9,ease:"power3.out",stagger:.14,scrollTrigger:{trigger:".fragment-grid",start:"top 82%",once:true}});
+      gsap.from(root.querySelectorAll(".mind-work-intro > *"),{y:38,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".mind-work-intro",start:"top 82%",once:true}});
+      gsap.from(root.querySelectorAll(".mind-project"),{y:48,autoAlpha:0,duration:.9,ease:"power3.out",stagger:.16,scrollTrigger:{trigger:".mind-projects",start:"top 82%",once:true}});
+      gsap.from(root.querySelectorAll(".method-heading > *"),{y:36,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".method-heading",start:"top 82%",once:true}});
+      gsap.from(root.querySelectorAll(".method-steps article"),{y:42,autoAlpha:0,duration:.8,ease:"power3.out",stagger:.14,scrollTrigger:{trigger:".method-steps",start:"top 84%",once:true}});
+      gsap.from(root.querySelectorAll(".human-left, .human-right > *"),{y:32,autoAlpha:0,duration:.8,ease:"power3.out",stagger:.1,scrollTrigger:{trigger:".mind-human",start:"top 82%",once:true}});
+      gsap.from(root.querySelectorAll(".mind-archive-list button"),{x:-24,autoAlpha:0,duration:.65,ease:"power3.out",stagger:.08,scrollTrigger:{trigger:".mind-archive-list",start:"top 84%",once:true}});
+      gsap.from(root.querySelectorAll(".mind-footer .footer-big"),{y:42,autoAlpha:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:".mind-footer",start:"top 82%",once:true}});
+
+      // Gentle magnetic response on project artwork — no tilt or 3D library.
+      gsap.utils.toArray(root.querySelectorAll(".mind-project-visual")).forEach((visual)=>{
+        const moveX=gsap.quickTo(visual,"x",{duration:.35,ease:"power3.out"});
+        const moveY=gsap.quickTo(visual,"y",{duration:.35,ease:"power3.out"});
+        const onMove=(event)=>{
+          const rect=visual.getBoundingClientRect();
+          moveX(((event.clientX-rect.left)/rect.width-.5)*8);
+          moveY(((event.clientY-rect.top)/rect.height-.5)*8);
+        };
+        const onLeave=()=>{moveX(0);moveY(0);gsap.to(visual,{scale:1,duration:.35,ease:"power3.out"});};
+        const onEnter=()=>gsap.to(visual,{scale:1.012,duration:.35,ease:"power3.out"});
+        visual.addEventListener("pointermove",onMove);
+        visual.addEventListener("pointerenter",onEnter);
+        visual.addEventListener("pointerleave",onLeave);
+        ctx.add(()=>{visual.removeEventListener("pointermove",onMove);visual.removeEventListener("pointerenter",onEnter);visual.removeEventListener("pointerleave",onLeave);});
+      });
     },root);
     return ()=>ctx.revert();
-  },[]);
-  const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(false);
+  },[hasEntered]);
   const email=PORTFOLIO_INFO.email || 'ralfhleo@gmail.com';
   const scrollTo=id=>{document.getElementById(id)?.scrollIntoView({behavior:'smooth'});setMenuOpen(false);};
   const enterExperience=()=>{if(entering)return;setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);},850);};
@@ -104,7 +142,7 @@ export default function App() {
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
   return <>
-  <div className="mind-site">
+  <div className="mind-site" ref={siteRef}>
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Return to intro" onClick={event=>{event.preventDefault();returnToIntro();}}><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
       <BeyondScreen entering={entering} onExplore={()=>scrollTo("notes")}/>
