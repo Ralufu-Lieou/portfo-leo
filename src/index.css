@@ -1425,3 +1425,16 @@ html{scroll-behavior:smooth}
   .portal-nav button{font-size:14px!important}
   .portal-nav .portal-resume{padding:11px 16px!important}
 }
+
+
+/* Professional navigation typography: use the site's Geist UI typeface consistently. */
+.portal-nav button{
+  font-family:'Geist',Arial,sans-serif!important;
+  font-size:15px!important;
+  font-weight:500!important;
+  letter-spacing:-.015em!important;
+  line-height:1.2!important;
+  -webkit-font-smoothing:antialiased;
+}
+.portal-nav .portal-resume{font-weight:500!important;letter-spacing:-.01em!important}
+@media(max-width:800px){.portal-nav button{font-size:14px!important}}
