@@ -575,3 +575,61 @@ html{scroll-behavior:smooth}
   .entry-content h1{font-size:50px!important}
   .entry-content p{font-size:8px!important}
 }
+
+
+/* Mobile: keep the complete intro composition layered over the artwork */
+@media(max-width:600px){
+  .entry-screen{
+    height:100svh!important;min-height:640px!important;
+    padding:0!important;display:block!important;
+    background:#f5eddb!important;overflow:hidden!important;
+  }
+  .spatial-artwork{
+    position:absolute!important;inset:0!important;
+    width:100%!important;height:100%!important;
+    aspect-ratio:auto!important;overflow:hidden!important;
+  }
+  .spatial-artwork img{
+    position:absolute!important;inset:0!important;
+    width:100%!important;height:100%!important;
+    object-fit:cover!important;object-position:30% center!important;
+    transform:none!important;transition:none!important;
+  }
+  .entry-content{
+    position:absolute!important;
+    top:clamp(245px,30svh,390px)!important;
+    left:clamp(104px,31vw,250px)!important;
+    right:22px!important;bottom:auto!important;
+    width:auto!important;margin:0!important;z-index:3!important;
+    padding:0!important;
+  }
+  .entry-content h1{
+    font-size:clamp(48px,9vw,68px)!important;
+    line-height:.98!important;white-space:nowrap!important;
+    text-shadow:0 1px 12px rgba(245,237,219,.22);
+  }
+  .entry-content p{
+    margin:13px 0 24px!important;font-size:8px!important;
+    letter-spacing:.12em!important;line-height:1.7!important;
+    white-space:normal!important;
+    text-shadow:0 1px 10px rgba(245,237,219,.35);
+  }
+  .entry-cta{
+    width:min(100%,320px)!important;min-width:0!important;
+    min-height:54px!important;
+    background:rgba(245,237,219,.84)!important;
+    backdrop-filter:blur(5px);
+  }
+  .entry-content .entry-hint{
+    margin:13px 0 0 2px!important;
+    color:rgba(16,59,52,.62)!important;
+    font-size:7px!important;letter-spacing:.15em!important;
+  }
+  .entry-screen.is-entering .spatial-artwork img{transform:scale(1.04)!important}
+}
+@media(max-width:380px){
+  .entry-content{left:clamp(94px,28vw,112px)!important;right:16px!important;top:clamp(230px,29svh,300px)!important}
+  .entry-content h1{font-size:clamp(43px,12vw,48px)!important}
+  .entry-content p{font-size:7px!important;letter-spacing:.1em!important}
+  .entry-cta{min-height:50px!important}
+}
