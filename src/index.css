@@ -1359,3 +1359,33 @@ html{scroll-behavior:smooth}
  .beyond-landscape img{object-position:30% center!important;transform:scale(1.62)!important;transform-origin:30% 50%!important;}
 }
 @media(prefers-reduced-motion:reduce){.entry-screen{transition:none!important}.entry-screen.is-entering .spatial-artwork img{transition:none!important}}
+
+
+/* Scene 1 → Scene 2: reveal the destination in place, without a scale/focal-point jump. */
+.entry-screen{
+  position:fixed!important;inset:0!important;width:100vw!important;height:100svh!important;
+  min-height:0!important;z-index:1000!important;opacity:1;visibility:visible;
+  transition:opacity .72s cubic-bezier(.22,1,.36,1),visibility 0s linear .72s!important;
+  will-change:opacity;
+}
+.entry-screen.is-entering{opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity .72s cubic-bezier(.22,1,.36,1),visibility 0s linear .72s!important}
+.entry-screen .spatial-artwork img{transform:scale(1)!important;transition:transform .85s cubic-bezier(.22,1,.36,1)!important;will-change:transform}
+.entry-screen.is-entering .spatial-artwork img{transform:scale(1.12)!important;transform-origin:50% 50%!important}
+.entry-screen.is-entering .entry-content{opacity:0!important;transition:opacity .25s ease!important}
+.entry-screen .entry-wipe{display:none!important}
+.beyond-screen{opacity:1!important}
+.beyond-landscape img{
+  transform:scale(1)!important;transform-origin:50% 50%!important;
+  object-position:center center!important;transition:transform .9s cubic-bezier(.22,1,.36,1)!important;
+  will-change:transform;
+}
+.beyond-screen.is-revealing .beyond-landscape img{transform:scale(1.035)!important}
+@media(max-width:600px){
+  .entry-screen.is-entering .spatial-artwork img{transform:scale(1.1)!important;transform-origin:30% 50%!important}
+  .beyond-landscape img{object-position:30% center!important}
+  .beyond-screen.is-revealing .beyond-landscape img{transform:scale(1.025)!important;transform-origin:30% 50%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-screen,.entry-screen .spatial-artwork img,.beyond-landscape img{transition:none!important}
+  .entry-screen.is-entering .spatial-artwork img,.beyond-screen.is-revealing .beyond-landscape img{transform:none!important}
+}
