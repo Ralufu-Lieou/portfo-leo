@@ -1711,3 +1711,16 @@ body{background:var(--question-forest);color:var(--question-ivory)}
  .question-scene-caption{bottom:12px;font-size:6px;letter-spacing:.1em}
 }
 @media(prefers-reduced-motion:reduce){.question-hero-cta{transition:none}.question-orbit path,.question-scene-connectors path{stroke-dashoffset:0}}
+
+/* Fine tuning: wordmark accent, question-led headline and mobile breathing room */
+.portal-brand{position:relative}
+.portal-brand::after{content:"";position:absolute;right:1px;top:63%;width:6px;height:6px;border-radius:50%;background:var(--question-orange);box-shadow:0 0 5px rgba(231,93,36,.35)}
+.question-hero h1 span{color:var(--question-orange);font-style:normal}
+.question-hero-copy>p.question-hero-lead{margin-top:17px;color:rgba(241,236,223,.88);font:400 clamp(17px,1.5vw,21px)/1.45 'Cormorant Garamond',Georgia,serif;letter-spacing:-.01em}
+.question-hero-copy>p.question-hero-experience{margin-top:10px;color:rgba(241,236,223,.52);font:400 12px/1.7 'Geist',Arial,sans-serif;letter-spacing:.01em}
+@media(max-width:640px){
+ .question-hero{min-height:920px}
+ .question-hero-visual{inset:51% -12% 7% 4%}
+ .question-hero-copy>p.question-hero-lead{font-size:18px;margin-top:15px}
+ .question-hero-copy>p.question-hero-experience{font-size:11px;margin-top:8px}
+}
