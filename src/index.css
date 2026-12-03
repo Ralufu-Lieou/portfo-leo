@@ -1644,6 +1644,6 @@ html{scroll-behavior:auto!important}
 /* Desktop intro content group: lift the wordmark, role and CTA together slightly. */
 @media(min-width:1001px){
   .entry-content{
-    top:calc(54% - 22px)!important;
+    top:calc(54% - 42px)!important;
   }
 }
