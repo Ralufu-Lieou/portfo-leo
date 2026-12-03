@@ -111,9 +111,8 @@ export default function App() {
         const journeyTl=gsap.timeline({
           defaults:{ease:"none"},
           scrollTrigger:{
-            trigger:journey,start:"top top",end:()=>"+="+Math.round(window.innerHeight*2.8),
-            pin:journey,pinSpacing:true,scrub:0.65,anticipatePin:1,
-            invalidateOnRefresh:true,refreshPriority:2
+            trigger:journey.parentElement,start:"top top",end:"bottom bottom",
+            scrub:0.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
           }
         });
         journeyTl.to(artwork,{scale:1.12,xPercent:2,yPercent:-1,duration:1.0},0)
@@ -173,6 +172,7 @@ export default function App() {
   <div className="mind-site" ref={siteRef}>
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Return to intro" onClick={event=>{event.preventDefault();returnToIntro();}}><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
+      <div className="journey-track">
       <section id="journey" className="journey-stage" aria-label="A continuous journey through Ralph Leo’s world">
         <div className="journey-artwork" aria-hidden="true"><img src="/images/scene-02-landscape.webp" alt="" draggable="false"/><div className="journey-artwork-shade"/></div>
         <div className="journey-progress" aria-hidden="true"><span/></div>
@@ -199,6 +199,7 @@ export default function App() {
         </div>
         <div className="journey-scroll-cue">KEEP EXPLORING <span>↓</span></div>
       </section>
+      </div>
 
       <section id="work" className="mind-work">
         <div className="mind-section-head"><Label>02 / SELECTED WORK</Label><p>Real problems. Connected systems. Thoughtful outcomes.</p></div>
