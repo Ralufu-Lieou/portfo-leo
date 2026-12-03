@@ -1932,3 +1932,17 @@ html,body{overflow-x:clip}
     background:linear-gradient(180deg,rgba(248,241,229,.34) 0%,rgba(248,241,229,.16) 48%,rgba(248,241,229,0) 78%)!important;
   }
 }
+
+
+/* Let the illustrated world carry more visual weight as the journey advances. */
+.journey-stage .journey-artwork img{
+  filter:saturate(1.18) contrast(1.06);
+}
+.journey-stage .journey-artwork-shade{
+  background:linear-gradient(90deg,rgba(248,241,229,.42) 0%,rgba(248,241,229,.27) 29%,rgba(248,241,229,.08) 52%,rgba(248,241,229,0) 70%)!important;
+}
+@media(max-width:760px){
+  .journey-stage .journey-artwork-shade{
+    background:linear-gradient(180deg,rgba(248,241,229,.32) 0%,rgba(248,241,229,.13) 48%,rgba(248,241,229,0) 78%)!important;
+  }
+}
