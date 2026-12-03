@@ -1723,3 +1723,95 @@ html{scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){
   .thoughts-landscape-image{transform:none!important}
 }
+
+
+/* CONTINUOUS JOURNEY — one persistent landscape, narrative layers evolve on scroll. */
+.journey-stage{
+  position:relative!important;isolation:isolate;display:block!important;
+  height:100svh;min-height:620px;overflow:hidden!important;
+  padding:0!important;background:#f6eee1!important;color:#173e32;
+}
+.journey-artwork{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#f6eee1}
+.journey-artwork img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center center;
+  transform:scale(1.02);will-change:transform;
+}
+.journey-artwork-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(248,241,229,.25),rgba(248,241,229,.06) 55%,rgba(248,241,229,.02));opacity:.08}
+.journey-copy{
+  position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  padding:clamp(90px,12vh,140px) 8vw 70px;
+}
+.journey-copy-intro{opacity:1;visibility:visible}
+.journey-copy-intro .beyond-identity{margin-bottom:22px}
+.journey-copy-intro h1{
+  margin:0;color:#173e32;font:400 clamp(66px,9vw,124px)/.78 'Cormorant Garamond',Georgia,serif;
+  letter-spacing:-.055em;
+}
+.journey-copy-intro h1 em{display:inline-block;margin-top:.08em;color:#d46b3b;font-weight:400}
+.journey-copy-intro>p{max-width:590px;margin:24px auto 0;color:#50665a;font:400 15px/1.65 'Geist',Arial,sans-serif}
+.journey-copy-intro .beyond-cta{margin-top:28px}
+.journey-copy-thoughts{align-items:flex-start;text-align:left;padding-left:10vw;padding-right:10vw}
+.journey-copy-thoughts .world-scene-kicker,.journey-copy-pillars .world-scene-kicker{
+  color:#557263;font:600 10px/1.4 'Geist',Arial,sans-serif;letter-spacing:.2em
+}
+.journey-copy-thoughts h2{
+  max-width:900px;margin:20px 0 14px;color:#173e32;
+  font:400 clamp(68px,9vw,120px)/.86 'Cormorant Garamond',Georgia,serif;letter-spacing:-.055em
+}
+.journey-copy-thoughts h2 i{color:#d46b3b;font-weight:400}
+.journey-copy-thoughts>p{max-width:510px;margin:8px 0 0;color:#52685c;font:400 15px/1.75 'Geist',Arial,sans-serif}
+.journey-side-note{
+  position:absolute;left:10vw;bottom:54px;color:#5d7467;
+  font:600 8px/1.4 'Geist',Arial,sans-serif;letter-spacing:.19em
+}
+.journey-copy-pillars{align-items:stretch;justify-content:center;text-align:left;padding:100px 7vw 82px}
+.journey-copy-pillars .world-scene-kicker{margin:0 0 30px 2px}
+.journey-pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:1240px}
+.journey-pillar-grid article{
+  min-height:260px;padding:26px 25px 30px;
+  background:rgba(248,242,230,.88);border:1px solid rgba(36,75,59,.14);
+  box-shadow:0 18px 45px rgba(30,65,50,.08);backdrop-filter:blur(8px)
+}
+.journey-pillar-grid article:nth-child(2){background:rgba(31,73,59,.92);color:#f5eddf}
+.journey-pillar-grid article>span{color:#668071;font:600 8px/1.4 'Geist',Arial,sans-serif;letter-spacing:.17em}
+.journey-pillar-grid article:nth-child(2)>span{color:#d1ddce}
+.journey-pillar-grid h3{
+  margin:48px 0 13px;color:#254a3b;
+  font:400 clamp(32px,3.4vw,48px)/.98 'Cormorant Garamond',Georgia,serif;letter-spacing:-.035em
+}
+.journey-pillar-grid article:nth-child(2) h3{color:#f5eddf}
+.journey-pillar-grid p{max-width:320px;margin:0;color:#627467;font:400 13px/1.75 'Geist',Arial,sans-serif}
+.journey-pillar-grid article:nth-child(2) p{color:#d8e0d4}
+.journey-copy-pillars .journey-side-note{left:7vw;bottom:32px}
+.journey-progress{position:absolute;z-index:5;left:0;right:0;bottom:0;height:3px;background:rgba(23,62,50,.12)}
+.journey-progress span{display:block;width:100%;height:100%;background:#d46b3b;transform:scaleX(0);transform-origin:left center}
+.journey-scroll-cue{
+  position:absolute;z-index:5;right:5vw;bottom:30px;color:#50685a;
+  font:600 8px/1.4 'Geist',Arial,sans-serif;letter-spacing:.17em
+}
+.journey-scroll-cue span{margin-left:10px;color:#d46b3b;font-size:15px}
+@media(max-width:760px){
+  .journey-stage{min-height:580px}
+  .journey-artwork img{object-position:45% center}
+  .journey-copy{padding:100px 24px 66px}
+  .journey-copy-intro .beyond-identity{font-size:8px;letter-spacing:.12em;margin-bottom:18px}
+  .journey-copy-intro h1{font-size:clamp(58px,13vw,82px);line-height:.84}
+  .journey-copy-intro>p{max-width:340px;font-size:13px;margin-top:18px}
+  .journey-copy-intro .beyond-cta{margin-top:22px}
+  .journey-copy-thoughts{padding:100px 26px 76px;justify-content:center}
+  .journey-copy-thoughts h2{font-size:clamp(58px,13vw,82px);line-height:.88}
+  .journey-copy-thoughts>p{max-width:330px;font-size:13px}
+  .journey-side-note{left:26px;right:26px;bottom:54px;font-size:7px;letter-spacing:.12em}
+  .journey-copy-pillars{padding:92px 20px 72px}
+  .journey-copy-pillars .world-scene-kicker{margin:0 0 16px 3px}
+  .journey-pillar-grid{grid-template-columns:1fr;gap:8px}
+  .journey-pillar-grid article{min-height:0;padding:15px 18px 16px}
+  .journey-pillar-grid h3{font-size:30px;margin:10px 0 5px}
+  .journey-pillar-grid p{font-size:11px;line-height:1.5}
+  .journey-copy-pillars .journey-side-note{left:20px;bottom:23px}
+  .journey-scroll-cue{right:20px;bottom:22px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-artwork img{transform:none!important}
+}
