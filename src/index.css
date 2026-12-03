@@ -2266,3 +2266,12 @@ html,body{overflow-x:clip}
 .mind-work .mind-project-3 .mind-project-visual {
   background: #cfe2d8;
 }
+
+
+/* Project preview surround matched to the supplied warm landscape cream */
+.mind-work .mind-project-visual,
+.mind-work .mind-project-1 .mind-project-visual,
+.mind-work .mind-project-2 .mind-project-visual,
+.mind-work .mind-project-3 .mind-project-visual {
+  background: #FFF0D1;
+}
