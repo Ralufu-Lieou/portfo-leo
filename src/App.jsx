@@ -96,17 +96,32 @@ export default function App() {
     if(!root || !hasEntered || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cleanups=[];
     const ctx=gsap.context(()=>{
-      // One pinned visual world carries the story; only the narrative layers change.
+      // Pin a full-viewport stage. The timeline uses non-overlapping chapters
+      // so no narrative layer can leak into the next one.
       const journey=root.querySelector(".journey-stage");
       if(journey){
-        const journeyTl=gsap.timeline({scrollTrigger:{trigger:journey,start:"top top",end:"+=260%",pin:true,pinSpacing:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
-        journeyTl.fromTo(".journey-artwork img",{scale:1.02,xPercent:0,yPercent:0},{scale:1.17,xPercent:3,yPercent:-2,ease:"none"},0)
-          .fromTo(".journey-copy-intro",{autoAlpha:1,y:0},{autoAlpha:0,y:-45,ease:"none"},0.18)
-          .fromTo(".journey-copy-thoughts",{autoAlpha:0,y:55},{autoAlpha:1,y:0,ease:"none"},0.28)
-          .to(".journey-copy-thoughts",{autoAlpha:0,y:-35,ease:"none"},0.58)
-          .fromTo(".journey-copy-pillars",{autoAlpha:0,y:55},{autoAlpha:1,y:0,ease:"none"},0.62)
-          .fromTo(".journey-progress span",{scaleX:0},{scaleX:1,ease:"none"},0);
-        gsap.to(".journey-artwork-shade",{opacity:.22,ease:"none",scrollTrigger:{trigger:journey,start:"top top",end:"+=260%",scrub:1}});
+        const artwork=journey.querySelector(".journey-artwork img");
+        const intro=journey.querySelector(".journey-copy-intro");
+        const thoughts=journey.querySelector(".journey-copy-thoughts");
+        const pillars=journey.querySelector(".journey-copy-pillars");
+        const progress=journey.querySelector(".journey-progress span");
+        gsap.set([intro],{autoAlpha:1,y:0});
+        gsap.set([thoughts,pillars],{autoAlpha:0,y:35});
+        gsap.set(progress,{scaleX:0,transformOrigin:"left center"});
+        const journeyTl=gsap.timeline({
+          defaults:{ease:"none"},
+          scrollTrigger:{
+            trigger:journey,start:"top top",end:()=>"+="+Math.round(window.innerHeight*2.8),
+            pin:journey,pinSpacing:true,scrub:0.65,anticipatePin:1,
+            invalidateOnRefresh:true,refreshPriority:2
+          }
+        });
+        journeyTl.to(artwork,{scale:1.12,xPercent:2,yPercent:-1,duration:1.0},0)
+          .to(progress,{scaleX:1,duration:1.0},0)
+          .to(intro,{autoAlpha:0,y:-28,duration:.14},.18)
+          .to(thoughts,{autoAlpha:1,y:0,duration:.14},.34)
+          .to(thoughts,{autoAlpha:0,y:-24,duration:.12},.57)
+          .to(pillars,{autoAlpha:1,y:0,duration:.16},.73);
       }
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
@@ -114,10 +129,6 @@ export default function App() {
         gsap.from(heading,{y:28,autoAlpha:0,duration:.78,ease:"power3.out",scrollTrigger:{trigger:heading,start:"top 84%",once:true}});
       });
 
-      // Scene 3: the visitor arrives in a clearing and discovers its first landmarks.
-      const discoveryTl=gsap.timeline({scrollTrigger:{trigger:".mind-fragments",start:"top 74%",once:true}});
-      discoveryTl.from(".thoughts-intro-row",{y:18,autoAlpha:0,duration:.55,ease:"power3.out"})
-        .from(".thought-pillar",{y:34,autoAlpha:0,duration:.72,ease:"power3.out",stagger:.14},"-=.2");
       gsap.from(root.querySelectorAll(".mind-work-intro > *"),{y:38,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".mind-work-intro",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".mind-project"),{y:48,autoAlpha:0,duration:.9,ease:"power3.out",stagger:.16,scrollTrigger:{trigger:".mind-projects",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".method-heading > *"),{y:36,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".method-heading",start:"top 82%",once:true}});
