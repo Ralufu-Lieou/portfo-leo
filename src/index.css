@@ -2063,3 +2063,88 @@ html,body{overflow-x:clip}
  .qc-layout{grid-template-columns:16% 1fr;gap:5px;padding:6px}.qc-brand-mark{font-size:12px}.qc-body{grid-template-columns:1fr 1fr}
  .qc-artboard{min-height:105px;padding:7px}.qc-art-head{font-size:9px}.qc-checks{padding:5px}.qc-checks>div:not(.qc-issue){font-size:5px;gap:2px}
 }
+
+
+/* SELECTED WORK — carry the landscape palette into the portfolio */
+.mind-work {
+  position: relative;
+  isolation: isolate;
+  padding: 105px 5.5vw 130px;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(177,205,169,.38), transparent 34%),
+    radial-gradient(ellipse at 88% 42%, rgba(214,190,133,.20), transparent 38%),
+    linear-gradient(180deg, #edf0df 0%, #f3eddf 34%, #f5efdf 100%);
+  color: #173f32;
+}
+.mind-work::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 190px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(111,166,135,.12), transparent);
+}
+.mind-work .mind-section-head {
+  border-bottom-color: rgba(23,63,50,.24);
+}
+.mind-work .mind-section-head .mind-label {
+  color: #b4773c;
+}
+.mind-work .mind-section-head p,
+.mind-work-intro > p {
+  color: #5d7064;
+}
+.mind-work-intro h2 {
+  color: #173f32;
+  font-size: clamp(54px, 7.2vw, 104px);
+  letter-spacing: -.085em;
+}
+.mind-work-intro h2 i {
+  color: #bd7545;
+}
+.mind-projects {
+  border-top-color: rgba(23,63,50,.22);
+}
+.mind-project {
+  border-bottom-color: rgba(23,63,50,.22);
+}
+.mind-project-visual,
+.mind-project-1 .mind-project-visual,
+.mind-project-2 .mind-project-visual,
+.mind-project-3 .mind-project-visual {
+  background: linear-gradient(145deg, #d5e2d0 0%, #e7e5d2 58%, #d8e3d7 100%);
+  border: 1px solid rgba(39,91,67,.15);
+  box-shadow: 0 18px 42px rgba(39,74,52,.09);
+}
+.mind-project-2 .mind-project-visual {
+  background: linear-gradient(145deg, #dce6d9 0%, #e9e3d4 100%);
+}
+.mind-project-3 .mind-project-visual {
+  background: linear-gradient(145deg, #d5e2d7 0%, #e9e5d7 100%);
+}
+.visual-index, .visual-coordinate {
+  color: #587365;
+}
+.mind-project-info h3 {
+  color: #173f32;
+}
+.mind-project-info p {
+  color: #5d7064;
+}
+.mind-project-info > button {
+  color: #946333;
+  border-bottom-color: #b9854d;
+}
+.mind-project-visual .preview-window {
+  box-shadow: 0 20px 45px rgba(28,63,44,.16);
+}
+@media (max-width: 800px) {
+  .mind-work { padding-top: 82px; }
+  .mind-work-intro h2 { font-size: clamp(48px, 9vw, 76px); }
+}
+@media (max-width: 600px) {
+  .mind-work { padding: 76px 20px 88px; }
+  .mind-work-intro { gap: 24px; }
+  .mind-work-intro h2 { font-size: clamp(44px, 12vw, 66px); }
+}
