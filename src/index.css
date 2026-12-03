@@ -1955,3 +1955,22 @@ html,body{overflow-x:clip}
 /* Raise the Scene 02 narrative content without affecting the artwork. */
 .journey-stage .journey-copy-thoughts{transform:translateY(-50px)!important}
 @media(max-width:760px){.journey-stage .journey-copy-thoughts{transform:translateY(-50px)!important}}
+
+
+/* Refine the three idea cards: lighter proportions, clearer surfaces, calmer spacing. */
+.journey-copy-pillars .world-scene-kicker{margin-bottom:24px!important}
+.journey-pillar-grid{gap:18px!important}
+.journey-pillar-grid article{
+  min-height:236px!important;
+  padding:24px 23px 26px!important;
+  background:rgba(250,246,237,.96)!important;
+  backdrop-filter:blur(5px)!important;
+}
+.journey-pillar-grid article:nth-child(2){background:rgba(31,73,59,.96)!important}
+.journey-pillar-grid h3{margin-top:40px!important}
+@media(max-width:760px){
+  .journey-copy-pillars .world-scene-kicker{margin-bottom:16px!important}
+  .journey-pillar-grid{gap:8px!important}
+  .journey-pillar-grid article{min-height:0!important;padding:15px 18px 16px!important}
+  .journey-pillar-grid h3{margin:10px 0 5px!important}
+}
