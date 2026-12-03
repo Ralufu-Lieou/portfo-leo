@@ -1860,3 +1860,39 @@ html,body{overflow-x:clip}
   width:100%!important;
   height:100%!important;
 }
+
+
+/* Stable sticky-scene architecture — no ScrollTrigger pinSpacer or pin calculations. */
+.mind-site{overflow:visible!important}
+.journey-track{
+  position:relative!important;
+  display:block!important;
+  height:380vh!important;
+  min-height:380vh!important;
+  overflow:visible!important;
+}
+.journey-stage{
+  position:sticky!important;
+  top:0!important;
+  height:100vh!important;
+  min-height:100vh!important;
+  max-height:100vh!important;
+  width:100%!important;
+  overflow:hidden!important;
+  contain:none!important;
+  transform:none!important;
+}
+.journey-stage .journey-artwork,
+.journey-stage .journey-copy{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+}
+.journey-stage .journey-artwork img{
+  display:block!important;width:100%!important;height:100%!important;
+  min-height:100%!important;object-fit:cover!important;
+}
+@media(max-width:760px){
+  .journey-track{height:360vh!important;min-height:360vh!important}
+}
