@@ -1630,3 +1630,12 @@ html{scroll-behavior:auto!important}
     object-position:center 53%!important;
   }
 }
+
+
+/* Mobile intro role contrast: warm ivory lettering over the darker tree canopy. */
+@media(max-width:600px){
+  .entry-content > div > p{
+    color:#fff4df!important;
+    text-shadow:0 2px 10px rgba(13,57,40,.58)!important;
+  }
+}
