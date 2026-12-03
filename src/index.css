@@ -1920,3 +1920,15 @@ html,body{overflow-x:clip}
 /* Small final lift for Scene 02 intro content only. */
 .journey-stage .journey-copy-intro{transform:translateY(-80px)!important}
 @media(max-width:760px){.journey-stage .journey-copy-intro{transform:translateY(-48px)!important}}
+
+
+/* Give the narrative copy a calmer reading zone while the landscape moves in. */
+.journey-stage .journey-artwork-shade{
+  opacity:1!important;
+  background:linear-gradient(90deg,rgba(248,241,229,.58) 0%,rgba(248,241,229,.38) 30%,rgba(248,241,229,.12) 54%,rgba(248,241,229,0) 72%)!important;
+}
+@media(max-width:760px){
+  .journey-stage .journey-artwork-shade{
+    background:linear-gradient(180deg,rgba(248,241,229,.34) 0%,rgba(248,241,229,.16) 48%,rgba(248,241,229,0) 78%)!important;
+  }
+}
