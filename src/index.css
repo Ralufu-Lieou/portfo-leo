@@ -2275,3 +2275,12 @@ html,body{overflow-x:clip}
 .mind-work .mind-project-3 .mind-project-visual {
   background: #FFF0D1;
 }
+
+
+/* Final override: the individual project preview classes carry !important fills */
+.mind-work .mind-project-visual.project-preview,
+.mind-work .mind-project-visual.project-preview-1,
+.mind-work .mind-project-visual.project-preview-2,
+.mind-work .mind-project-visual.project-preview-3 {
+  background: #FFF0D1 !important;
+}
