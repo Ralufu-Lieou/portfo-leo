@@ -183,7 +183,6 @@ export default function App() {
           <button className="beyond-cta" onClick={()=>{const stage=document.querySelector(".journey-stage");if(stage){gsap.to(window,{duration:1.05,ease:"power3.inOut",scrollTo:{y:stage.offsetTop+window.innerHeight*.9,autoKill:true}});}}}>Explore My World <ArrowRight size={19} strokeWidth={1.7}/></button>
         </div>
         <div className="journey-copy journey-copy-thoughts" style={{opacity:0,visibility:"hidden"}}>
-          <div className="world-scene-kicker"><span>01</span> / FIRST DISCOVERIES</div>
           <h2>A world of <i>thoughts.</i></h2>
           <p>I look a little closer, ask better questions and connect what others might see as separate. That is where meaningful ideas begin.</p>
           <span className="journey-side-note">GOOD DESIGN BEGINS BEFORE THE FIRST SCREEN</span>
