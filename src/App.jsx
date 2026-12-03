@@ -122,9 +122,9 @@ export default function App() {
           .to(thoughts,{autoAlpha:1,y:0,duration:.14},.34)
           .to(thoughts,{autoAlpha:0,y:-24,duration:.12},.57)
           .to(pillars,{autoAlpha:1,y:0,duration:.16},.73)
-          // Let the illustrated world dissolve into the same paper tone as the next chapter.
-          .to(pillars,{autoAlpha:0,y:-14,duration:.08},.93)
-          .to(artwork,{autoAlpha:0,duration:.10},.90);
+          // Keep the landscape alive until the sticky chapter releases into Selected Work.
+          // Only the thought cards leave near the very end; never fade the whole world to blank.
+          .to(pillars,{autoAlpha:0,y:-10,duration:.035},.965);
       }
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
