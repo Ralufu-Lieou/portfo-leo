@@ -2377,3 +2377,150 @@ html,body{overflow-x:clip}
     background: rgba(247,239,226,.88);
   }
 }
+
+
+/* MOBILE SCROLL RECOVERY — replace the pinned desktop story with natural touch scrolling */
+@media (max-width: 760px) {
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  .mind-site, #top, main {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+  .journey-track {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  .journey-stage {
+    position: relative !important;
+    top: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: #f6eee1 !important;
+  }
+  .journey-artwork {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 42svh !important;
+    min-height: 260px !important;
+    max-height: 420px !important;
+    overflow: hidden !important;
+    flex: none !important;
+  }
+  .journey-artwork img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    object-fit: cover !important;
+    object-position: 66% center !important;
+    transform: none !important;
+  }
+  .journey-artwork-shade {
+    background: linear-gradient(180deg, transparent 55%, rgba(246,238,225,.35) 100%) !important;
+  }
+  .journey-progress { display: none !important; }
+  .journey-stage .journey-copy,
+  .journey-stage .journey-copy-intro,
+  .journey-stage .journey-copy-thoughts,
+  .journey-stage .journey-copy-pillars {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 54px 24px !important;
+    margin: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    background: #f6eee1 !important;
+  }
+  .journey-stage .journey-copy-intro {
+    padding-top: 42px !important;
+    padding-bottom: 64px !important;
+    text-align: center !important;
+  }
+  .journey-copy-intro .beyond-identity {
+    font-size: 8px !important;
+    letter-spacing: .13em !important;
+    line-height: 1.8 !important;
+  }
+  .journey-copy-intro h1 {
+    font-size: clamp(48px, 12vw, 72px) !important;
+    line-height: .92 !important;
+    margin: 18px 0 0 !important;
+  }
+  .journey-copy-intro > p {
+    max-width: 360px !important;
+    margin: 18px auto 0 !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+  }
+  .journey-copy-intro .journey-scroll-prompt {
+    align-self: center !important;
+    margin-top: 26px !important;
+  }
+  .journey-copy-thoughts {
+    border-top: 1px solid rgba(24,62,50,.14) !important;
+    text-align: left !important;
+  }
+  .journey-copy-thoughts h2 {
+    font-size: clamp(46px, 11vw, 64px) !important;
+    line-height: .95 !important;
+  }
+  .journey-copy-thoughts > p {
+    max-width: 440px !important;
+    margin-top: 18px !important;
+    font-size: 14px !important;
+    line-height: 1.75 !important;
+  }
+  .journey-copy-pillars {
+    padding-top: 36px !important;
+    padding-bottom: 58px !important;
+  }
+  .journey-pillar-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  .journey-pillar-grid article {
+    min-height: 0 !important;
+    padding: 20px !important;
+  }
+  .journey-pillar-grid h3 {
+    margin: 8px 0 !important;
+    font-size: 30px !important;
+  }
+  .journey-pillar-grid p {
+    font-size: 12px !important;
+    line-height: 1.65 !important;
+  }
+  .journey-side-note { display: none !important; }
+  .portal-header {
+    position: sticky !important;
+    top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+}
