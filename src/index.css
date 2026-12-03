@@ -1815,3 +1815,17 @@ html{scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){
   .journey-artwork img{transform:none!important}
 }
+
+
+/* ScrollTrigger pinning fix: ancestors must not clip the pinned journey stage. */
+.mind-site{overflow:visible!important}
+html,body{overflow-x:clip}
+.journey-stage{overflow:hidden!important;contain:layout paint}
+.journey-copy-thoughts,.journey-copy-pillars{pointer-events:none}
+.journey-copy-intro{pointer-events:auto}
+.journey-copy-thoughts[style*="visibility: hidden"],
+.journey-copy-pillars[style*="visibility: hidden"]{visibility:hidden}
+.journey-artwork{z-index:0}
+.journey-artwork-shade{z-index:1}
+.journey-copy{z-index:2}
+.journey-progress,.journey-scroll-cue{z-index:4}
