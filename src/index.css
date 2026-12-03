@@ -2148,3 +2148,56 @@ html,body{overflow-x:clip}
   .mind-work-intro { gap: 24px; }
   .mind-work-intro h2 { font-size: clamp(44px, 12vw, 66px); }
 }
+
+
+/* SELECTED WORK — quieter palette, fewer decorative layers */
+.mind-work {
+  position: relative;
+  isolation: auto;
+  padding: 100px 5.5vw 120px;
+  background: #eeeae0;
+  color: #193d30;
+}
+.mind-work::before { content: none; }
+.mind-work .mind-section-head {
+  border-bottom-color: rgba(25,61,48,.18);
+}
+.mind-work .mind-section-head .mind-label { color: #a86c42; }
+.mind-work .mind-section-head p,
+.mind-work-intro > p { color: #69756b; }
+.mind-work-intro { padding: 48px 0 58px; }
+.mind-work-intro h2 {
+  color: #193d30;
+  font-size: clamp(54px, 7.5vw, 104px);
+  letter-spacing: -.09em;
+}
+.mind-work-intro h2 i {
+  color: #c56e4d;
+}
+.mind-projects {
+  border-top-color: rgba(25,61,48,.18);
+}
+.mind-project {
+  border-bottom-color: rgba(25,61,48,.18);
+  padding: 38px 0;
+}
+.mind-project-visual,
+.mind-project-1 .mind-project-visual,
+.mind-project-2 .mind-project-visual,
+.mind-project-3 .mind-project-visual {
+  background: #dce3d5;
+  border: 0;
+  box-shadow: none;
+}
+.mind-project-2 .mind-project-visual { background: #e2e4d8; }
+.mind-project-3 .mind-project-visual { background: #d9e1d8; }
+.visual-index, .visual-coordinate { color: #607367; }
+.mind-project-info h3 { color: #193d30; }
+.mind-project-info p { color: #69756b; }
+.mind-project-info > button {
+  color: #a86c42;
+  border-bottom-color: rgba(168,108,66,.55);
+}
+.mind-project-visual .preview-window {
+  box-shadow: 0 10px 24px rgba(28,55,41,.10);
+}
