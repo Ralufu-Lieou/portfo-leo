@@ -1950,3 +1950,8 @@ html,body{overflow-x:clip}
 
 /* Anchor the scroll zoom on the distant city so it grows into the focal point. */
 .journey-stage .journey-artwork img{transform-origin:72% 57%!important}
+
+
+/* Raise the Scene 02 narrative content without affecting the artwork. */
+.journey-stage .journey-copy-thoughts{transform:translateY(-50px)!important}
+@media(max-width:760px){.journey-stage .journey-copy-thoughts{transform:translateY(-50px)!important}}
