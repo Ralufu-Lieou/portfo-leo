@@ -1910,3 +1910,8 @@ html,body{overflow-x:clip}
 /* Fine-tune: lift Scene 02 intro content a little further. */
 .journey-stage .journey-copy-intro{transform:translateY(-52px)!important}
 @media(max-width:760px){.journey-stage .journey-copy-intro{transform:translateY(-30px)!important}}
+
+
+/* Final vertical adjustment requested for the Scene 02 intro group. */
+.journey-stage .journey-copy-intro{transform:translateY(-68px)!important}
+@media(max-width:760px){.journey-stage .journey-copy-intro{transform:translateY(-40px)!important}}
