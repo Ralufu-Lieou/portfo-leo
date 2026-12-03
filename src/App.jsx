@@ -96,31 +96,17 @@ export default function App() {
     if(!root || !hasEntered || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cleanups=[];
     const ctx=gsap.context(()=>{
-      // Scene 2 waits until Scene 1 has cleared, then reveals as one thought.
-      const heroTl=gsap.timeline({defaults:{ease:"power3.out"}});
-      heroTl.from(".beyond-identity",{y:16,autoAlpha:0,duration:.55})
-        .from(".beyond-copy h1",{y:38,autoAlpha:0,duration:.9},"-=.18")
-        .from(".beyond-copy > p",{y:16,autoAlpha:0,duration:.62},"-=.38")
-        .from(".beyond-cta",{y:12,autoAlpha:0,duration:.52},"-=.3");
-
-      // Pin Scene 02 as a scroll-led passage; the next chapter rises into view.
-      const beyond=root.querySelector(".beyond-screen");
-      const landscape=root.querySelector(".beyond-landscape");
-      if(beyond && landscape){
-        const passage=gsap.timeline({scrollTrigger:{trigger:beyond,start:"top top",end:"+=85%",pin:true,pinSpacing:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
-        passage.to(landscape,{scale:1.12,yPercent:-5,ease:"none"},0)
-          .to(".beyond-copy",{yPercent:-22,autoAlpha:0,ease:"none"},0.18)
-          .to(".beyond-coordinate",{autoAlpha:0,y:12,ease:"none"},0.12);
-      }
-
-      // Scene 03 enters with layered depth as the visitor scrolls forward.
-      const world=root.querySelector(".mind-fragments");
-      if(world){
-        const worldTl=gsap.timeline({scrollTrigger:{trigger:world,start:"top bottom",end:"top top",scrub:1}});
-        worldTl.fromTo(".thoughts-heading",{y:70,autoAlpha:.35},{y:0,autoAlpha:1,ease:"none"},0)
-          .fromTo(".thoughts-landscape-image",{scale:1.1,yPercent:5},{scale:1,yPercent:0,ease:"none"},0)
-          .fromTo(".thoughts-landscape-caption",{y:18,autoAlpha:0},{y:0,autoAlpha:1,ease:"none"},0.25);
-        gsap.to(".thoughts-landscape-image",{yPercent:-8,ease:"none",scrollTrigger:{trigger:world,start:"top bottom",end:"bottom top",scrub:1}});
+      // One pinned visual world carries the story; only the narrative layers change.
+      const journey=root.querySelector(".journey-stage");
+      if(journey){
+        const journeyTl=gsap.timeline({scrollTrigger:{trigger:journey,start:"top top",end:"+=260%",pin:true,pinSpacing:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+        journeyTl.fromTo(".journey-artwork img",{scale:1.02,xPercent:0,yPercent:0},{scale:1.17,xPercent:3,yPercent:-2,ease:"none"},0)
+          .fromTo(".journey-copy-intro",{autoAlpha:1,y:0},{autoAlpha:0,y:-45,ease:"none"},0.18)
+          .fromTo(".journey-copy-thoughts",{autoAlpha:0,y:55},{autoAlpha:1,y:0,ease:"none"},0.28)
+          .to(".journey-copy-thoughts",{autoAlpha:0,y:-35,ease:"none"},0.58)
+          .fromTo(".journey-copy-pillars",{autoAlpha:0,y:55},{autoAlpha:1,y:0,ease:"none"},0.62)
+          .fromTo(".journey-progress span",{scaleX:0},{scaleX:1,ease:"none"},0);
+        gsap.to(".journey-artwork-shade",{opacity:.22,ease:"none",scrollTrigger:{trigger:journey,start:"top top",end:"+=260%",scrub:1}});
       }
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
@@ -176,25 +162,31 @@ export default function App() {
   <div className="mind-site" ref={siteRef}>
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Return to intro" onClick={event=>{event.preventDefault();returnToIntro();}}><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
-      <BeyondScreen entering={entering} onExplore={()=>scrollTo("notes")}/>
-      <section id="notes" ref={fragmentsRef} className="mind-fragments world-scene thoughts-scene" aria-labelledby="world-scene-title">
-        <div className="world-scene-heading thoughts-heading">
+      <section id="journey" className="journey-stage" aria-label="A continuous journey through Ralph Leo’s world">
+        <div className="journey-artwork" aria-hidden="true"><img src="/images/scene-02-landscape.webp" alt="" draggable="false"/><div className="journey-artwork-shade"/></div>
+        <div className="journey-progress" aria-hidden="true"><span/></div>
+        <div className="journey-copy journey-copy-intro">
+          <div className="beyond-identity">RALPH LEO <span>/</span> PRODUCT DESIGNER <span>/</span> 9+ YEARS</div>
+          <h1>What’s beyond<br/><em>my world?</em></h1>
+          <p>Product Designer shaping complex problems into intuitive, meaningful digital experiences.</p>
+          <button className="beyond-cta" onClick={()=>scrollTo("work")}>Explore My World <ArrowRight size={19} strokeWidth={1.7}/></button>
+        </div>
+        <div className="journey-copy journey-copy-thoughts">
           <div className="world-scene-kicker"><span>01</span> / FIRST DISCOVERIES</div>
-          <h2 id="world-scene-title" className="world-scene-title">A world of <i>thoughts.</i></h2>
-          <p className="world-scene-intro">I look a little closer, ask better questions and connect what others might see as separate. That is where meaningful ideas begin.</p>
+          <h2>A world of <i>thoughts.</i></h2>
+          <p>I look a little closer, ask better questions and connect what others might see as separate. That is where meaningful ideas begin.</p>
+          <span className="journey-side-note">GOOD DESIGN BEGINS BEFORE THE FIRST SCREEN</span>
         </div>
-        <div className="thoughts-landscape" aria-label="Painterly teal mountains and a winding path through a valley">
-          <img className="thoughts-landscape-image" src="/images/scene-02-landscape.webp" alt="" draggable="false"/>
-          <div className="thoughts-landscape-wash"/>
-          <div className="thoughts-landscape-caption"><span>OBSERVE WHAT IS THERE</span><span>FOLLOW WHAT COULD BE <b>↗</b></span></div>
+        <div className="journey-copy journey-copy-pillars">
+          <div className="world-scene-kicker"><span>01</span> / HOW IDEAS TAKE SHAPE</div>
+          <div className="journey-pillar-grid">
+            <article><span>01 / OBSERVE</span><h3>Look closer.</h3><p>Understand people, context and the small details that reveal what is really happening.</p></article>
+            <article><span>02 / QUESTION</span><h3>Challenge the obvious.</h3><p>Unpack assumptions, frame the right problem and explore what could work better.</p></article>
+            <article><span>03 / CONNECT</span><h3>Find the pattern.</h3><p>Bring user needs, business goals and connected workflows into one clearer experience.</p></article>
+          </div>
+          <span className="journey-side-note">THE THINKING BECOMES REAL — SELECTED WORK AHEAD</span>
         </div>
-        <div className="thoughts-intro-row"><span>HOW IDEAS TAKE SHAPE</span><p>Good design often begins before the first screen.</p></div>
-        <div className="thought-pillars">
-          <article className="thought-pillar"><span className="thought-pillar-index">01 / OBSERVE</span><h3>Look closer.</h3><p>Understand people, context and the small details that reveal what is really happening.</p><span className="thought-pillar-mark">◌</span></article>
-          <article className="thought-pillar thought-pillar-dark"><span className="thought-pillar-index">02 / QUESTION</span><h3>Challenge the obvious.</h3><p>Unpack assumptions, frame the right problem and explore what could work better.</p><span className="thought-pillar-mark">?</span></article>
-          <article className="thought-pillar"><span className="thought-pillar-index">03 / CONNECT</span><h3>Find the pattern.</h3><p>Bring user needs, business goals and connected workflows into one clearer experience.</p><span className="thought-pillar-mark">∞</span></article>
-        </div>
-        <div className="world-scene-exit"><span>THE THINKING BECOMES REAL</span><span>UP AHEAD — SELECTED WORK</span><span className="world-exit-mark">↘</span></div>
+        <div className="journey-scroll-cue">KEEP EXPLORING <span>↓</span></div>
       </section>
 
       <section id="work" className="mind-work">
