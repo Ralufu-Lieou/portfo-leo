@@ -2201,3 +2201,59 @@ html,body{overflow-x:clip}
 .mind-project-visual .preview-window {
   box-shadow: 0 10px 24px rgba(28,55,41,.10);
 }
+
+
+/* Case studies unfold one at a time as the visitor scrolls */
+.mind-work .mind-projects {
+  border-top: 0;
+}
+.mind-work .mind-project {
+  min-height: min(70vh, 720px);
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  gap: 9%;
+  align-content: center;
+  padding: 8vh 0;
+  border-bottom: 1px solid rgba(25,61,48,.16);
+}
+.mind-work .mind-project-2 {
+  grid-template-columns: minmax(260px, .85fr) minmax(0, 1.15fr);
+}
+.mind-work .mind-project-2 .mind-project-visual {
+  order: 2;
+}
+.mind-work .mind-project-visual {
+  aspect-ratio: 1.42;
+  align-self: center;
+}
+.mind-work .mind-project-info {
+  min-height: 250px;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px 0;
+}
+.mind-work .mind-project-info h3 {
+  max-width: 440px;
+  margin: 16px 0 12px;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.02;
+}
+.mind-work .mind-project-info p {
+  max-width: 360px;
+  font-size: 13px;
+  line-height: 1.85;
+}
+.mind-work .mind-project-info > button {
+  margin-top: 12px;
+}
+@media (max-width: 800px) {
+  .mind-work .mind-project,
+  .mind-work .mind-project-2 {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 54px 0;
+  }
+  .mind-work .mind-project-2 .mind-project-visual { order: 0; }
+  .mind-work .mind-project-visual { aspect-ratio: 1.35; }
+  .mind-work .mind-project-info { min-height: 0; padding: 0 2px; }
+}
