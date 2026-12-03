@@ -1946,3 +1946,7 @@ html,body{overflow-x:clip}
     background:linear-gradient(180deg,rgba(248,241,229,.32) 0%,rgba(248,241,229,.13) 48%,rgba(248,241,229,0) 78%)!important;
   }
 }
+
+
+/* Anchor the scroll zoom on the distant city so it grows into the focal point. */
+.journey-stage .journey-artwork img{transform-origin:72% 57%!important}
