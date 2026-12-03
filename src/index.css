@@ -2284,3 +2284,76 @@ html,body{overflow-x:clip}
 .mind-work .mind-project-visual.project-preview-3 {
   background: #FFF0D1 !important;
 }
+
+
+/* Hero invitation — a quiet, tactile scroll cue instead of a conventional CTA */
+.journey-scroll-prompt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  margin-top: 31px;
+  padding: 10px 4px;
+  border: 0;
+  background: transparent;
+  color: rgba(16,59,52,.78);
+  cursor: pointer;
+  transition: color .25s ease, transform .25s ease;
+}
+.journey-scroll-prompt:hover {
+  color: #bd704d;
+  transform: translateY(3px);
+}
+.scroll-mouse {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  width: 19px;
+  height: 29px;
+  border: 1.35px solid currentColor;
+  border-radius: 12px;
+}
+.scroll-mouse i {
+  display: block;
+  width: 2px;
+  height: 6px;
+  margin-top: 5px;
+  border-radius: 2px;
+  background: currentColor;
+  animation: scroll-wheel 1.45s cubic-bezier(.45,0,.55,1) infinite;
+}
+.scroll-prompt-copy {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .2em;
+}
+.scroll-prompt-arrow {
+  display: inline-block;
+  margin-left: 1px;
+  color: #bd704d;
+  font-size: 17px;
+  line-height: 1;
+  animation: scroll-nudge 1.45s ease-in-out infinite;
+}
+@keyframes scroll-wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  65% { transform: translateY(8px); opacity: .18; }
+  100% { transform: translateY(8px); opacity: 0; }
+}
+@keyframes scroll-nudge {
+  0%,100% { transform: translateY(-2px); }
+  50% { transform: translateY(4px); }
+}
+.journey-scroll-prompt:focus-visible {
+  outline: 2px solid #bd704d;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+@media(max-width:640px) {
+  .journey-scroll-prompt { margin-top: 25px; gap: 11px; }
+  .scroll-prompt-copy { font-size: 8px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scroll-mouse i, .scroll-prompt-arrow { animation: none; }
+  .journey-scroll-prompt { transition: none; }
+}
