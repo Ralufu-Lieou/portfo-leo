@@ -115,7 +115,7 @@ export default function App() {
             scrub:0.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
           }
         });
-        journeyTl.to(artwork,{scale:1.12,xPercent:2,yPercent:-1,duration:1.0},0)
+        journeyTl.to(artwork,{scale:1.3,xPercent:5,yPercent:1,duration:1.0},0)
           .to(progress,{scaleX:1,duration:1.0},0)
           .to(intro,{autoAlpha:0,y:-28,duration:.14},.18)
           .to(thoughts,{autoAlpha:1,y:0,duration:.14},.34)
