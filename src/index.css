@@ -2357,3 +2357,23 @@ html,body{overflow-x:clip}
   .scroll-mouse i, .scroll-prompt-arrow { animation: none; }
   .journey-scroll-prompt { transition: none; }
 }
+
+
+/* Persistent navigation: stays available while the visitor explores the page */
+.portal-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 120 !important;
+  margin-bottom: -82px;
+  background: rgba(247,239,226,.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(24,62,50,.10);
+  box-shadow: 0 4px 22px rgba(24,62,50,.035);
+}
+@media(max-width:640px) {
+  .portal-header {
+    margin-bottom: -68px;
+    background: rgba(247,239,226,.88);
+  }
+}
