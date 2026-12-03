@@ -1974,3 +1974,8 @@ html,body{overflow-x:clip}
   .journey-pillar-grid article{min-height:0!important;padding:15px 18px 16px!important}
   .journey-pillar-grid h3{margin:10px 0 5px!important}
 }
+
+
+/* Tighten the handoff from the immersive journey into selected work. */
+.mind-work{padding-top:36px!important}
+@media(max-width:760px){.mind-work{padding-top:28px!important}}
