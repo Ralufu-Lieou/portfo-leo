@@ -169,15 +169,15 @@ export default function App() {
           <div className="beyond-identity">RALPH LEO <span>/</span> PRODUCT DESIGNER <span>/</span> 9+ YEARS</div>
           <h1>What’s beyond<br/><em>my world?</em></h1>
           <p>Product Designer shaping complex problems into intuitive, meaningful digital experiences.</p>
-          <button className="beyond-cta" onClick={()=>scrollTo("work")}>Explore My World <ArrowRight size={19} strokeWidth={1.7}/></button>
+          <button className="beyond-cta" onClick={()=>{const stage=document.querySelector(".journey-stage");if(stage){gsap.to(window,{duration:1.05,ease:"power3.inOut",scrollTo:{y:stage.offsetTop+window.innerHeight*.9,autoKill:true}});}}}>Explore My World <ArrowRight size={19} strokeWidth={1.7}/></button>
         </div>
-        <div className="journey-copy journey-copy-thoughts">
+        <div className="journey-copy journey-copy-thoughts" style={{opacity:0,visibility:"hidden"}}>
           <div className="world-scene-kicker"><span>01</span> / FIRST DISCOVERIES</div>
           <h2>A world of <i>thoughts.</i></h2>
           <p>I look a little closer, ask better questions and connect what others might see as separate. That is where meaningful ideas begin.</p>
           <span className="journey-side-note">GOOD DESIGN BEGINS BEFORE THE FIRST SCREEN</span>
         </div>
-        <div className="journey-copy journey-copy-pillars">
+        <div className="journey-copy journey-copy-pillars" style={{opacity:0,visibility:"hidden"}}>
           <div className="world-scene-kicker"><span>01</span> / HOW IDEAS TAKE SHAPE</div>
           <div className="journey-pillar-grid">
             <article><span>01 / OBSERVE</span><h3>Look closer.</h3><p>Understand people, context and the small details that reveal what is really happening.</p></article>
