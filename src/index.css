@@ -1607,3 +1607,18 @@ html{scroll-behavior:auto!important}
     color: #0d3928 !important;
   }
 }
+
+
+/* Mobile intro: anchor the landscape to its left edge so the seated character stays in frame. */
+@media(max-width:600px){
+  .entry-screen .spatial-artwork img{
+    object-fit:cover!important;
+    object-position:left center!important;
+    transform:none!important;
+  }
+  .entry-screen.is-entering .spatial-artwork img{
+    object-position:left center!important;
+    transform:scale(1.1)!important;
+    transform-origin:left center!important;
+  }
+}
