@@ -120,7 +120,10 @@ export default function App() {
           .to(intro,{autoAlpha:0,y:-28,duration:.14},.18)
           .to(thoughts,{autoAlpha:1,y:0,duration:.14},.34)
           .to(thoughts,{autoAlpha:0,y:-24,duration:.12},.57)
-          .to(pillars,{autoAlpha:1,y:0,duration:.16},.73);
+          .to(pillars,{autoAlpha:1,y:0,duration:.16},.73)
+          // Let the illustrated world dissolve into the same paper tone as the next chapter.
+          .to(pillars,{autoAlpha:0,y:-14,duration:.08},.93)
+          .to(artwork,{autoAlpha:0,duration:.10},.90);
       }
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
