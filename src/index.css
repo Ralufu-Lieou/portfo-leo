@@ -2257,3 +2257,12 @@ html,body{overflow-x:clip}
   .mind-work .mind-project-visual { aspect-ratio: 1.35; }
   .mind-work .mind-project-info { min-height: 0; padding: 0 2px; }
 }
+
+
+/* Match the project-stage fills to the soft teal mist in the landscape artwork */
+.mind-work .mind-project-visual,
+.mind-work .mind-project-1 .mind-project-visual,
+.mind-work .mind-project-2 .mind-project-visual,
+.mind-work .mind-project-3 .mind-project-visual {
+  background: #cfe2d8;
+}
