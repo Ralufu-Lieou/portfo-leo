@@ -1622,3 +1622,11 @@ html{scroll-behavior:auto!important}
     transform-origin:left center!important;
   }
 }
+
+
+/* Desktop intro artwork: lift the complete scene slightly within the viewport. */
+@media(min-width:1001px){
+  .entry-screen .spatial-artwork img{
+    object-position:center 53%!important;
+  }
+}
