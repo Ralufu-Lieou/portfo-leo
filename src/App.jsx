@@ -117,11 +117,10 @@ export default function App() {
       const world=root.querySelector(".mind-fragments");
       if(world){
         const worldTl=gsap.timeline({scrollTrigger:{trigger:world,start:"top bottom",end:"top top",scrub:1}});
-        worldTl.fromTo(".world-scene-heading",{y:90,autoAlpha:.35},{y:0,autoAlpha:1,ease:"none"},0)
-          .fromTo(".world-scene-stage",{y:110,scale:1.06},{y:0,scale:1,ease:"none"},0)
-          .fromTo(".world-stage-caption",{y:18,autoAlpha:0},{y:0,autoAlpha:1,ease:"none"},0.25);
-        gsap.to(".world-hills-far",{yPercent:-9,ease:"none",scrollTrigger:{trigger:world,start:"top bottom",end:"bottom top",scrub:1}});
-        gsap.to(".world-path",{yPercent:-13,ease:"none",scrollTrigger:{trigger:world,start:"top bottom",end:"bottom top",scrub:1}});
+        worldTl.fromTo(".thoughts-heading",{y:70,autoAlpha:.35},{y:0,autoAlpha:1,ease:"none"},0)
+          .fromTo(".thoughts-landscape-image",{scale:1.1,yPercent:5},{scale:1,yPercent:0,ease:"none"},0)
+          .fromTo(".thoughts-landscape-caption",{y:18,autoAlpha:0},{y:0,autoAlpha:1,ease:"none"},0.25);
+        gsap.to(".thoughts-landscape-image",{yPercent:-8,ease:"none",scrollTrigger:{trigger:world,start:"top bottom",end:"bottom top",scrub:1}});
       }
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
@@ -131,14 +130,8 @@ export default function App() {
 
       // Scene 3: the visitor arrives in a clearing and discovers its first landmarks.
       const discoveryTl=gsap.timeline({scrollTrigger:{trigger:".mind-fragments",start:"top 74%",once:true}});
-      discoveryTl.from(".world-scene-kicker",{y:14,autoAlpha:0,duration:.45,ease:"power3.out"})
-        .from(".world-scene-title",{y:30,autoAlpha:0,duration:.75,ease:"power3.out"},"-=.18")
-        .from(".world-scene-intro",{y:18,autoAlpha:0,duration:.58,ease:"power3.out"},"-=.38")
-        .from(".world-sun",{scale:.7,autoAlpha:0,transformOrigin:"center",duration:1.1,ease:"back.out(1.5)"},"-=.22")
-        .from(".world-signpost",{y:28,autoAlpha:0,duration:.7,ease:"power3.out"},"-=.58")
-        .from(".world-discovery",{y:28,autoAlpha:0,rotate:1.2,duration:.72,ease:"power3.out",stagger:.14,clearProps:"transform"},"-=.28");
-      gsap.to(".world-hills-far",{yPercent:-5,ease:"none",scrollTrigger:{trigger:".mind-fragments",start:"top bottom",end:"bottom top",scrub:1}});
-      gsap.to(".world-path",{yPercent:-7,ease:"none",scrollTrigger:{trigger:".mind-fragments",start:"top bottom",end:"bottom top",scrub:1}});
+      discoveryTl.from(".thoughts-intro-row",{y:18,autoAlpha:0,duration:.55,ease:"power3.out"})
+        .from(".thought-pillar",{y:34,autoAlpha:0,duration:.72,ease:"power3.out",stagger:.14},"-=.2");
       gsap.from(root.querySelectorAll(".mind-work-intro > *"),{y:38,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".mind-work-intro",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".mind-project"),{y:48,autoAlpha:0,duration:.9,ease:"power3.out",stagger:.16,scrollTrigger:{trigger:".mind-projects",start:"top 82%",once:true}});
       gsap.from(root.querySelectorAll(".method-heading > *"),{y:36,autoAlpha:0,duration:.85,ease:"power3.out",stagger:.12,scrollTrigger:{trigger:".method-heading",start:"top 82%",once:true}});
