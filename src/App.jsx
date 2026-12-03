@@ -184,54 +184,24 @@ export default function App() {
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Return to intro" onClick={event=>{event.preventDefault();returnToIntro();}}><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
       <BeyondScreen entering={entering} onExplore={()=>scrollTo("notes")}/>
-      <section id="notes" ref={fragmentsRef} className="mind-fragments world-scene" aria-labelledby="world-scene-title">
-        <div className="world-scene-heading">
+      <section id="notes" ref={fragmentsRef} className="mind-fragments world-scene thoughts-scene" aria-labelledby="world-scene-title">
+        <div className="world-scene-heading thoughts-heading">
           <div className="world-scene-kicker"><span>01</span> / FIRST DISCOVERIES</div>
           <h2 id="world-scene-title" className="world-scene-title">A world of <i>thoughts.</i></h2>
-          <p className="world-scene-intro">Step a little further. This is where ideas gather, curiosity takes the lead, and familiar things begin to look different.</p>
+          <p className="world-scene-intro">I look a little closer, ask better questions and connect what others might see as separate. That is where meaningful ideas begin.</p>
         </div>
-        <div className="world-scene-stage" aria-label="An illustrated valley with a winding path and signpost">
-          <svg className="world-landscape-svg" viewBox="0 0 1440 650" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="world-landscape-title">
-            <title id="world-landscape-title">A winding path through a quiet green valley</title>
-            <defs>
-              <linearGradient id="worldSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e9e2d3"/><stop offset="100%" stopColor="#f5ead8"/></linearGradient>
-              <linearGradient id="worldFarHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#a7c4a9"/><stop offset="100%" stopColor="#d0d7bd"/></linearGradient>
-              <linearGradient id="worldNearHill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#527e68"/><stop offset="100%" stopColor="#214d40"/></linearGradient>
-              <linearGradient id="worldPath" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#e6d6b8"/><stop offset="100%" stopColor="#bba987"/></linearGradient>
-              <radialGradient id="worldGlow"><stop offset="0%" stopColor="#f7d99b" stopOpacity=".85"/><stop offset="100%" stopColor="#f7d99b" stopOpacity="0"/></radialGradient>
-            </defs>
-            <rect width="1440" height="650" fill="url(#worldSky)"/>
-            <circle className="world-sun" cx="1090" cy="150" r="160" fill="url(#worldGlow)"/>
-            <circle cx="1090" cy="150" r="43" fill="#e7b86e" opacity=".8"/>
-            <path className="world-hills-far" d="M0 330 Q130 210 270 285 T550 280 Q700 170 850 260 T1160 250 Q1300 200 1440 275 L1440 650 L0 650Z" fill="url(#worldFarHill)" opacity=".9"/>
-            <path d="M0 405 Q160 280 320 355 T620 330 Q790 255 960 340 T1250 320 Q1360 290 1440 350 L1440 650 L0 650Z" fill="#91b49a" opacity=".8"/>
-            <path d="M0 465 Q180 330 390 420 T760 400 Q950 325 1110 405 T1440 390 L1440 650 L0 650Z" fill="#719b7f"/>
-            <path d="M0 520 Q190 390 390 475 T760 465 Q980 370 1150 470 T1440 455 L1440 650 L0 650Z" fill="url(#worldNearHill)"/>
-            <path className="world-path" d="M690 650 C650 570 770 545 770 485 C770 430 670 420 710 370 C760 305 930 330 1015 285 C1075 252 1040 220 1090 195" fill="none" stroke="url(#worldPath)" strokeWidth="62" strokeLinecap="round" opacity=".96"/>
-            <path d="M690 650 C650 570 770 545 770 485 C770 430 670 420 710 370 C760 305 930 330 1015 285 C1075 252 1040 220 1090 195" fill="none" stroke="#f4e8d1" strokeWidth="2" strokeDasharray="5 14" strokeLinecap="round" opacity=".8"/>
-            <g opacity=".85" fill="#234f40">
-              <path d="M130 520l28-92 28 92h-18l25 42h-70l25-42z"/><path d="M230 480l22-72 22 72h-14l20 34h-56l20-34z"/>
-              <path d="M1190 485l31-104 31 104h-20l26 45h-74l26-45z"/><path d="M1300 520l24-80 24 80h-16l22 36h-56l22-36z"/>
-            </g>
-            <g fill="#d4ad70" opacity=".9"><circle cx="360" cy="472" r="4"/><circle cx="385" cy="458" r="3"/><circle cx="1060" cy="420" r="4"/><circle cx="1080" cy="430" r="3"/><circle cx="520" cy="520" r="3"/></g>
-            <g className="world-signpost" transform="translate(360 350)">
-              <path d="M0 0v178" stroke="#654f39" strokeWidth="12" strokeLinecap="round"/>
-              <path d="M-4 18h154l-18 38H-4z" fill="#f2e6d1" stroke="#725d43" strokeWidth="3"/>
-              <path d="M-4 67h-118l18 38H-4z" fill="#d5a46d" stroke="#725d43" strokeWidth="3"/>
-              <text x="18" y="43" fontSize="16" letterSpacing="2" fill="#315342" fontFamily="Georgia,serif">IDEAS</text>
-              <text x="-94" y="92" fontSize="14" letterSpacing="1.5" fill="#fff8e9" fontFamily="Georgia,serif">WONDER</text>
-            </g>
-            <g opacity=".8" fill="#fff8e9"><path d="M180 190q28-24 55 0q24-18 47 4q-18 5-33 3q-28 9-69-7z"/><path d="M650 125q22-20 44 0q20-14 38 3q-15 5-28 3q-23 8-54-6z"/></g>
-          </svg>
-          <div className="world-stage-caption"><span>FOLLOW THE PATH</span><span>THERE'S MORE AROUND THE BEND <b>↗</b></span></div>
+        <div className="thoughts-landscape" aria-label="Painterly teal mountains and a winding path through a valley">
+          <img className="thoughts-landscape-image" src="/images/scene-02-landscape.webp" alt="" draggable="false"/>
+          <div className="thoughts-landscape-wash"/>
+          <div className="thoughts-landscape-caption"><span>OBSERVE WHAT IS THERE</span><span>FOLLOW WHAT COULD BE <b>↗</b></span></div>
         </div>
-        <div className="world-discoveries-intro"><span>THREE THINGS TO NOTICE</span><p>Take your time. Every discovery offers a different way of seeing.</p></div>
-        <div className="fragment-grid world-discoveries">
-          <article className="fragment fragment-large world-discovery"><span className="fragment-index">DISCOVERY / 01</span><p>Not everything<br/>needs to be<br/><em>obvious.</em></p><span className="fragment-foot">Sometimes the interesting part is what you discover.</span></article>
-          <article className="fragment fragment-dark world-discovery"><span className="fragment-index">DISCOVERY / 02</span><div className="fragment-hand">What if<br/>we looked<br/><i>again?</i></div><span className="fragment-foot">Curiosity is a useful design tool.</span></article>
-          <article className="fragment fragment-note world-discovery"><span className="fragment-index">DISCOVERY / 03</span><p>I like ideas that arrive unexpectedly, stay a little longer, and make you see something familiar differently.</p><span className="fragment-foot">IMAGINATION → EXPRESSION → CONNECTION</span></article>
+        <div className="thoughts-intro-row"><span>HOW IDEAS TAKE SHAPE</span><p>Good design often begins before the first screen.</p></div>
+        <div className="thought-pillars">
+          <article className="thought-pillar"><span className="thought-pillar-index">01 / OBSERVE</span><h3>Look closer.</h3><p>Understand people, context and the small details that reveal what is really happening.</p><span className="thought-pillar-mark">◌</span></article>
+          <article className="thought-pillar thought-pillar-dark"><span className="thought-pillar-index">02 / QUESTION</span><h3>Challenge the obvious.</h3><p>Unpack assumptions, frame the right problem and explore what could work better.</p><span className="thought-pillar-mark">?</span></article>
+          <article className="thought-pillar"><span className="thought-pillar-index">03 / CONNECT</span><h3>Find the pattern.</h3><p>Bring user needs, business goals and connected workflows into one clearer experience.</p><span className="thought-pillar-mark">∞</span></article>
         </div>
-        <div className="world-scene-exit"><span>THE PATH CONTINUES</span><span>UP AHEAD — THINGS I'VE MADE</span><span className="world-exit-mark">↘</span></div>
+        <div className="world-scene-exit"><span>THE THINKING BECOMES REAL</span><span>UP AHEAD — SELECTED WORK</span><span className="world-exit-mark">↘</span></div>
       </section>
 
       <section id="work" className="mind-work">
