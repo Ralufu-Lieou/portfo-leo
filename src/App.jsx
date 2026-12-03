@@ -26,6 +26,7 @@ function CaseStudyDialog({ project, onClose }) {
         {project.tagline && <p className="dialog-tagline">{project.tagline}</p>}<div className="dialog-rule"/>
         <div className="dialog-columns"><div><p className="eyebrow">Context & challenge</p><p>{project.challenge || project.description || project.summary}</p></div><div><p className="eyebrow">Design approach</p><p>{project.solution || project.details || project.summary}</p></div></div>
         {project.summary && <div className="dialog-overview"><p className="eyebrow">Overview</p><p>{project.summary}</p></div>}
+        {project.pilotNote && <div className="dialog-overview"><p className="eyebrow">Pilot context</p><p>{project.pilotNote}</p></div>}
         {project.features?.length > 0 && <div className="dialog-overview"><p className="eyebrow">Key focus areas</p><ul>{project.features.map(item=><li key={item}><Check size={15}/>{item}</li>)}</ul></div>}
       </div>
     </motion.article>
@@ -206,7 +207,40 @@ export default function App() {
         <div className="mind-section-head"><Label>02 / SELECTED WORK</Label><p>Real problems. Connected systems. Thoughtful outcomes.</p></div>
         <div className="mind-work-intro"><h2>Ideas are good.<br/><i>Making them work</i><br/>is better.</h2><p>My work sits where product thinking meets visual clarity — designing experiences for complex workflows, enterprise platforms and the people who rely on them.</p></div>
         <div className="mind-projects">{featured.map((project,index)=><article key={project.id} className={`mind-project mind-project-${index+1}`}>
-          <button className="mind-project-visual" onClick={()=>setSelectedProject(project)} aria-label={`Open ${project.title}`}><span className="visual-index">0{index+1} — SELECTED CASE</span><span className={`visual-symbol visual-symbol-${index+1}`}>{index===0?'P':index===1?'↗':'T'}</span><span className="visual-coordinate">RL / 2026</span></button>
+          <button className={`mind-project-visual project-preview project-preview-${index+1}`} onClick={()=>setSelectedProject(project)} aria-label={`Open ${project.title}`}>
+            <span className="visual-index">0{index+1} — SELECTED CASE</span>
+            {index===0&&<div className="preview-window tac-preview" aria-hidden="true">
+              <div className="preview-topbar"><b>CONA <i>/ TRANSPORT ACCESS</i></b><span>FACILITY GATE · LIVE VIEW</span><em>● SYSTEM READY</em></div>
+              <div className="tac-layout"><div className="tac-sidebar"><b>OVERVIEW</b><span>Gate activity</span><span>Vehicle queue</span><span>Load records</span><span>Administration</span></div>
+                <div className="tac-main"><div className="preview-heading"><div><small>OPERATIONS / GATE 01</small><strong>Vehicle movement</strong></div><span>Today <b>⌄</b></span></div>
+                  <div className="tac-stats"><div><small>INBOUND</small><b>Vehicle queue</b><i>Awaiting verification</i></div><div><small>VERIFICATION</small><b>QR scan</b><i>Driver check-in</i></div><div><small>GATE STATUS</small><b>Operational</b><i>Live activity</i></div></div>
+                  <div className="tac-table"><div className="tac-table-head"><span>VEHICLE / LOAD</span><span>WORKFLOW</span><span>STATUS</span></div><div><b>Truck · Continuous</b><span>Entry check</span><i>Pending</i></div><div><b>Truck · Relay</b><span>QR verification</span><i className="approved">Verified</i></div><div><b>Shuttle vehicle</b><span>Exit check</span><i>In progress</i></div></div>
+                </div>
+                <div className="tac-qr"><small>DRIVER CHECK-IN</small><div className="qr-art"><span>▦</span></div><b>Scan to verify</b><i>QR-based gate access</i></div>
+              </div>
+            </div>}
+            {index===1&&<div className="preview-window tip-preview" aria-hidden="true">
+              <div className="preview-topbar"><b>TRADE INTELLIGENCE <i>/ PLATFORM</i></b><span>POLICY INTELLIGENCE SUITE</span><em>RL / WORKSPACE</em></div>
+              <div className="tip-layout"><div className="tip-sidebar"><b>WORKSPACE</b><span className="active">Overview</span><span>Trade measures</span><span>Country profiles</span><span>Policy updates</span><span>Saved research</span></div>
+                <div className="tip-main"><div className="preview-heading"><div><small>INTELLIGENCE / OVERVIEW</small><strong>Explore trade information</strong></div><span>⌕ Search</span></div>
+                  <div className="tip-filters"><span>Region <b>All regions⌄</b></span><span>Measure type <b>All types⌄</b></span><span>Period <b>Latest⌄</b></span></div>
+                  <div className="tip-panels"><div className="tip-map"><small>GLOBAL TRADE LANDSCAPE</small><div className="map-lines"><i/><i/><i/><i/><b>◎</b></div><span>Country and measure relationships</span></div><div className="tip-insights"><small>RESEARCH SNAPSHOT</small><strong>Policy signals</strong><div><i/><span>Trade measures</span></div><div><i/><span>Regulatory updates</span></div><div><i/><span>Country intelligence</span></div></div></div>
+                  <div className="tip-list"><b>RECENT INTELLIGENCE</b><span>Measure overview <i>Explore →</i></span><span>Country profile <i>Explore →</i></span></div>
+                </div>
+              </div>
+            </div>}
+            {index===2&&<div className="preview-window qc-preview" aria-hidden="true">
+              <div className="preview-topbar"><b>BRAND QC <i>/ REVIEW WORKSPACE</i></b><span>INTERNAL QUALITY REVIEW</span><em>WESTERN UNION</em></div>
+              <div className="qc-layout"><div className="qc-sidebar"><small>REVIEW</small><b>Asset inspection</b><span>Brand library</span><span>Review history</span><span>Issue log</span><div className="qc-brand-mark">WU<span>Western Union</span></div></div>
+                <div className="qc-main"><div className="preview-heading"><div><small>WESTERN UNION / EMAILER</small><strong>Creative quality review</strong></div><span className="qc-status">IN REVIEW</span></div>
+                  <div className="qc-body"><div className="qc-artboard"><div className="qc-art-head">MOVE MONEY<br/><i>WITH CONFIDENCE.</i></div><div className="qc-art-shape"/><div className="qc-art-cta">SEND NOW ↗</div><small>EMAIL CAMPAIGN / 01</small></div>
+                    <div className="qc-checks"><small>QUALITY CHECKS</small><div><b className="check-dot">✓</b><span>Brand consistency</span><em>Reviewed</em></div><div><b className="check-dot">✓</b><span>Content quality</span><em>Reviewed</em></div><div><b className="issue-dot">!</b><span>Accessibility</span><em className="needs-review">Review</em></div><div className="qc-issue"><small>ISSUE FOUND</small><b>Contrast needs attention</b><p>Check text visibility against the background.</p></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>}
+            <span className="visual-coordinate">RL / 2026</span>
+          </button>
           <div className="mind-project-info"><div><Label>{project.category || 'PRODUCT DESIGN'} / {project.year || '2026'}</Label><h3>{project.title}</h3><p>{project.tagline || project.summary}</p></div><button onClick={()=>setSelectedProject(project)} aria-label={`Read ${project.title}`}>Explore the thinking <ArrowUpRight size={19}/></button></div>
         </article>)}</div>
       </section>
