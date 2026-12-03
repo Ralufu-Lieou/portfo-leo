@@ -109,22 +109,29 @@ export default function App() {
         gsap.set([intro],{autoAlpha:1,y:0});
         gsap.set([thoughts,pillars],{autoAlpha:0,y:35});
         gsap.set(progress,{scaleX:0,transformOrigin:"left center"});
-        const journeyTl=gsap.timeline({
-          defaults:{ease:"none"},
-          scrollTrigger:{
-            trigger:journey.parentElement,start:"top top",end:"bottom bottom",
-            scrub:0.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
-          }
-        });
-        journeyTl.to(artwork,{scale:1.82,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
-          .to(progress,{scaleX:1,duration:1.0},0)
-          .to(intro,{autoAlpha:0,y:-28,duration:.14},.18)
-          .to(thoughts,{autoAlpha:1,y:0,duration:.14},.34)
-          .to(thoughts,{autoAlpha:0,y:-24,duration:.12},.57)
-          .to(pillars,{autoAlpha:1,y:0,duration:.16},.73)
-          // Keep the landscape alive until the sticky chapter releases into Selected Work.
-          // Only the thought cards leave near the very end; never fade the whole world to blank.
-          .to(pillars,{autoAlpha:0,y:-10,duration:.035},.965);
+        const isMobileJourney=window.matchMedia("(max-width:760px)").matches;
+        if(isMobileJourney){
+          // Mobile uses natural document scrolling and three readable story chapters.
+          // Avoid a long scrubbed sticky scene, which can trap touch scrolling on phones.
+          gsap.set([intro,thoughts,pillars],{autoAlpha:1,y:0,clearProps:"transform"});
+          gsap.set(progress,{autoAlpha:0});
+        }else{
+          const journeyTl=gsap.timeline({
+            defaults:{ease:"none"},
+            scrollTrigger:{
+              trigger:journey.parentElement,start:"top top",end:"bottom bottom",
+              scrub:0.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
+            }
+          });
+          journeyTl.to(artwork,{scale:1.82,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
+            .to(progress,{scaleX:1,duration:1.0},0)
+            .to(intro,{autoAlpha:0,y:-28,duration:.14},.18)
+            .to(thoughts,{autoAlpha:1,y:0,duration:.14},.34)
+            .to(thoughts,{autoAlpha:0,y:-24,duration:.12},.57)
+            .to(pillars,{autoAlpha:1,y:0,duration:.16},.73)
+            // Keep the illustrated landscape alive until the sticky chapter releases.
+            .to(pillars,{autoAlpha:0,y:-10,duration:.035},.965);
+        }
       }
 
       gsap.utils.toArray(root.querySelectorAll(".mind-section-head")).forEach((heading)=>{
