@@ -1896,3 +1896,12 @@ html,body{overflow-x:clip}
 @media(max-width:760px){
   .journey-track{height:360vh!important;min-height:360vh!important}
 }
+
+
+/* Lift only the Scene 02 intro content; keep the landscape layer untouched. */
+.journey-stage .journey-copy-intro{
+  transform:translateY(-36px)!important;
+}
+@media(max-width:760px){
+  .journey-stage .journey-copy-intro{transform:translateY(-20px)!important}
+}
