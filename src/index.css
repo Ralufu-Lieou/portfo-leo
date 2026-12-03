@@ -1979,3 +1979,18 @@ html,body{overflow-x:clip}
 /* Tighten the handoff from the immersive journey into selected work. */
 .mind-work{padding-top:36px!important}
 @media(max-width:760px){.mind-work{padding-top:28px!important}}
+
+
+/* Smooth handoff from the illustrated journey into Selected Work. */
+.journey-stage{background:#f6eee1!important}
+.journey-stage .journey-artwork{background:#f6eee1!important}
+.mind-work{
+  padding-top:34px!important;
+  background:#f6eee1!important;
+}
+.mind-work .mind-section-head{padding-bottom:18px!important}
+.mind-work .mind-work-intro{padding-top:34px!important}
+@media(max-width:760px){
+  .mind-work{padding-top:26px!important}
+  .mind-work .mind-work-intro{padding-top:28px!important}
+}
