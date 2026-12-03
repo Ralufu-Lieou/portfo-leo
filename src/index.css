@@ -1820,7 +1820,7 @@ html{scroll-behavior:auto!important}
 /* ScrollTrigger pinning fix: ancestors must not clip the pinned journey stage. */
 .mind-site{overflow:visible!important}
 html,body{overflow-x:clip}
-.journey-stage{overflow:hidden!important;contain:layout paint}
+.journey-stage{overflow:hidden!important;contain:none!important;height:100vh!important;min-height:100vh!important;max-height:100vh!important}
 .journey-copy-thoughts,.journey-copy-pillars{pointer-events:none}
 .journey-copy-intro{pointer-events:auto}
 .journey-copy-thoughts[style*="visibility: hidden"],
@@ -1829,3 +1829,34 @@ html,body{overflow-x:clip}
 .journey-artwork-shade{z-index:1}
 .journey-copy{z-index:2}
 .journey-progress,.journey-scroll-cue{z-index:4}
+
+
+/* Pinned journey stability: never let paint containment or viewport sizing collapse the pin. */
+.journey-stage{
+  position:relative!important;
+  display:block!important;
+  width:100%;
+  height:100vh!important;
+  min-height:100vh!important;
+  max-height:100vh!important;
+  contain:none!important;
+  transform:none!important;
+}
+.journey-stage .journey-artwork{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+}
+.journey-stage .journey-artwork img{
+  width:100%!important;
+  height:100%!important;
+  min-height:100%!important;
+  object-fit:cover!important;
+}
+.journey-stage .journey-copy{
+  position:absolute!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+}
