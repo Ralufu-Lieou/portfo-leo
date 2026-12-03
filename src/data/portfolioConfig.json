@@ -105,27 +105,6 @@
   },
   "featuredProjects": [
     {
-      "id": "pis-design-system",
-      "title": "Policy Intelligence Suite — Design System",
-      "year": "2026",
-      "tagline": "Creating one scalable design language for a connected enterprise ecosystem",
-      "video": "/placeholders/sample-video.mp4",
-      "poster": "/placeholders/project-1-poster.jpg",
-      "category": "Product Strategy · Design Systems · Enterprise SaaS",
-      "client": "Policy Intelligence Suite",
-      "role": "Product Design · Design System Strategy · Team Alignment",
-      "duration": "Ongoing · System production",
-      "summary": "Leading the design-system direction for the Policy Intelligence Suite, an ecosystem of 15+ interconnected policy and trade intelligence tools. The initiative establishes shared foundations, a clear token architecture and reusable interface patterns so individual products can evolve without fragmenting the overall experience.",
-      "challenge": "The suite grew through multiple product concepts and parallel workstreams. Patterns, foundations and interface decisions were not consistently shared, making it harder to create a coherent experience or scale design and implementation across tools. The challenge was to move beyond a single-product UI kit and define a system that could support the wider ecosystem.",
-      "solution": "Auditing existing product experiences and design assets, then shaping a unified system around approved atomic structure, primitive and semantic tokens, shared foundations, reusable components and practical documentation. The architecture is being designed for accessibility, developer handoff, Figma Make workflows and governed product-specific extensions.",
-      "features": [
-        "Shared foundations and semantic design tokens",
-        "Atomic component architecture and reusable patterns",
-        "A unified system designed to scale across 15+ tools",
-        "Documentation, governance and Figma Make-aware workflows"
-      ]
-    },
-    {
       "id": "cona-tac",
       "title": "CONA — Transport Access Control",
       "year": "Enterprise project",
@@ -166,6 +145,26 @@
         "Reusable patterns aligned to shared foundations",
         "Product decisions considered at suite level"
       ]
+    },
+    {
+      "id": "brand-qc",
+      "title": "Brand QC Toolkit",
+      "year": "2026",
+      "tagline": "Making creative quality checks more consistent, visible and repeatable",
+      "category": "Innovation Pilot · Quality Systems · Internal Tools",
+      "client": "Internal innovation pilot",
+      "role": "Product Concept · UX Design · Workflow Design",
+      "duration": "15-day observation and pilot exploration",
+      "summary": "An internal toolkit concept for reviewing brand, content and accessibility quality across creative outputs. The pilot explored a structured review approach using existing tools, with Western Union emailers as the initial context.",
+      "challenge": "Creative quality checks can depend on individual reviewer habits and scattered feedback. Teams need a clearer way to identify issues, communicate what needs attention and keep a consistent record without introducing another external platform.",
+      "solution": "Defined a lightweight review flow around a selected brand, creative asset inspection and grouped findings. The proposed checks cover brand consistency, content quality and accessibility, with issue descriptions that make follow-up clearer. The pilot used a 15-day observation window and a small working group; quantitative rework and time-savings outcomes were not established.",
+      "features": [
+        "Brand, content and accessibility review categories",
+        "Structured issue identification and feedback",
+        "Western Union emailer pilot context",
+        "Designed to fit an internal workflow without a new external platform"
+      ],
+      "pilotNote": "Pilot context: 15-day observation; approximately 20 emailers; 2 designers and 1 QC reviewer. Rework hours and baseline QC feedback were not available, so no efficiency claim is made."
     }
   ],
   "archive": {
@@ -173,20 +172,26 @@
     "headline": "A range of problems. One design practice.",
     "projects": [
       {
-        "id": "brand-qc",
-        "num": "01",
-        "title": "Brand QC Toolkit",
+        "id": "pis-design-system",
+        "title": "Policy Intelligence Suite — Design System",
         "year": "2026",
-        "type": "Innovation Pilot",
-        "isLive": false,
-        "image": "/placeholders/archive-1.jpg",
-        "description": "An internal innovation pilot exploring a repeatable way to review brand, content and accessibility quality across creative outputs.",
-        "details": "A lightweight toolkit concept built around structured checks and a simple issue-tracking format, designed to fit existing tools and workflows. This is a pilot concept, not a deployed product.",
-        "tags": [
-          "Innovation",
-          "Quality Systems",
-          "Accessibility"
-        ]
+        "tagline": "Creating one scalable design language for a connected enterprise ecosystem",
+        "video": "/placeholders/sample-video.mp4",
+        "poster": "/placeholders/project-1-poster.jpg",
+        "category": "Product Strategy · Design Systems · Enterprise SaaS",
+        "client": "Policy Intelligence Suite",
+        "role": "Product Design · Design System Strategy · Team Alignment",
+        "duration": "Ongoing · System production",
+        "summary": "Leading the design-system direction for the Policy Intelligence Suite, an ecosystem of 15+ interconnected policy and trade intelligence tools. The initiative establishes shared foundations, a clear token architecture and reusable interface patterns so individual products can evolve without fragmenting the overall experience.",
+        "challenge": "The suite grew through multiple product concepts and parallel workstreams. Patterns, foundations and interface decisions were not consistently shared, making it harder to create a coherent experience or scale design and implementation across tools. The challenge was to move beyond a single-product UI kit and define a system that could support the wider ecosystem.",
+        "solution": "Auditing existing product experiences and design assets, then shaping a unified system around approved atomic structure, primitive and semantic tokens, shared foundations, reusable components and practical documentation. The architecture is being designed for accessibility, developer handoff, Figma Make workflows and governed product-specific extensions.",
+        "features": [
+          "Shared foundations and semantic design tokens",
+          "Atomic component architecture and reusable patterns",
+          "A unified system designed to scale across 15+ tools",
+          "Documentation, governance and Figma Make-aware workflows"
+        ],
+        "type": "Design System"
       },
       {
         "id": "gear-dashboard",
