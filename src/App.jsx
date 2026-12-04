@@ -205,7 +205,6 @@ export default function App() {
         <div className="journey-copy journey-copy-thoughts" style={{opacity:0,visibility:"hidden"}}>
           <h2>A world of <i>thoughts.</i></h2>
           <p>I look a little closer, ask better questions and connect what others might see as separate. That is where meaningful ideas begin.</p>
-          <span className="journey-side-note">GOOD DESIGN BEGINS BEFORE THE FIRST SCREEN</span>
         </div>
         <div className="journey-copy journey-copy-pillars" style={{opacity:0,visibility:"hidden"}}>
           <div className="journey-pillar-grid">
