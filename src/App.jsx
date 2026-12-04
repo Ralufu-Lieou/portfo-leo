@@ -61,11 +61,11 @@ function SpatialArtwork() {
   </div>;
 }
 
-function IntroScreen({ entering, onEnter }) {
-  return <section className={entering ? 'entry-screen is-entering' : 'entry-screen'}>
+function IntroScreen() {
+  return <section className="entry-screen">
     <div className="entry-paper"/>
     <SpatialArtwork />
-    <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1 className="entry-wordmark-heading"><img className="entry-wordmark" src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></h1><p>PRODUCT DESIGNER</p><button className="entry-cta" onClick={onEnter} disabled={entering}><span>{entering ? 'Entering…' : 'See What’s Beyond'}</span><b><ArrowUpRight size={20}/></b></button></motion.div></div>
+    <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1 className="entry-wordmark-heading"><img className="entry-wordmark" src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></h1><p>PRODUCT DESIGNER</p><div className="entry-scroll-cue" aria-label="Scroll down to explore"><span className="entry-scroll-mouse"><i/></span><span>SCROLL TO EXPLORE</span><ArrowRight size={17}/></div></motion.div></div>
     <div className="entry-wipe"/>
   </section>;
 }
@@ -88,12 +88,12 @@ function BeyondScreen({ onExplore, entering }) {
 export default function App() {
   const siteRef=useRef(null);
   const fragmentsRef=useRef(null);
-  const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(false);
+  const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(true);
 
   useEffect(()=>{
     const header=siteRef.current?.querySelector(".portal-header");
     if(!header) return;
-    const updateHeader=()=>header.classList.toggle("is-scrolled",window.scrollY>36);
+    const updateHeader=()=>{header.classList.toggle("is-scrolled",window.scrollY>36);header.classList.toggle("is-before-landing",window.scrollY<window.innerHeight*.62);};
     updateHeader();
     window.addEventListener("scroll",updateHeader,{passive:true});
     return ()=>window.removeEventListener("scroll",updateHeader);
@@ -185,10 +185,11 @@ export default function App() {
     setMenuOpen(false);
   };
   const enterExperience=()=>{if(entering)return;window.scrollTo(0,0);setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);requestAnimationFrame(()=>{ScrollTrigger.refresh();window.scrollTo(0,0);});},850);};
-  const returnToIntro=()=>{gsap.killTweensOf(window);setEntering(false);setHasEntered(false);setMenuOpen(false);if(window.lenis){window.lenis.scrollTo(0,{immediate:true});}else{window.scrollTo(0,0);}};
+  const returnToIntro=()=>{gsap.killTweensOf(window);setMenuOpen(false);if(window.lenis){window.lenis.scrollTo(0,{immediate:true});}else{window.scrollTo({top:0,behavior:"smooth"});}};
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
   return <>
+  <IntroScreen />
   <div className="mind-site" ref={siteRef}>
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Return to intro" onClick={event=>{event.preventDefault();returnToIntro();}}><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
@@ -275,6 +276,5 @@ export default function App() {
     </main>
     <CaseStudyDialog project={selectedProject} onClose={()=>setSelectedProject(null)}/><ResumeModal isOpen={resumeOpen} onClose={()=>setResumeOpen(false)}/>
   </div>
-  {!hasEntered && <IntroScreen entering={entering} onEnter={enterExperience}/>}
   </>;
 }
