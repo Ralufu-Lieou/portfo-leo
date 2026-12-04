@@ -3108,3 +3108,48 @@ html,body{overflow-x:clip}
   .entry-scroll-mouse i{animation:none!important}
   .portal-header{transition:none!important}
 }
+
+
+/* One continuous illustrated world behind the opening and the first story chapter */
+.shared-world-backdrop{
+  position:fixed!important;
+  inset:0!important;
+  z-index:0!important;
+  width:100vw!important;
+  height:100svh!important;
+  overflow:hidden!important;
+  pointer-events:none!important;
+  opacity:1;
+  visibility:visible;
+}
+.shared-world-backdrop img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+  transform:scale(1.035);
+  transform-origin:72% 57%;
+  will-change:transform;
+}
+.entry-screen,
+.mind-site{
+  position:relative!important;
+  z-index:1!important;
+}
+.entry-screen{
+  background:transparent!important;
+}
+.entry-paper{display:none!important}
+.mind-site{background:transparent!important}
+.journey-stage,
+.journey-stage .journey-artwork{
+  background:transparent!important;
+}
+.journey-stage .journey-artwork-shade{
+  background:linear-gradient(90deg,rgba(248,241,229,.18),rgba(248,241,229,.04) 58%,rgba(248,241,229,0));
+  opacity:.1!important;
+}
+@media(max-width:760px){
+  .shared-world-backdrop img{object-position:32% center!important}
+}
