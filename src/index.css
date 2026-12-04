@@ -2888,3 +2888,65 @@ html,body{overflow-x:clip}
   .human-left h2 { font-size: clamp(54px, 11vw, 74px) !important; }
   .footer-big { font-size: clamp(56px, 12vw, 82px) !important; }
 }
+
+
+/* Apply the chosen display face to the actual rendered story headings */
+.journey-copy-intro h1,
+.journey-copy-thoughts h2,
+.mind-work-intro h2,
+.method-heading h2,
+.human-left h2,
+.footer-big {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.045em !important;
+  text-wrap: balance;
+}
+.journey-copy-intro h1 em,
+.journey-copy-thoughts h2 i,
+.mind-work-intro h2 i,
+.method-heading h2 i,
+.footer-big i {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif !important;
+  font-style: italic;
+  font-weight: 400 !important;
+}
+.journey-pillar-grid h3,
+.method-steps h3,
+.mind-project-info h3 {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -.025em !important;
+}
+.journey-pillar-grid h3 { font-size: clamp(27px, 2.6vw, 38px) !important; }
+.method-steps h3 { font-size: clamp(25px, 2.3vw, 34px) !important; line-height: 1.05; }
+.mind-project-info h3 { font-size: clamp(34px, 3.8vw, 54px) !important; line-height: 1.02 !important; }
+.mind-archive-list strong,
+.mind-section-head .mind-label,
+.visual-index,
+.visual-coordinate,
+.scroll-prompt-copy {
+  font-family: 'Geist', Arial, sans-serif !important;
+}
+.mind-project-info p,
+.method-heading > p,
+.method-steps p,
+.human-right p,
+.mind-archive-list small,
+.mind-footer-bottom {
+  font-family: 'Geist', Arial, sans-serif !important;
+  font-size-adjust: none;
+  line-height: 1.8;
+}
+.human-right .human-lead {
+  font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+@media(max-width:760px) {
+  .journey-copy-intro h1 { font-size: clamp(52px, 12vw, 76px) !important; }
+  .journey-copy-thoughts h2 { font-size: clamp(48px, 11vw, 68px) !important; }
+  .mind-project-info h3 { font-size: clamp(32px, 8vw, 44px) !important; }
+  .human-right .human-lead { font-size: 27px; }
+}
