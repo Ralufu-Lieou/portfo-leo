@@ -200,7 +200,7 @@ export default function App() {
           <div className="beyond-identity">RALPH LEO <span>/</span> PRODUCT DESIGNER <span>/</span> 9+ YEARS</div>
           <h1>What’s beyond<br/><em>my world?</em></h1>
           <p>Product Designer shaping complex problems into intuitive, meaningful digital experiences.</p>
-          <button className="journey-scroll-prompt" onClick={()=>{const stage=document.querySelector(".journey-stage");if(stage){gsap.to(window,{duration:1.25,ease:"power3.inOut",scrollTo:{y:stage.offsetTop+window.innerHeight*.9,autoKill:true}});}}} aria-label="Scroll to explore"><span className="scroll-mouse" aria-hidden="true"><i/></span><span className="scroll-prompt-copy">SCROLL TO EXPLORE</span></button>
+          <button className="journey-scroll-prompt" onClick={()=>{const stage=document.querySelector(".journey-stage");if(stage){const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;gsap.to(window,{duration:reduceMotion?0:1.25,ease:"power3.inOut",scrollTo:{y:stage.offsetTop+window.innerHeight*.9,autoKill:true}});}}} aria-label="Scroll to explore"><span className="scroll-mouse" aria-hidden="true"><i/></span><span className="scroll-prompt-copy">SCROLL TO EXPLORE</span></button>
         </div>
         <div className="journey-copy journey-copy-thoughts" style={{opacity:0,visibility:"hidden"}}>
           <h2>A world of <i>thoughts.</i></h2>
@@ -253,7 +253,7 @@ export default function App() {
                 </div>
               </div>
             </div>}
-            <span className="visual-coordinate">RL / 2026</span>
+            <span className="visual-coordinate">ILLUSTRATIVE UI PREVIEW</span>
           </button>
           <div className="mind-project-info"><div><Label>{project.category || 'PRODUCT DESIGN'} / {project.year || '2026'}</Label><h3>{project.title}</h3><p>{project.tagline || project.summary}</p></div><button onClick={()=>setSelectedProject(project)} aria-label={`Read ${project.title}`}>Explore the thinking <ArrowUpRight size={19}/></button></div>
         </article>)}</div>
