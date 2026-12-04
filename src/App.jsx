@@ -206,7 +206,6 @@ export default function App() {
           </div>
           <span className="journey-side-note">THE THINKING BECOMES REAL — SELECTED WORK AHEAD</span>
         </div>
-        <div className="journey-scroll-cue">KEEP EXPLORING <span>↓</span></div>
       </section>
       </div>
 
