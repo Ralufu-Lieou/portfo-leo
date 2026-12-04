@@ -2,8 +2,8 @@
   "metadata": {
     "title": "Ralph Leo — Lead Product Designer",
     "description": "Ralph Leo is a Lead Product Designer with 9+ years of experience shaping enterprise products, complex workflows and scalable design systems.",
-    "fontFamily": "Unbounded",
-    "googleFontUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap"
+    "fontFamily": "Instrument Serif + Geist",
+    "googleFontUrl": "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
   },
   "personal": {
     "name": "RALPH LEO",
@@ -63,8 +63,8 @@
         "label": "Years of Experience"
       },
       {
-        "value": "15+",
-        "label": "Connected Product Tools"
+        "value": "10+",
+        "label": "Projects across my practice"
       },
       {
         "value": "5–6",
