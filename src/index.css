@@ -2567,3 +2567,10 @@ html,body{overflow-x:clip}
     background: rgba(247,239,226,.48) !important;
   }
 }
+
+
+/* Remove the dated divider from the frosted sticky header */
+.portal-header.is-scrolled {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
