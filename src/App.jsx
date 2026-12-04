@@ -218,7 +218,6 @@ export default function App() {
       </div>
 
       <section id="work" className="mind-work">
-        <div className="mind-section-head"><Label>02 / SELECTED WORK</Label><p>Real problems. Connected systems. Thoughtful outcomes.</p></div>
         <div className="mind-work-intro"><h2>Ideas are good.<br/><i>Making them work</i><br/>is better.</h2><p>My work sits where product thinking meets visual clarity — designing experiences for complex workflows, enterprise platforms and the people who rely on them.</p></div>
         <div className="mind-projects">{featured.map((project,index)=><article key={project.id} className={`mind-project mind-project-${index+1}`}>
           <button className={`mind-project-visual project-preview project-preview-${index+1}`} onClick={()=>setSelectedProject(project)} aria-label={`Open ${project.title}`}>
