@@ -99,6 +99,29 @@ export default function App() {
     return ()=>window.removeEventListener("scroll",updateHeader);
   },[]);
 
+  // Scroll-led handoff: hold the opening artwork in place while the next
+  // landscape travels underneath it. This avoids a hard page-to-page slide.
+  useEffect(()=>{
+    const entry=document.querySelector(".entry-screen");
+    if(!entry || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const artwork=entry.querySelector(".spatial-artwork img");
+    const content=entry.querySelector(".entry-content");
+    const ctx=gsap.context(()=>{
+      gsap.set(entry,{autoAlpha:1});
+      gsap.set(artwork,{transformOrigin:"50% 50%"});
+      const handoff=gsap.timeline({
+        scrollTrigger:{
+          trigger:entry,start:"top top",end:"+=100%",
+          scrub:.8,pin:true,pinSpacing:false,anticipatePin:1,invalidateOnRefresh:true
+        }
+      });
+      handoff.to(content,{autoAlpha:0,y:-18,duration:.22,ease:"none"},0)
+        .to(artwork,{scale:1.075,duration:.72,ease:"none"},0)
+        .to(entry,{autoAlpha:0,duration:.34,ease:"none"},.66);
+    },entry);
+    return ()=>ctx.revert();
+  },[]);
+
   // GSAP owns the portfolio motion system. Each chapter reveals as one
   // continuous narrative, and all animations are reverted when returning home.
   useEffect(()=>{
