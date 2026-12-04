@@ -2985,3 +2985,53 @@ html,body{overflow-x:clip}
   .mind-work-intro h2 { font-size: clamp(48px, 12vw, 68px) !important; }
   .mind-work-intro > p { max-width: 340px !important; margin: 0 !important; }
 }
+
+
+/* Restore the intended Selected Work voice: confident sans + expressive serif accent */
+.mind-work-intro {
+  grid-template-columns: minmax(0, 1.18fr) minmax(280px, .62fr) !important;
+  align-items: center !important;
+  column-gap: clamp(56px, 7vw, 118px) !important;
+  padding: clamp(42px, 4.8vw, 62px) 0 clamp(42px, 4.5vw, 58px) !important;
+}
+.mind-work-intro h2 {
+  max-width: 980px !important;
+  font-family: 'Geist', Arial, sans-serif !important;
+  font-size: clamp(76px, 7.35vw, 116px) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.085em !important;
+  line-height: .94 !important;
+  text-wrap: initial !important;
+}
+.mind-work-intro h2 i {
+  display: inline-block;
+  font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif !important;
+  font-size: 1.04em !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  letter-spacing: -.055em !important;
+  color: #bd7545 !important;
+}
+.mind-work-intro > p {
+  align-self: center !important;
+  max-width: 390px !important;
+  margin: 12px 0 0 !important;
+  font-size: 14px !important;
+  line-height: 1.9 !important;
+}
+@media(max-width:900px) {
+  .mind-work-intro { column-gap: 34px !important; }
+  .mind-work-intro h2 { font-size: clamp(58px, 8vw, 82px) !important; }
+}
+@media(max-width:640px) {
+  .mind-work-intro {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+    padding: 38px 0 42px !important;
+  }
+  .mind-work-intro h2 {
+    font-size: clamp(52px, 12.5vw, 72px) !important;
+    letter-spacing: -.075em !important;
+  }
+  .mind-work-intro > p { max-width: 340px !important; margin: 0 !important; }
+}
