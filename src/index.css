@@ -3035,3 +3035,12 @@ html,body{overflow-x:clip}
   }
   .mind-work-intro > p { max-width: 340px !important; margin: 0 !important; }
 }
+
+
+/* With the Selected Work eyebrow removed, let its headline enter sooner */
+.mind-work {
+  padding-top: clamp(48px, 5.5vw, 76px) !important;
+}
+@media(max-width:640px) {
+  .mind-work { padding-top: 38px !important; }
+}
