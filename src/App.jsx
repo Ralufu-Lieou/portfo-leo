@@ -90,6 +90,15 @@ export default function App() {
   const fragmentsRef=useRef(null);
   const [selectedProject,setSelectedProject]=useState(null), [resumeOpen,setResumeOpen]=useState(false), [menuOpen,setMenuOpen]=useState(false), [copied,setCopied]=useState(false), [entering,setEntering]=useState(false), [hasEntered,setHasEntered]=useState(false);
 
+  useEffect(()=>{
+    const header=siteRef.current?.querySelector(".portal-header");
+    if(!header) return;
+    const updateHeader=()=>header.classList.toggle("is-scrolled",window.scrollY>36);
+    updateHeader();
+    window.addEventListener("scroll",updateHeader,{passive:true});
+    return ()=>window.removeEventListener("scroll",updateHeader);
+  },[]);
+
   // GSAP owns the portfolio motion system. Each chapter reveals as one
   // continuous narrative, and all animations are reverted when returning home.
   useEffect(()=>{
