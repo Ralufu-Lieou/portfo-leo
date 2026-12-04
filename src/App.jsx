@@ -191,7 +191,7 @@ export default function App() {
           <div className="beyond-identity">RALPH LEO <span>/</span> PRODUCT DESIGNER <span>/</span> 9+ YEARS</div>
           <h1>What’s beyond<br/><em>my world?</em></h1>
           <p>Product Designer shaping complex problems into intuitive, meaningful digital experiences.</p>
-          <button className="journey-scroll-prompt" onClick={()=>{const stage=document.querySelector(".journey-stage");if(stage){gsap.to(window,{duration:1.25,ease:"power3.inOut",scrollTo:{y:stage.offsetTop+window.innerHeight*.9,autoKill:true}});}}} aria-label="Scroll to explore"><span className="scroll-mouse" aria-hidden="true"><i/></span><span className="scroll-prompt-copy">SCROLL TO EXPLORE</span><span className="scroll-prompt-arrow" aria-hidden="true">↓</span></button>
+          <button className="journey-scroll-prompt" onClick={()=>{const stage=document.querySelector(".journey-stage");if(stage){gsap.to(window,{duration:1.25,ease:"power3.inOut",scrollTo:{y:stage.offsetTop+window.innerHeight*.9,autoKill:true}});}}} aria-label="Scroll to explore"><span className="scroll-mouse" aria-hidden="true"><i/></span><span className="scroll-prompt-copy">SCROLL TO EXPLORE</span></button>
         </div>
         <div className="journey-copy journey-copy-thoughts" style={{opacity:0,visibility:"hidden"}}>
           <h2>A world of <i>thoughts.</i></h2>
