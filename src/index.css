@@ -2524,3 +2524,31 @@ html,body{overflow-x:clip}
     margin-bottom: 0 !important;
   }
 }
+
+
+/* Navigation states: clear over the opening artwork, frosted only after scrolling */
+.portal-header {
+  background: rgba(247,239,226,0) !important;
+  -webkit-backdrop-filter: blur(0) !important;
+  backdrop-filter: blur(0) !important;
+  border-bottom-color: transparent !important;
+  box-shadow: none !important;
+  transition:
+    background-color .32s ease,
+    backdrop-filter .32s ease,
+    -webkit-backdrop-filter .32s ease,
+    border-color .32s ease,
+    box-shadow .32s ease !important;
+}
+.portal-header.is-scrolled {
+  background: rgba(247,239,226,.76) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(1.12) !important;
+  backdrop-filter: blur(16px) saturate(1.12) !important;
+  border-bottom: 1px solid rgba(24,62,50,.10) !important;
+  box-shadow: 0 5px 24px rgba(24,62,50,.055) !important;
+}
+@media(max-width:760px) {
+  .portal-header.is-scrolled {
+    background: rgba(247,239,226,.86) !important;
+  }
+}
