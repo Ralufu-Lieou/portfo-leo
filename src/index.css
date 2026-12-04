@@ -2552,3 +2552,18 @@ html,body{overflow-x:clip}
     background: rgba(247,239,226,.86) !important;
   }
 }
+
+
+/* Lighter frosted navigation — let the page show through more clearly */
+.portal-header.is-scrolled {
+  background: rgba(247,239,226,.38) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.08) !important;
+  backdrop-filter: blur(12px) saturate(1.08) !important;
+  border-bottom-color: rgba(24,62,50,.07) !important;
+  box-shadow: 0 3px 18px rgba(24,62,50,.025) !important;
+}
+@media(max-width:760px) {
+  .portal-header.is-scrolled {
+    background: rgba(247,239,226,.48) !important;
+  }
+}
