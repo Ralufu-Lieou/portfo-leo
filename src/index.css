@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Geist:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -2739,4 +2739,152 @@ html,body{overflow-x:clip}
   .mind-method { padding: 78px 20px 82px; }
   .mind-archive { padding: 76px 20px 82px; }
   .mind-footer { padding: 72px 20px 22px; }
+}
+
+
+/* RALPH LEO — shared visual and interaction system for the living portfolio */
+:root {
+  --rl-paper: #f7efe2;
+  --rl-paper-deep: #f2eadb;
+  --rl-sage: #e5eadc;
+  --rl-mist: #dce9df;
+  --rl-forest: #173f32;
+  --rl-forest-soft: #526b5d;
+  --rl-terracotta: #bd7545;
+  --rl-body: 'Geist', sans-serif;
+  --rl-display: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+}
+
+/* One deliberate pairing: expressive serif for story, Geist for information. */
+.mind-site {
+  color: var(--rl-forest);
+  background: var(--rl-paper);
+  font-family: var(--rl-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.mind-site button,
+.mind-site a,
+.mind-site input,
+.mind-site textarea {
+  font-family: var(--rl-body);
+}
+.beyond-copy h1,
+.mind-work-intro h2,
+.method-heading h2,
+.human-left h2,
+.footer-big {
+  font-family: var(--rl-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.045em !important;
+  line-height: .91 !important;
+}
+.beyond-copy h1 em,
+.mind-work-intro h2 i,
+.method-heading h2 i,
+.footer-big i {
+  font-family: var(--rl-display) !important;
+  font-style: italic;
+  font-weight: 400 !important;
+}
+.mind-work-intro h2 { font-size: clamp(62px, 8.1vw, 116px) !important; }
+.method-heading h2 { font-size: clamp(58px, 7.3vw, 102px) !important; }
+.human-left h2 { font-size: clamp(60px, 7.2vw, 100px) !important; }
+.footer-big { font-size: clamp(68px, 9.2vw, 132px) !important; }
+.human-right .human-lead,
+.footer-whisper {
+  font-family: var(--rl-display) !important;
+  font-weight: 400;
+}
+.mind-project-info h3,
+.method-steps h3,
+.mind-archive-list strong {
+  font-family: var(--rl-body);
+  letter-spacing: -.045em;
+}
+.mind-section-head p,
+.mind-project-info p,
+.method-heading > p,
+.method-steps p,
+.human-right p,
+.mind-archive-list small,
+.mind-footer-bottom {
+  font-family: var(--rl-body);
+  letter-spacing: -.012em;
+}
+
+/* Consistent chapter surfaces and restrained accents */
+.mind-work,
+.mind-method,
+.mind-archive {
+  background: var(--rl-paper);
+  color: var(--rl-forest);
+}
+.mind-human {
+  background: var(--rl-sage);
+  color: var(--rl-forest);
+}
+.mind-footer {
+  background: var(--rl-paper-deep);
+  color: var(--rl-forest);
+}
+.mind-section-head {
+  border-bottom-color: rgba(23,63,50,.16);
+}
+.mind-section-head .mind-label,
+.mind-human .mind-label,
+.mind-footer > .mind-label {
+  color: var(--rl-terracotta);
+}
+.mind-work-intro h2,
+.method-heading h2,
+.human-left h2,
+.footer-big {
+  color: var(--rl-forest);
+}
+.mind-work-intro h2 i,
+.method-heading h2 i,
+.human-left h2 span,
+.footer-big i,
+.footer-big svg {
+  color: var(--rl-terracotta);
+}
+
+/* Interaction ethics: visible keyboard focus, honest hover affordances, reduced motion. */
+.mind-site :is(button, a, [role="button"]):focus-visible {
+  outline: 2px solid var(--rl-terracotta);
+  outline-offset: 4px;
+}
+.mind-project-visual,
+.mind-project-info > button,
+.mind-archive-list button,
+.human-right > button,
+.portal-nav button,
+.portal-brand {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mind-project-visual { transition: transform .35s ease, background-color .35s ease; }
+  .mind-project-info > button,
+  .mind-archive-list button,
+  .human-right > button,
+  .portal-nav button {
+    transition: color .22s ease, opacity .22s ease;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mind-site *,
+  .mind-site *::before,
+  .mind-site *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (max-width: 760px) {
+  .mind-work-intro h2 { font-size: clamp(52px, 12vw, 76px) !important; }
+  .method-heading h2 { font-size: clamp(50px, 11vw, 70px) !important; }
+  .human-left h2 { font-size: clamp(54px, 11vw, 74px) !important; }
+  .footer-big { font-size: clamp(56px, 12vw, 82px) !important; }
 }
