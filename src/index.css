@@ -3044,3 +3044,67 @@ html,body{overflow-x:clip}
 @media(max-width:640px) {
   .mind-work { padding-top: 38px !important; }
 }
+
+
+/* Opening scene is now the first scroll chapter, not a click-through overlay. */
+.entry-screen{
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  height:100svh!important;
+  min-height:640px!important;
+  z-index:1!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  transition:none!important;
+}
+.entry-scroll-cue{
+  display:inline-flex;
+  align-items:center;
+  gap:13px;
+  margin-top:42px;
+  color:#173f32;
+  font-family:'Geist',sans-serif;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.2em;
+  line-height:1;
+}
+.entry-scroll-mouse{
+  position:relative;
+  width:18px;height:29px;
+  border:1.3px solid rgba(23,63,50,.78);
+  border-radius:12px;
+  display:inline-flex;
+  justify-content:center;
+  padding-top:5px;
+}
+.entry-scroll-mouse i{
+  width:2px;height:6px;border-radius:2px;
+  background:#bd7545;
+  animation:entryScroll 1.5s ease-in-out infinite;
+}
+@keyframes entryScroll{
+  0%{transform:translateY(0);opacity:0}
+  25%{opacity:1}
+  75%{transform:translateY(8px);opacity:1}
+  100%{transform:translateY(11px);opacity:0}
+}
+.portal-header.is-before-landing{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transform:translateY(-10px);
+}
+.portal-header{
+  transition:opacity .35s ease,transform .35s ease,background .35s ease,backdrop-filter .35s ease!important;
+}
+@media(max-width:600px){
+  .entry-screen{height:100svh!important;min-height:640px!important}
+  .entry-scroll-cue{margin-top:26px;font-size:9px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .entry-scroll-mouse i{animation:none!important}
+  .portal-header{transition:none!important}
+}
