@@ -2574,3 +2574,13 @@ html,body{overflow-x:clip}
   border-bottom: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Remove the header edge in every state — no divider, outline or inset seam */
+.portal-header,
+.portal-header.is-scrolled {
+  border: 0 !important;
+  border-bottom: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
