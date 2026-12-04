@@ -2584,3 +2584,159 @@ html,body{overflow-x:clip}
   outline: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* LATER CHAPTERS — carry the landscape palette through the rest of the story */
+.mind-method {
+  background: #f7efe2;
+  color: #173f32;
+  padding-top: 112px;
+  padding-bottom: 112px;
+}
+.mind-method .mind-section-head {
+  border-bottom-color: rgba(23,63,50,.18);
+}
+.mind-method .mind-section-head .mind-label,
+.mind-human .mind-section-head .mind-label,
+.mind-archive .mind-section-head .mind-label,
+.mind-footer > .mind-label {
+  color: #a86c42;
+}
+.method-heading {
+  padding-top: 66px;
+  padding-bottom: 72px;
+}
+.method-heading h2 {
+  color: #173f32;
+}
+.method-heading h2 i {
+  color: #bd7545;
+}
+.method-heading > p {
+  color: #657368;
+}
+.method-steps {
+  border-top-color: rgba(23,63,50,.2);
+}
+.method-steps article {
+  border-right-color: rgba(23,63,50,.16);
+}
+.method-steps article > span,
+.method-steps b {
+  color: #b47748;
+}
+.method-steps h3 {
+  color: #173f32;
+}
+.method-steps p {
+  color: #68766b;
+}
+
+/* Human Side: soft sage interlude, not a sudden dark chapter */
+.mind-human {
+  position: relative;
+  background: #e5eadc;
+  color: #173f32;
+  padding: 112px 10vw 118px;
+}
+.mind-human::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,248,231,.28), transparent 58%);
+}
+.mind-human > * {
+  position: relative;
+}
+.mind-human .human-left h2 {
+  color: #173f32;
+}
+.mind-human .human-left h2 span {
+  color: #bd7545;
+}
+.mind-human .human-right p {
+  color: #617267;
+}
+.mind-human .human-right .human-lead {
+  color: #173f32;
+}
+.mind-human .human-stats {
+  border-top-color: rgba(23,63,50,.18);
+}
+.mind-human .human-stats strong {
+  color: #b96f4b;
+}
+.mind-human .human-stats span {
+  color: #69786c;
+}
+.mind-human .human-right > button {
+  color: #173f32;
+  border-color: rgba(23,63,50,.35);
+}
+.mind-human .human-right > button:hover {
+  color: #b96f4b;
+}
+
+/* Archive stays editorial and quiet */
+.mind-archive {
+  background: #f7efe2;
+  color: #173f32;
+  padding-top: 104px;
+  padding-bottom: 112px;
+}
+.mind-archive .mind-section-head {
+  border-bottom-color: rgba(23,63,50,.18);
+}
+.mind-archive .mind-section-head p {
+  color: #68766b;
+}
+.mind-archive-list {
+  border-top-color: rgba(23,63,50,.18);
+}
+.mind-archive-list button {
+  border-bottom-color: rgba(23,63,50,.16);
+  color: #173f32;
+}
+.mind-archive-list button:hover {
+  color: #b96f4b;
+}
+.mind-archive-list span,
+.mind-archive-list small {
+  color: #788579;
+}
+.mind-archive-list button svg {
+  color: #b47748;
+}
+
+/* Contact: return to the same warm paper as the opening world */
+.mind-footer {
+  background: #f2eadb;
+  color: #173f32;
+  padding-top: 92px;
+}
+.mind-footer .footer-whisper {
+  color: #69766b;
+}
+.mind-footer .footer-big {
+  color: #173f32;
+}
+.mind-footer .footer-big i,
+.mind-footer .footer-big svg {
+  color: #bd7545;
+}
+.mind-footer .mind-footer-bottom {
+  border-top-color: rgba(23,63,50,.18);
+  color: #748075;
+}
+@media(max-width:800px) {
+  .mind-human {
+    background: #e5eadc;
+    padding: 78px 6vw 84px;
+  }
+}
+@media(max-width:600px) {
+  .mind-method { padding: 78px 20px 82px; }
+  .mind-archive { padding: 76px 20px 82px; }
+  .mind-footer { padding: 72px 20px 22px; }
+}
