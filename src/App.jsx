@@ -61,10 +61,13 @@ function SpatialArtwork() {
   </div>;
 }
 
+function SharedWorldBackdrop() {
+  return <div className="shared-world-backdrop" aria-hidden="true"><img src="/images/scene-01-landscape.webp" alt="" draggable="false"/></div>;
+}
+
 function IntroScreen() {
   return <section className="entry-screen">
     <div className="entry-paper"/>
-    <SpatialArtwork />
     <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1 className="entry-wordmark-heading"><img className="entry-wordmark" src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></h1><p>PRODUCT DESIGNER</p><div className="entry-scroll-cue" aria-label="Scroll down to explore"><span className="entry-scroll-mouse"><i/></span><span>SCROLL TO EXPLORE</span><ArrowRight size={17}/></div></motion.div></div>
     <div className="entry-wipe"/>
   </section>;
@@ -110,7 +113,7 @@ export default function App() {
       // so no narrative layer can leak into the next one.
       const journey=root.querySelector(".journey-stage");
       if(journey){
-        const artwork=journey.querySelector(".journey-artwork img");
+        const artwork=document.querySelector(".shared-world-backdrop img");
         const intro=journey.querySelector(".journey-copy-intro");
         const thoughts=journey.querySelector(".journey-copy-thoughts");
         const pillars=journey.querySelector(".journey-copy-pillars");
@@ -124,6 +127,8 @@ export default function App() {
           // Avoid a long scrubbed sticky scene, which can trap touch scrolling on phones.
           gsap.set([intro,thoughts,pillars],{autoAlpha:1,y:0,clearProps:"transform"});
           gsap.set(progress,{autoAlpha:0});
+          gsap.to(artwork,{scale:1.58,transformOrigin:"72% 57%",ease:"none",scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"bottom bottom",scrub:.65,invalidateOnRefresh:true}});
+          gsap.to(".shared-world-backdrop",{autoAlpha:0,ease:"none",scrollTrigger:{trigger:journey.parentElement,start:"bottom 95%",end:"bottom top",scrub:.4}});
         }else{
           const journeyTl=gsap.timeline({
             defaults:{ease:"none"},
@@ -132,14 +137,15 @@ export default function App() {
               scrub:0.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
             }
           });
-          journeyTl.to(artwork,{scale:1.82,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
+          journeyTl.to(artwork,{scale:1.62,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
             .to(progress,{scaleX:1,duration:1.0},0)
             .to(intro,{autoAlpha:0,y:-28,duration:.14},.18)
             .to(thoughts,{autoAlpha:1,y:0,duration:.14},.34)
             .to(thoughts,{autoAlpha:0,y:-24,duration:.12},.57)
             .to(pillars,{autoAlpha:1,y:0,duration:.16},.73)
             // Keep the illustrated landscape alive until the sticky chapter releases.
-            .to(pillars,{autoAlpha:0,y:-10,duration:.035},.965);
+            .to(pillars,{autoAlpha:0,y:-10,duration:.035},.965)
+            .to(".shared-world-backdrop",{autoAlpha:0,duration:.04},.99);
         }
       }
 
@@ -189,13 +195,14 @@ export default function App() {
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
   return <>
+  <SharedWorldBackdrop />
   <IntroScreen />
   <div className="mind-site" ref={siteRef}>
     <header className="portal-header"><a href="#top" className="portal-brand" aria-label="Return to intro" onClick={event=>{event.preventDefault();returnToIntro();}}><img src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></a><nav className={menuOpen?"portal-nav is-open":"portal-nav"} aria-label="Main navigation"><button onClick={()=>scrollTo("work")}>Works</button><button onClick={()=>scrollTo("about")}>About</button><button className="portal-resume" onClick={()=>setResumeOpen(true)}>Resume <ArrowUpRight size={14}/></button></nav><button className="portal-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
     <main id="top">
       <div className="journey-track">
       <section id="journey" className="journey-stage" aria-label="A continuous journey through Ralph Leo’s world">
-        <div className="journey-artwork" aria-hidden="true"><img src="/images/scene-02-landscape.webp" alt="" draggable="false"/><div className="journey-artwork-shade"/></div>
+        <div className="journey-artwork" aria-hidden="true"><div className="journey-artwork-shade"/></div>
         <div className="journey-progress" aria-hidden="true"><span/></div>
         <div className="journey-copy journey-copy-intro">
           <div className="beyond-identity">RALPH LEO <span>/</span> PRODUCT DESIGNER <span>/</span> 9+ YEARS</div>
