@@ -3400,3 +3400,21 @@ html,body{overflow-x:clip}
     grid-template-columns:1fr!important;
   }
 }
+
+
+/* Keep the Scene 02 copy in the centre of the frame.
+   Earlier !important translateY overrides were forcing it away from its
+   natural centred position and fighting the GSAP dissolve. */
+.journey-stage .journey-copy-intro{
+  transform:none!important;
+  top:0!important;
+  bottom:0!important;
+  justify-content:center!important;
+}
+.journey-stage .journey-copy-thoughts{
+  transform:none!important;
+}
+.journey-stage .journey-copy-pillars{
+  transform:none!important;
+}
+.journey-scroll-prompt{display:none!important}
