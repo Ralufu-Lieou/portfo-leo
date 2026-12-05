@@ -214,20 +214,26 @@ export default function App() {
               {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",clipPath:"circle(150% at 50% 50%)",duration:.34,ease:"power2.out"},
               0
             )
-            .to(intro,{autoAlpha:0,y:0,filter:"blur(7px)",duration:.20,ease:"power2.inOut"},.43)
+            // Finish the hero dissolve before the next chapter begins.
+            .to(intro,{autoAlpha:0,y:0,filter:"blur(7px)",duration:.18,ease:"power2.inOut"},.43)
+            // The next chapter starts only after the hero has fully cleared.
             .fromTo(thoughts,
               {autoAlpha:0,y:0,scale:.97,filter:"blur(12px)"},
-              {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.42,ease:"power2.out"},
-              .24
+              {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.34,ease:"power2.out"},
+              .63
             )
-            // Let the thought heading breathe, then resolve the three cards in the same scene.
-            .to(thoughtHeading,{y:-18,scale:.94,transformOrigin:"left center",duration:.24,ease:"power2.inOut"},.57)
-            .to(thoughtBody,{autoAlpha:0,y:-8,filter:"blur(4px)",duration:.20,ease:"power2.inOut"},.60)
-            .fromTo(pillars,{autoAlpha:0,y:0,scale:.97,filter:"blur(12px)"},{autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.42,ease:"power2.out"},.62)
-            .to(pillarCards,{autoAlpha:1,y:0,filter:"blur(0px)",stagger:.12,duration:.34,ease:"power2.out"},.64)
-            // Fade the complete thought scene away gradually as the next chapter approaches.
-            .to(pillars,{autoAlpha:0,y:-18,filter:"blur(6px)",duration:.26,ease:"power2.inOut"},.91)
-            .to(thoughts,{autoAlpha:0,y:-18,filter:"blur(6px)",duration:.26,ease:"power2.inOut"},.91);
+            // Let the thought heading breathe, then resolve the three cards in sequence.
+            .to(thoughtHeading,{y:-18,scale:.94,transformOrigin:"left center",duration:.20,ease:"power2.inOut"},1.00)
+            .to(thoughtBody,{autoAlpha:0,y:-8,filter:"blur(4px)",duration:.18,ease:"power2.inOut"},1.02)
+            .fromTo(pillars,
+              {autoAlpha:0,y:0,scale:.97,filter:"blur(12px)"},
+              {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.34,ease:"power2.out"},
+              1.20
+            )
+            .to(pillarCards,{autoAlpha:1,y:0,filter:"blur(0px)",stagger:.09,duration:.28,ease:"power2.out"},1.22)
+            // Clear the complete thought scene before the selected work chapter.
+            .to(pillars,{autoAlpha:0,y:-18,filter:"blur(6px)",duration:.24,ease:"power2.inOut"},1.70)
+            .to(thoughts,{autoAlpha:0,y:-18,filter:"blur(6px)",duration:.24,ease:"power2.inOut"},1.70);
         }
       }
 
