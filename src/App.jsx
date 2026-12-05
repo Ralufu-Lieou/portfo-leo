@@ -126,20 +126,38 @@ export default function App() {
       // Begin the camera move on the very first scroll, while the opening
       // identity is still on screen. The pinned chapter then continues that move.
       const artwork=document.querySelector(".shared-world-backdrop img");
-      const opening=root.querySelector(".entry-screen");
+      // The opening screen sits before .mind-site in the DOM, so it must
+      // be queried from document (not root). This is the first-scroll camera move.
+      const opening=document.querySelector(".entry-screen");
       if(artwork && opening){
+        gsap.set(artwork,{scale:1.035,transformOrigin:"72% 57%"});
         gsap.to(artwork,{
-          scale:1.24,
-          transformOrigin:"72% 57%",
+          scale:1.34,
           ease:"none",
           scrollTrigger:{
             trigger:opening,
             start:"top top",
             end:"bottom top",
-            scrub:0.55,
+            scrub:0.7,
             invalidateOnRefresh:true
           }
         });
+        const openingCopy=opening.querySelector(".entry-content > div");
+        if(openingCopy){
+          gsap.to(openingCopy,{
+            y:-115,
+            autoAlpha:0,
+            scale:.94,
+            ease:"none",
+            scrollTrigger:{
+              trigger:opening,
+              start:"top top",
+              end:"bottom top",
+              scrub:0.55,
+              invalidateOnRefresh:true
+            }
+          });
+        }
       }
 
       if(journey){
@@ -167,12 +185,12 @@ export default function App() {
               scrub:0.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
             }
           });
-          journeyTl.to(artwork,{scale:1.92,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
+          journeyTl.to(artwork,{scale:1.9,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
             .to(progress,{scaleX:1,duration:1.0},0)
             .to(intro,{autoAlpha:0,y:-28,duration:.14},.18)
-            .to(thoughts,{autoAlpha:1,y:0,duration:.14},.34)
+            .fromTo(thoughts,{autoAlpha:0,y:72,filter:"blur(12px)",clipPath:"inset(100% 0 0 0)"},{autoAlpha:1,y:0,filter:"blur(0px)",clipPath:"inset(0% 0 0 0)",duration:.22},.34)
             .to(thoughts,{autoAlpha:0,y:-24,duration:.12},.57)
-            .to(pillars,{autoAlpha:1,y:0,duration:.16},.73)
+            .fromTo(pillars,{autoAlpha:0,y:54,filter:"blur(10px)",clipPath:"inset(100% 0 0 0)"},{autoAlpha:1,y:0,filter:"blur(0px)",clipPath:"inset(0% 0 0 0)",duration:.2},.73)
             // Keep the illustrated landscape alive until the sticky chapter releases.
             .to(pillars,{autoAlpha:0,y:-10,duration:.035},.965)
             ;
