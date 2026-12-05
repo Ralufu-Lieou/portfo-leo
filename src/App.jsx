@@ -123,6 +123,25 @@ export default function App() {
       // Pin a full-viewport stage. The timeline uses non-overlapping chapters
       // so no narrative layer can leak into the next one.
       const journey=root.querySelector(".journey-stage");
+      // Begin the camera move on the very first scroll, while the opening
+      // identity is still on screen. The pinned chapter then continues that move.
+      const artwork=document.querySelector(".shared-world-backdrop img");
+      const opening=root.querySelector(".entry-screen");
+      if(artwork && opening){
+        gsap.to(artwork,{
+          scale:1.24,
+          transformOrigin:"72% 57%",
+          ease:"none",
+          scrollTrigger:{
+            trigger:opening,
+            start:"top top",
+            end:"bottom top",
+            scrub:0.55,
+            invalidateOnRefresh:true
+          }
+        });
+      }
+
       if(journey){
         const artwork=document.querySelector(".shared-world-backdrop img");
         const intro=journey.querySelector(".journey-copy-intro");
@@ -148,7 +167,7 @@ export default function App() {
               scrub:0.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
             }
           });
-          journeyTl.to(artwork,{scale:1.62,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
+          journeyTl.to(artwork,{scale:1.92,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
             .to(progress,{scaleX:1,duration:1.0},0)
             .to(intro,{autoAlpha:0,y:-28,duration:.14},.18)
             .to(thoughts,{autoAlpha:1,y:0,duration:.14},.34)
@@ -156,7 +175,7 @@ export default function App() {
             .to(pillars,{autoAlpha:1,y:0,duration:.16},.73)
             // Keep the illustrated landscape alive until the sticky chapter releases.
             .to(pillars,{autoAlpha:0,y:-10,duration:.035},.965)
-            .to(".shared-world-backdrop",{autoAlpha:0,duration:.04},.99);
+            ;
         }
       }
 
