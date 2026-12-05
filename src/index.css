@@ -3424,3 +3424,41 @@ html,body{overflow-x:clip}
 .journey-copy-intro .journey-scroll-prompt{display:flex!important}
 .journey-copy-thoughts .journey-scroll-prompt,
 .journey-copy-pillars .journey-scroll-prompt{display:none!important}
+
+
+/* Scroll invitation belongs to the very first logo/identity frame only. */
+.entry-screen .entry-scroll-prompt{
+  position:absolute!important;
+  z-index:8!important;
+  left:50%!important;
+  bottom:clamp(28px,6vh,64px)!important;
+  transform:translateX(-50%)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:14px!important;
+  padding:10px 14px!important;
+  border:0!important;
+  background:transparent!important;
+  color:#315849!important;
+  cursor:pointer!important;
+  font:600 10px/1 'Geist',Arial,sans-serif!important;
+  letter-spacing:.2em!important;
+  white-space:nowrap!important;
+}
+.entry-screen .entry-scroll-prompt .scroll-mouse{
+  width:18px!important;height:30px!important;
+  border:1px solid rgba(23,62,50,.7)!important;
+  border-radius:12px!important;
+  display:grid!important;justify-items:center!important;
+  padding-top:5px!important;
+}
+.entry-screen .entry-scroll-prompt .scroll-mouse i{
+  width:2px!important;height:6px!important;
+  background:#d46b3b!important;border-radius:2px!important;
+  animation:scrollPulse 1.5s infinite!important;
+}
+.entry-screen .entry-scroll-prompt:hover{opacity:.72!important}
+@media(max-width:760px){
+  .entry-screen .entry-scroll-prompt{bottom:26px!important;font-size:9px!important}
+}
