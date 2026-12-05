@@ -259,7 +259,43 @@ export default function App() {
     }
     setMenuOpen(false);
   };
-  const enterExperience=()=>{if(entering)return;window.scrollTo(0,0);setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);requestAnimationFrame(()=>{ScrollTrigger.refresh();window.scrollTo(0,0);});},850);};
+  const enterExperience=()=>{
+    if(entering)return;
+    window.scrollTo(0,0);
+    const destination=document.querySelector(".journey-copy-intro");
+    if(destination){
+      gsap.killTweensOf(destination);
+      gsap.set(destination,{
+        autoAlpha:0,
+        y:0,
+        scale:1,
+        filter:"blur(9px)",
+        clipPath:"circle(0% at 50% 50%)",
+        transformOrigin:"50% 50%"
+      });
+    }
+    setEntering(true);
+    window.setTimeout(()=>{
+      setHasEntered(true);
+      setEntering(false);
+      requestAnimationFrame(()=>{
+        ScrollTrigger.refresh();
+        if(destination){
+          gsap.to(destination,{
+            autoAlpha:1,
+            y:0,
+            scale:1,
+            filter:"blur(0px)",
+            clipPath:"circle(150% at 50% 50%)",
+            duration:1.35,
+            ease:"power2.out",
+            clearProps:"clipPath,filter,transform"
+          });
+        }
+        window.scrollTo(0,0);
+      });
+    },850);
+  };
   const returnToIntro=()=>{gsap.killTweensOf(window);setMenuOpen(false);if(window.lenis){window.lenis.scrollTo(0,{immediate:true});}else{window.scrollTo({top:0,behavior:"smooth"});}};
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
