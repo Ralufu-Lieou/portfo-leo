@@ -3418,3 +3418,9 @@ html,body{overflow-x:clip}
   transform:none!important;
 }
 .journey-scroll-prompt{display:none!important}
+
+
+/* The scroll cue belongs only to the opening identity frame. */
+.journey-copy-intro .journey-scroll-prompt{display:flex!important}
+.journey-copy-thoughts .journey-scroll-prompt,
+.journey-copy-pillars .journey-scroll-prompt{display:none!important}
