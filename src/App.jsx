@@ -178,7 +178,7 @@ export default function App() {
           gsap.set([intro,thoughts,pillars],{autoAlpha:1,y:0,clearProps:"transform"});
           gsap.set(progress,{autoAlpha:0});
           gsap.to(artwork,{scale:1.58,transformOrigin:"72% 57%",ease:"none",scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"bottom bottom",scrub:.65,invalidateOnRefresh:true}});
-          gsap.to(".shared-world-backdrop",{autoAlpha:0,ease:"none",scrollTrigger:{trigger:journey.parentElement,start:"bottom 95%",end:"bottom top",scrub:.4}});
+          // Keep the shared landscape present; later sections transition over it.
         }else{
           const journeyTl=gsap.timeline({
             defaults:{ease:"none"},
