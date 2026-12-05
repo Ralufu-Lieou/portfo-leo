@@ -151,12 +151,41 @@ export default function App() {
         });
         const openingCopy=opening.querySelector(".entry-content > div");
         if(openingCopy){
-          // Explicitly restore the intro's resting state before binding scroll.
+          // The opening identity fades away as the next scene reveals.
           gsap.set(openingCopy,{autoAlpha:1,y:0,scale:1});
           gsap.to(openingCopy,{
             y:-115,
             autoAlpha:0,
             scale:.94,
+            ease:"none",
+            scrollTrigger:{
+              trigger:opening,
+              start:"top top",
+              end:"bottom top",
+              scrub:0.55,
+              invalidateOnRefresh:true
+            }
+          });
+        }
+
+        // Reveal Scene 02 from its centre as the opening scene scrolls away.
+        // The copy remains anchored at its final position: no upward translation.
+        const sceneTwoCopy=root.querySelector(".journey-copy-intro");
+        if(sceneTwoCopy){
+          gsap.set(sceneTwoCopy,{
+            autoAlpha:0,
+            y:0,
+            scale:1,
+            filter:"blur(9px)",
+            clipPath:"circle(0% at 50% 50%)",
+            transformOrigin:"50% 50%"
+          });
+          gsap.to(sceneTwoCopy,{
+            autoAlpha:1,
+            y:0,
+            scale:1,
+            filter:"blur(0px)",
+            clipPath:"circle(150% at 50% 50%)",
             ease:"none",
             scrollTrigger:{
               trigger:opening,
@@ -175,14 +204,13 @@ export default function App() {
         const thoughts=journey.querySelector(".journey-copy-thoughts");
         const pillars=journey.querySelector(".journey-copy-pillars");
         const progress=journey.querySelector(".journey-progress span");
-        gsap.set([intro],{autoAlpha:1,y:0});
         gsap.set([thoughts,pillars],{autoAlpha:0,y:0,scale:.97,filter:"blur(12px)",transformOrigin:"50% 50%"});
         gsap.set(progress,{scaleX:0,transformOrigin:"left center"});
         const isMobileJourney=window.matchMedia("(max-width:760px)").matches;
         if(isMobileJourney){
           // Mobile uses natural document scrolling and three readable story chapters.
           // Avoid a long scrubbed sticky scene, which can trap touch scrolling on phones.
-          gsap.set([intro,thoughts,pillars],{autoAlpha:1,y:0,clearProps:"transform"});
+          gsap.set([thoughts,pillars],{autoAlpha:1,y:0,clearProps:"transform"});
           gsap.set(progress,{autoAlpha:0});
           gsap.to(artwork,{scale:1.58,transformOrigin:"72% 57%",ease:"none",scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"bottom bottom",scrub:.65,invalidateOnRefresh:true}});
           // Keep the shared landscape present; later sections transition over it.
@@ -259,43 +287,7 @@ export default function App() {
     }
     setMenuOpen(false);
   };
-  const enterExperience=()=>{
-    if(entering)return;
-    window.scrollTo(0,0);
-    const destination=document.querySelector(".journey-copy-intro");
-    if(destination){
-      gsap.killTweensOf(destination);
-      gsap.set(destination,{
-        autoAlpha:0,
-        y:0,
-        scale:1,
-        filter:"blur(9px)",
-        clipPath:"circle(0% at 50% 50%)",
-        transformOrigin:"50% 50%"
-      });
-    }
-    setEntering(true);
-    window.setTimeout(()=>{
-      setHasEntered(true);
-      setEntering(false);
-      requestAnimationFrame(()=>{
-        ScrollTrigger.refresh();
-        if(destination){
-          gsap.to(destination,{
-            autoAlpha:1,
-            y:0,
-            scale:1,
-            filter:"blur(0px)",
-            clipPath:"circle(150% at 50% 50%)",
-            duration:1.35,
-            ease:"power2.out",
-            clearProps:"clipPath,filter,transform"
-          });
-        }
-        window.scrollTo(0,0);
-      });
-    },850);
-  };
+  const enterExperience=()=>{if(entering)return;window.scrollTo(0,0);setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);requestAnimationFrame(()=>{ScrollTrigger.refresh();window.scrollTo(0,0);});},850);};
   const returnToIntro=()=>{gsap.killTweensOf(window);setMenuOpen(false);if(window.lenis){window.lenis.scrollTo(0,{immediate:true});}else{window.scrollTo({top:0,behavior:"smooth"});}};
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
