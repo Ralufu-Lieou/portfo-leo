@@ -62,7 +62,18 @@ function SpatialArtwork() {
 }
 
 function SharedWorldBackdrop() {
-  return <div className="shared-world-backdrop" aria-hidden="true"><img src="/images/scene-01-landscape.webp" alt="" draggable="false"/></div>;
+  return <div className="shared-world-backdrop" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 760px)" srcSet="/images/ralph-leo-landscape-responsive.webp" />
+      <img
+        src="/images/ralph-leo-landscape-desktop-4k.webp"
+        alt=""
+        draggable="false"
+        fetchPriority="high"
+        decoding="async"
+      />
+    </picture>
+  </div>;
 }
 
 function IntroScreen() {
