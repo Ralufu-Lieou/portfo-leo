@@ -167,35 +167,6 @@ export default function App() {
             }
           });
         }
-
-        // Reveal Scene 02 from its centre as the opening scene scrolls away.
-        // The copy remains anchored at its final position: no upward translation.
-        const sceneTwoCopy=root.querySelector(".journey-copy-intro");
-        if(sceneTwoCopy){
-          gsap.set(sceneTwoCopy,{
-            autoAlpha:0,
-            y:0,
-            scale:1,
-            filter:"blur(9px)",
-            clipPath:"circle(0% at 50% 50%)",
-            transformOrigin:"50% 50%"
-          });
-          gsap.to(sceneTwoCopy,{
-            autoAlpha:1,
-            y:0,
-            scale:1,
-            filter:"blur(0px)",
-            clipPath:"circle(150% at 50% 50%)",
-            ease:"none",
-            scrollTrigger:{
-              trigger:opening,
-              start:"top top",
-              end:"bottom top",
-              scrub:0.55,
-              invalidateOnRefresh:true
-            }
-          });
-        }
       }
 
       if(journey){
@@ -204,6 +175,10 @@ export default function App() {
         const thoughts=journey.querySelector(".journey-copy-thoughts");
         const pillars=journey.querySelector(".journey-copy-pillars");
         const progress=journey.querySelector(".journey-progress span");
+        gsap.set(intro,{
+          autoAlpha:0,y:0,scale:1,filter:"blur(9px)",
+          clipPath:"circle(0% at 50% 50%)",transformOrigin:"50% 50%"
+        });
         gsap.set([thoughts,pillars],{autoAlpha:0,y:0,scale:.97,filter:"blur(12px)",transformOrigin:"50% 50%"});
         gsap.set(progress,{scaleX:0,transformOrigin:"left center"});
         const isMobileJourney=window.matchMedia("(max-width:760px)").matches;
@@ -211,6 +186,11 @@ export default function App() {
           // Mobile uses natural document scrolling and three readable story chapters.
           // Avoid a long scrubbed sticky scene, which can trap touch scrolling on phones.
           gsap.set([thoughts,pillars],{autoAlpha:1,y:0,clearProps:"transform"});
+          gsap.fromTo(intro,
+            {autoAlpha:0,y:0,scale:1,filter:"blur(9px)",clipPath:"circle(0% at 50% 50%)"},
+            {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",clipPath:"circle(150% at 50% 50%)",duration:1.25,ease:"power2.out",
+              scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"+=35%",scrub:.55,invalidateOnRefresh:true}}
+          );
           gsap.set(progress,{autoAlpha:0});
           gsap.to(artwork,{scale:1.58,transformOrigin:"72% 57%",ease:"none",scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"bottom bottom",scrub:.65,invalidateOnRefresh:true}});
           // Keep the shared landscape present; later sections transition over it.
@@ -228,8 +208,13 @@ export default function App() {
           gsap.set(pillarCards,{autoAlpha:0,y:34,filter:"blur(8px)"});
           journeyTl.to(artwork,{scale:1.82,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
             .to(progress,{scaleX:1,duration:1.0},0)
-            // Both copy chapters dissolve within the landscape frame; no mask wipe or off-screen entrance.
-            .to(intro,{autoAlpha:0,y:-34,filter:"blur(7px)",duration:.30,ease:"power2.inOut"},.08)
+            // Reveal the first hero copy from its centre; it never translates upward.
+            .fromTo(intro,
+              {autoAlpha:0,y:0,scale:1,filter:"blur(9px)",clipPath:"circle(0% at 50% 50%)"},
+              {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",clipPath:"circle(150% at 50% 50%)",duration:.34,ease:"power2.out"},
+              0
+            )
+            .to(intro,{autoAlpha:0,y:0,filter:"blur(7px)",duration:.20,ease:"power2.inOut"},.43)
             .fromTo(thoughts,
               {autoAlpha:0,y:0,scale:.97,filter:"blur(12px)"},
               {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.42,ease:"power2.out"},
