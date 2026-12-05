@@ -154,7 +154,7 @@ export default function App() {
           // The opening identity fades away as the next scene reveals.
           gsap.set(openingCopy,{autoAlpha:1,y:0,scale:1});
           gsap.to(openingCopy,{
-            y:-115,
+            y:-28,
             autoAlpha:0,
             scale:.94,
             ease:"none",
