@@ -3202,3 +3202,46 @@ html,body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   .portal-header{transition:none!important}
 }
+
+
+/* Protect the opening identity layer above the following narrative section.
+   The shared illustration stays behind both; the first-screen content must
+   remain visible until the visitor actually scrolls it away. */
+.shared-world-backdrop{z-index:0!important}
+.entry-screen{
+  position:relative!important;
+  z-index:3!important;
+  isolation:isolate!important;
+  display:flex!important;
+  min-height:100svh!important;
+  height:100svh!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  visibility:visible!important;
+}
+.entry-content{
+  position:relative!important;
+  z-index:10!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+.entry-content > div{
+  opacity:1;
+  visibility:visible;
+}
+.mind-site{
+  position:relative!important;
+  z-index:1!important;
+  background:transparent!important;
+}
+.entry-screen .entry-wordmark-heading,
+.entry-screen .entry-wordmark,
+.entry-screen .entry-content p,
+.entry-screen .entry-scroll-cue{
+  visibility:visible!important;
+}
+@media(max-width:760px){
+  .entry-screen{min-height:100svh!important;height:100svh!important}
+  .entry-content{width:90vw!important;max-width:90vw!important}
+}
