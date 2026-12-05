@@ -3337,3 +3337,66 @@ html,body{overflow-x:clip}
   }
   .entry-scroll-cue{margin-top:0!important}
 }
+
+
+/* December 5 refinement — restrained opening and one choreographed thought scene. */
+.entry-content{
+  width:min(38vw,560px)!important;
+  max-width:560px!important;
+}
+.entry-content .entry-wordmark{
+  width:100%!important;
+  max-width:560px!important;
+}
+.entry-scroll-cue svg{display:none!important}
+.entry-scroll-cue{
+  gap:12px!important;
+  letter-spacing:.18em!important;
+}
+@media(max-width:760px){
+  .entry-content{width:min(78vw,420px)!important;max-width:420px!important}
+  .entry-content .entry-wordmark{max-width:420px!important}
+}
+
+/* The thought heading lives in the upper sky; cards resolve beneath it. */
+.journey-stage .journey-copy-thoughts{
+  align-items:flex-start!important;
+  justify-content:flex-start!important;
+  padding:clamp(118px,18vh,190px) 10vw 0!important;
+  text-align:left!important;
+}
+.journey-stage .journey-copy-thoughts h2{
+  max-width:850px!important;
+  margin:0 0 12px!important;
+}
+.journey-stage .journey-copy-thoughts>p{
+  margin:0!important;
+  max-width:470px!important;
+}
+.journey-stage .journey-copy-pillars{
+  align-items:stretch!important;
+  justify-content:flex-end!important;
+  padding:0 7vw clamp(54px,10vh,104px)!important;
+}
+.journey-stage .journey-pillar-grid{
+  max-width:1240px!important;
+  margin:0 auto!important;
+}
+.journey-stage .journey-pillar-grid article{
+  will-change:transform,opacity,filter;
+}
+@media(max-width:760px){
+  .journey-stage .journey-copy-thoughts{
+    padding:112px 7vw 0!important;
+  }
+  .journey-stage .journey-copy-thoughts h2{
+    font-size:clamp(48px,12vw,72px)!important;
+  }
+  .journey-stage .journey-copy-pillars{
+    justify-content:flex-end!important;
+    padding:0 6vw 42px!important;
+  }
+  .journey-stage .journey-pillar-grid{
+    grid-template-columns:1fr!important;
+  }
+}
