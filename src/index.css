@@ -3245,3 +3245,95 @@ html,body{overflow-x:clip}
   .entry-screen{min-height:100svh!important;height:100svh!important}
   .entry-content{width:90vw!important;max-width:90vw!important}
 }
+
+
+/* Structural correction from the latest screen recording:
+   center the opening identity, and let the same fixed artwork show through
+   the entire pinned narrative instead of exposing a cream section backdrop. */
+.entry-screen{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:clamp(24px,5vw,72px)!important;
+  overflow:hidden!important;
+  background:transparent!important;
+  z-index:3!important;
+}
+.entry-content{
+  position:absolute!important;
+  top:48%!important;
+  left:50%!important;
+  right:auto!important;
+  width:min(76vw,760px)!important;
+  max-width:760px!important;
+  margin:0!important;
+  text-align:center!important;
+  transform:translate(-50%,-50%)!important;
+}
+.entry-content > div{
+  width:100%!important;
+  text-align:center!important;
+}
+.entry-wordmark-heading{
+  width:100%!important;
+  margin:0 auto!important;
+}
+.entry-content .entry-wordmark{
+  display:block!important;
+  width:100%!important;
+  max-width:760px!important;
+  height:auto!important;
+  margin:0 auto!important;
+  object-fit:contain!important;
+}
+.entry-content > div > p{
+  width:100%!important;
+  margin:22px auto 34px!important;
+  text-align:center!important;
+}
+.entry-scroll-cue{
+  justify-content:center!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.shared-world-backdrop{
+  z-index:0!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+.shared-world-backdrop picture,
+.shared-world-backdrop img{
+  width:100%!important;
+  height:100%!important;
+}
+.mind-site{
+  background:transparent!important;
+}
+.journey-track,
+.journey-stage,
+.journey-stage .journey-artwork{
+  background:transparent!important;
+}
+.journey-stage{
+  isolation:isolate!important;
+}
+.journey-stage .journey-artwork-shade{
+  opacity:.12!important;
+  background:linear-gradient(90deg,rgba(248,241,229,.16),rgba(248,241,229,.03) 58%,transparent)!important;
+}
+@media(max-width:760px){
+  .entry-content{
+    top:47%!important;
+    left:50%!important;
+    right:auto!important;
+    width:88vw!important;
+    max-width:88vw!important;
+    transform:translate(-50%,-50%)!important;
+  }
+  .entry-content > div > p{
+    margin:16px auto 24px!important;
+    letter-spacing:.22em!important;
+  }
+  .entry-scroll-cue{margin-top:0!important}
+}
