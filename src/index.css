@@ -3462,3 +3462,15 @@ html,body{overflow-x:clip}
 @media(max-width:760px){
   .entry-screen .entry-scroll-prompt{bottom:26px!important;font-size:9px!important}
 }
+
+
+/* Keep the scroll invitation grouped with the wordmark and role label. */
+.entry-screen .entry-content .entry-scroll-prompt{
+  position:relative!important;
+  left:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  display:flex!important;
+  width:max-content!important;
+  margin:clamp(18px,3vh,30px) auto 0!important;
+}
