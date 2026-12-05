@@ -231,9 +231,8 @@ export default function App() {
               1.20
             )
             .to(pillarCards,{autoAlpha:1,y:0,filter:"blur(0px)",stagger:.09,duration:.28,ease:"power2.out"},1.22)
-            // Clear the complete thought scene before the selected work chapter.
-            .to(pillars,{autoAlpha:0,y:-18,filter:"blur(6px)",duration:.24,ease:"power2.inOut"},1.70)
-            .to(thoughts,{autoAlpha:0,y:-18,filter:"blur(6px)",duration:.24,ease:"power2.inOut"},1.70);
+            // Keep the final thought scene present until the sticky chapter naturally
+            // releases into Selected Work. This avoids an empty landscape at the end.
         }
       }
 
