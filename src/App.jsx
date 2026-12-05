@@ -144,6 +144,8 @@ export default function App() {
         });
         const openingCopy=opening.querySelector(".entry-content > div");
         if(openingCopy){
+          // Explicitly restore the intro's resting state before binding scroll.
+          gsap.set(openingCopy,{autoAlpha:1,y:0,scale:1});
           gsap.to(openingCopy,{
             y:-115,
             autoAlpha:0,
