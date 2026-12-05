@@ -79,7 +79,7 @@ function SharedWorldBackdrop() {
 function IntroScreen() {
   return <section className="entry-screen">
     <div className="entry-paper"/>
-    <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1 className="entry-wordmark-heading"><img className="entry-wordmark" src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></h1><p>PRODUCT DESIGNER</p><div className="entry-scroll-cue" aria-label="Scroll down to explore"><span className="entry-scroll-mouse"><i/></span><span>SCROLL TO EXPLORE</span></div></motion.div></div>
+    <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1 className="entry-wordmark-heading"><img className="entry-wordmark" src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></h1><p>PRODUCT DESIGNER</p></motion.div></div>
     <div className="entry-wipe"/>
   </section>;
 }
