@@ -79,7 +79,7 @@ function SharedWorldBackdrop() {
 function IntroScreen() {
   return <section className="entry-screen">
     <div className="entry-paper"/>
-    <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1 className="entry-wordmark-heading"><img className="entry-wordmark" src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></h1><p>PRODUCT DESIGNER</p><div className="entry-scroll-cue" aria-label="Scroll down to explore"><span className="entry-scroll-mouse"><i/></span><span>SCROLL TO EXPLORE</span><ArrowRight size={17}/></div></motion.div></div>
+    <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1 className="entry-wordmark-heading"><img className="entry-wordmark" src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></h1><p>PRODUCT DESIGNER</p><div className="entry-scroll-cue" aria-label="Scroll down to explore"><span className="entry-scroll-mouse"><i/></span><span>SCROLL TO EXPLORE</span></div></motion.div></div>
     <div className="entry-wipe"/>
   </section>;
 }
@@ -187,15 +187,24 @@ export default function App() {
               scrub:0.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
             }
           });
-          journeyTl.to(artwork,{scale:1.9,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
+          const pillarCards=pillars.querySelectorAll(".journey-pillar-grid article");
+          const thoughtHeading=thoughts.querySelector("h2");
+          const thoughtBody=thoughts.querySelector("p");
+          gsap.set(pillarCards,{autoAlpha:0,y:34,filter:"blur(8px)"});
+          journeyTl.to(artwork,{scale:1.82,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
             .to(progress,{scaleX:1,duration:1.0},0)
-            .to(intro,{autoAlpha:0,y:-28,duration:.14},.18)
-            .fromTo(thoughts,{autoAlpha:0,y:72,filter:"blur(12px)",clipPath:"inset(100% 0 0 0)"},{autoAlpha:1,y:0,filter:"blur(0px)",clipPath:"inset(0% 0 0 0)",duration:.22},.34)
-            .to(thoughts,{autoAlpha:0,y:-24,duration:.12},.57)
-            .fromTo(pillars,{autoAlpha:0,y:54,filter:"blur(10px)",clipPath:"inset(100% 0 0 0)"},{autoAlpha:1,y:0,filter:"blur(0px)",clipPath:"inset(0% 0 0 0)",duration:.2},.73)
-            // Keep the illustrated landscape alive until the sticky chapter releases.
-            .to(pillars,{autoAlpha:0,y:-10,duration:.035},.965)
-            ;
+            // Intro copy travels up with the camera and clears the sky.
+            .to(intro,{autoAlpha:0,y:-78,filter:"blur(5px)",duration:.18},.08)
+            // Reveal the thought title from the mountain line, not from the viewport edge.
+            .fromTo(thoughts,{autoAlpha:0,y:92,filter:"blur(16px)",clipPath:"inset(72% 0 0 0)"},{autoAlpha:1,y:0,filter:"blur(0px)",clipPath:"inset(0% 0 0 0)",duration:.28},.24)
+            .fromTo(pillars,{autoAlpha:1,y:0},{autoAlpha:1,y:0,duration:.01},.48)
+            // Keep the title and paragraph present while the three ideas resolve beneath it.
+            .to(thoughtHeading,{y:-34,scale:.88,transformOrigin:"left center",duration:.2},.49)
+            .to(thoughtBody,{autoAlpha:0,y:-12,duration:.14},.52)
+            .to(pillarCards,{autoAlpha:1,y:0,filter:"blur(0px)",stagger:.075,duration:.22},.53)
+            // Cards and title share the same scene; no separate full-screen card chapter.
+            .to(pillars,{autoAlpha:0,y:-22,duration:.08},.94)
+            .to(thoughts,{autoAlpha:0,y:-22,duration:.08},.94);
         }
       }
 
