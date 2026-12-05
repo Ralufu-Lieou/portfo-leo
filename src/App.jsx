@@ -169,7 +169,7 @@ export default function App() {
         const pillars=journey.querySelector(".journey-copy-pillars");
         const progress=journey.querySelector(".journey-progress span");
         gsap.set([intro],{autoAlpha:1,y:0});
-        gsap.set([thoughts,pillars],{autoAlpha:0,y:35});
+        gsap.set([thoughts,pillars],{autoAlpha:0,y:0,scale:.97,filter:"blur(12px)",transformOrigin:"50% 50%"});
         gsap.set(progress,{scaleX:0,transformOrigin:"left center"});
         const isMobileJourney=window.matchMedia("(max-width:760px)").matches;
         if(isMobileJourney){
@@ -196,14 +196,14 @@ export default function App() {
             // Both copy chapters dissolve within the landscape frame; no mask wipe or off-screen entrance.
             .to(intro,{autoAlpha:0,y:-34,filter:"blur(7px)",duration:.30,ease:"power2.inOut"},.08)
             .fromTo(thoughts,
-              {autoAlpha:0,y:30,filter:"blur(10px)"},
-              {autoAlpha:1,y:0,filter:"blur(0px)",duration:.34,ease:"power2.out"},
+              {autoAlpha:0,y:0,scale:.97,filter:"blur(12px)"},
+              {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.42,ease:"power2.out"},
               .24
             )
             // Let the thought heading breathe, then resolve the three cards in the same scene.
             .to(thoughtHeading,{y:-18,scale:.94,transformOrigin:"left center",duration:.24,ease:"power2.inOut"},.57)
             .to(thoughtBody,{autoAlpha:0,y:-8,filter:"blur(4px)",duration:.20,ease:"power2.inOut"},.60)
-            .fromTo(pillars,{autoAlpha:0,y:18,filter:"blur(7px)"},{autoAlpha:1,y:0,filter:"blur(0px)",duration:.34,ease:"power2.out"},.62)
+            .fromTo(pillars,{autoAlpha:0,y:0,scale:.97,filter:"blur(12px)"},{autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.42,ease:"power2.out"},.62)
             .to(pillarCards,{autoAlpha:1,y:0,filter:"blur(0px)",stagger:.12,duration:.34,ease:"power2.out"},.64)
             // Fade the complete thought scene away gradually as the next chapter approaches.
             .to(pillars,{autoAlpha:0,y:-18,filter:"blur(6px)",duration:.26,ease:"power2.inOut"},.91)
