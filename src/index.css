@@ -3474,3 +3474,15 @@ html,body{overflow-x:clip}
   width:max-content!important;
   margin:clamp(18px,3vh,30px) auto 0!important;
 }
+
+
+/* Scene 02 hero copy: centre-out dissolve reveal.
+   The destination stays anchored in place; only its visibility expands. */
+.journey-stage .journey-copy-intro{
+  clip-path:circle(150% at 50% 50%);
+  transform-origin:50% 50%;
+  will-change:opacity,filter,clip-path;
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-stage .journey-copy-intro{clip-path:none!important;filter:none!important}
+}
