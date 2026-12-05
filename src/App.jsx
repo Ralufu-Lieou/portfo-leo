@@ -203,7 +203,8 @@ export default function App() {
             // Let the thought heading breathe, then resolve the three cards in the same scene.
             .to(thoughtHeading,{y:-18,scale:.94,transformOrigin:"left center",duration:.24,ease:"power2.inOut"},.57)
             .to(thoughtBody,{autoAlpha:0,y:-8,filter:"blur(4px)",duration:.20,ease:"power2.inOut"},.60)
-            .to(pillarCards,{autoAlpha:1,y:0,filter:"blur(0px)",stagger:.12,duration:.34,ease:"power2.out"},.62)
+            .fromTo(pillars,{autoAlpha:0,y:18,filter:"blur(7px)"},{autoAlpha:1,y:0,filter:"blur(0px)",duration:.34,ease:"power2.out"},.62)
+            .to(pillarCards,{autoAlpha:1,y:0,filter:"blur(0px)",stagger:.12,duration:.34,ease:"power2.out"},.64)
             // Fade the complete thought scene away gradually as the next chapter approaches.
             .to(pillars,{autoAlpha:0,y:-18,filter:"blur(6px)",duration:.26,ease:"power2.inOut"},.91)
             .to(thoughts,{autoAlpha:0,y:-18,filter:"blur(6px)",duration:.26,ease:"power2.inOut"},.91);
