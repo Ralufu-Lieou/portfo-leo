@@ -80,6 +80,10 @@ function IntroScreen() {
   return <section className="entry-screen">
     <div className="entry-paper"/>
     <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}><h1 className="entry-wordmark-heading"><img className="entry-wordmark" src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></h1><p>PRODUCT DESIGNER</p></motion.div></div>
+    <button className="entry-scroll-prompt" type="button" onClick={()=>{const target=document.querySelector(".journey-stage");if(target){gsap.to(window,{duration:1.2,ease:"power3.inOut",scrollTo:{y:target,autoKill:true}});}}} aria-label="Scroll to explore">
+      <span className="scroll-mouse" aria-hidden="true"><i/></span>
+      <span className="scroll-prompt-copy">SCROLL TO EXPLORE</span>
+    </button>
     <div className="entry-wipe"/>
   </section>;
 }
@@ -270,7 +274,7 @@ export default function App() {
           <div className="beyond-identity">RALPH LEO <span>/</span> PRODUCT DESIGNER <span>/</span> 9+ YEARS</div>
           <h1>What’s beyond<br/><em>my world?</em></h1>
           <p>Product Designer shaping complex problems into intuitive, meaningful digital experiences.</p>
-          <button className="journey-scroll-prompt" onClick={()=>{const stage=document.querySelector(".journey-stage");if(stage){const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;gsap.to(window,{duration:reduceMotion?0:1.25,ease:"power3.inOut",scrollTo:{y:stage.offsetTop+window.innerHeight*.9,autoKill:true}});}}} aria-label="Scroll to explore"><span className="scroll-mouse" aria-hidden="true"><i/></span><span className="scroll-prompt-copy">SCROLL TO EXPLORE</span></button>
+
 
         </div>
         <div className="journey-copy journey-copy-thoughts" style={{opacity:0,visibility:"hidden"}}>
