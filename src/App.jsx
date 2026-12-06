@@ -138,17 +138,23 @@ export default function App() {
       const opening=document.querySelector(".entry-screen");
       if(artwork && opening){
         gsap.set(artwork,{scale:1.035,transformOrigin:"72% 57%"});
-        gsap.to(artwork,{
-          scale:1.34,
-          ease:"none",
-          scrollTrigger:{
-            trigger:opening,
-            start:"top top",
-            end:"bottom top",
-            scrub:0.7,
-            invalidateOnRefresh:true
-          }
-        });
+        // One camera move spans the opening and pinned story. A single
+        // ScrollTrigger avoids competing scale tweens on the same fixed image.
+        const journeyTrack=root.querySelector(".journey-track");
+        if(journeyTrack){
+          gsap.to(artwork,{
+            scale:1.72,
+            ease:"none",
+            scrollTrigger:{
+              trigger:opening,
+              endTrigger:journeyTrack,
+              start:"top top",
+              end:"bottom bottom",
+              scrub:0.35,
+              invalidateOnRefresh:true
+            }
+          });
+        }
         const openingCopy=opening.querySelector(".entry-content > div");
         if(openingCopy){
           // The opening identity fades away as the next scene reveals.
@@ -176,7 +182,7 @@ export default function App() {
         const pillars=journey.querySelector(".journey-copy-pillars");
         const progress=journey.querySelector(".journey-progress span");
         gsap.set(intro,{
-          autoAlpha:0,y:0,scale:1,filter:"blur(9px)",
+          autoAlpha:0,y:0,scale:1,filter:"blur(0px)",
           clipPath:"circle(0% at 50% 50%)",transformOrigin:"50% 50%"
         });
         gsap.set([thoughts,pillars],{autoAlpha:0,y:0,scale:.97,filter:"blur(12px)",transformOrigin:"50% 50%"});
@@ -187,7 +193,7 @@ export default function App() {
           // Avoid a long scrubbed sticky scene, which can trap touch scrolling on phones.
           gsap.set([thoughts,pillars],{autoAlpha:1,y:0,clearProps:"transform"});
           gsap.fromTo(intro,
-            {autoAlpha:0,y:0,scale:1,filter:"blur(9px)",clipPath:"circle(0% at 50% 50%)"},
+            {autoAlpha:0,y:0,scale:1,filter:"blur(0px)",clipPath:"circle(0% at 50% 50%)"},
             {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",clipPath:"circle(150% at 50% 50%)",duration:1.25,ease:"power2.out",
               scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"+=35%",scrub:.55,invalidateOnRefresh:true}}
           );
@@ -206,31 +212,30 @@ export default function App() {
           const thoughtHeading=thoughts.querySelector("h2");
           const thoughtBody=thoughts.querySelector("p");
           gsap.set(pillarCards,{autoAlpha:0,y:34,filter:"blur(8px)"});
-          journeyTl.to(artwork,{scale:1.82,transformOrigin:"72% 57%",xPercent:0,yPercent:0,duration:1.0},0)
-            .to(progress,{scaleX:1,duration:1.0},0)
+          journeyTl.to(progress,{scaleX:1,duration:1.0},0)
             // Reveal the first hero copy from its centre; it never translates upward.
             .fromTo(intro,
               {autoAlpha:0,y:0,scale:1,filter:"blur(9px)",clipPath:"circle(0% at 50% 50%)"},
-              {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",clipPath:"circle(150% at 50% 50%)",duration:.34,ease:"power2.out"},
+              {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",clipPath:"circle(150% at 50% 50%)",duration:.42,ease:"power2.out"},
               0
             )
             // Finish the hero dissolve before the next chapter begins.
-            .to(intro,{autoAlpha:0,y:0,filter:"blur(7px)",duration:.18,ease:"power2.inOut"},.43)
+             .to(intro,{autoAlpha:0,y:0,filter:"blur(0px)",duration:.16,ease:"power2.inOut"},.48)
             // The next chapter starts only after the hero has fully cleared.
             .fromTo(thoughts,
-              {autoAlpha:0,y:0,scale:.97,filter:"blur(12px)"},
-              {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.34,ease:"power2.out"},
-              .63
+              {autoAlpha:0,y:0,scale:.985,filter:"blur(0px)"},
+              {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.38,ease:"power2.out"},
+              .64
             )
             // Let the thought heading breathe, then resolve the three cards in sequence.
             .to(thoughtHeading,{y:-18,scale:.94,transformOrigin:"left center",duration:.20,ease:"power2.inOut"},1.00)
-            .to(thoughtBody,{autoAlpha:0,y:-8,filter:"blur(4px)",duration:.18,ease:"power2.inOut"},1.02)
+            .to(thoughtBody,{autoAlpha:0,y:0,filter:"blur(0px)",duration:.16,ease:"power2.inOut"},1.12)
             .fromTo(pillars,
-              {autoAlpha:0,y:0,scale:.97,filter:"blur(12px)"},
+              {autoAlpha:0,y:0,scale:.985,filter:"blur(0px)"},
               {autoAlpha:1,y:0,scale:1,filter:"blur(0px)",duration:.34,ease:"power2.out"},
-              1.20
+              1.14
             )
-            .to(pillarCards,{autoAlpha:1,y:0,filter:"blur(0px)",stagger:.09,duration:.28,ease:"power2.out"},1.22)
+            .to(pillarCards,{autoAlpha:1,y:0,filter:"blur(0px)",stagger:.06,duration:.3,ease:"power2.out"},1.18)
             // Keep the final thought scene present until the sticky chapter naturally
             // releases into Selected Work. This avoids an empty landscape at the end.
         }
