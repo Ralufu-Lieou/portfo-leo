@@ -79,14 +79,14 @@ function SharedWorldBackdrop() {
 function IntroScreen() {
   return <section className="entry-screen">
     <div className="entry-paper"/>
-    <div className="entry-content"><motion.div initial={{opacity:0,y:18}} animate={{opacity:1,y:0}} transition={{duration:.9,delay:.2,ease}}>
+    <div className="entry-content"><div className="entry-identity-unit">
       <h1 className="entry-wordmark-heading"><img className="entry-wordmark" src="/images/ralph-leo-wordmark.svg" alt="Ralph Leo" /></h1>
       <p>PRODUCT DESIGNER</p>
       <button className="entry-scroll-prompt" type="button" onClick={()=>{const target=document.querySelector(".journey-stage");if(target){gsap.to(window,{duration:1.2,ease:"power3.inOut",scrollTo:{y:target,autoKill:true}});}}} aria-label="Scroll to explore">
         <span className="scroll-mouse" aria-hidden="true"><i/></span>
         <span className="scroll-prompt-copy">SCROLL TO EXPLORE</span>
       </button>
-    </motion.div></div>
+    </div></div>
     <div className="entry-wipe"/>
   </section>;
 }
@@ -151,22 +151,6 @@ export default function App() {
               start:"top top",
               end:"bottom bottom",
               scrub:0.35,
-              invalidateOnRefresh:true
-            }
-          });
-        }
-        const openingCopy=opening.querySelector(".entry-content > div");
-        if(openingCopy){
-          // The opening identity fades away as the next scene reveals.
-          gsap.set(openingCopy,{autoAlpha:1});
-          gsap.to(openingCopy,{
-            autoAlpha:0,
-            ease:"none",
-            scrollTrigger:{
-              trigger:opening,
-              start:"top top",
-              end:"bottom top",
-              scrub:0.3,
               invalidateOnRefresh:true
             }
           });
