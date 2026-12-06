@@ -3485,3 +3485,43 @@ html,body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){
   .journey-stage .journey-copy-intro{clip-path:none!important;filter:none!important}
 }
+
+
+/* December 6 stability pass — keep the shared artwork covering the viewport
+   while the opening and pinned story move as one continuous scene. */
+.shared-world-backdrop{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  min-height:100vh!important;
+  overflow:hidden!important;
+  z-index:0!important;
+  pointer-events:none!important;
+}
+.shared-world-backdrop picture{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+}
+.shared-world-backdrop img{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:100%!important;
+  min-height:100%!important;
+  object-fit:cover!important;
+  object-position:center center!important;
+}
+.entry-screen{
+  background:transparent!important;
+}
+.entry-paper{display:none!important}
+@media(max-width:760px){
+  .shared-world-backdrop{height:100svh!important}
+  .shared-world-backdrop img{object-position:32% center!important}
+}
