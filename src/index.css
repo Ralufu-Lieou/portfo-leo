@@ -3525,3 +3525,32 @@ html,body{overflow-x:clip}
   .shared-world-backdrop{height:100svh!important}
   .shared-world-backdrop img{object-position:32% center!important}
 }
+
+
+/* Intro identity is a static, fully opaque lockup — no inherited fade layer. */
+.entry-screen .entry-content,
+.entry-screen .entry-identity-unit,
+.entry-screen .entry-wordmark-heading,
+.entry-screen .entry-wordmark,
+.entry-screen .entry-identity-unit > p,
+.entry-screen .entry-scroll-prompt,
+.entry-screen .entry-scroll-prompt *{
+  opacity:1!important;
+  filter:none!important;
+  mix-blend-mode:normal!important;
+}
+.entry-screen .entry-content,
+.entry-screen .entry-identity-unit{
+  animation:none!important;
+  transition:none!important;
+}
+.entry-screen .entry-wordmark{
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+.entry-screen .entry-identity-unit > p{
+  color:#0d3928!important;
+}
+.entry-screen .entry-scroll-prompt{
+  color:#0d3928!important;
+}
