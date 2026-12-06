@@ -3554,3 +3554,74 @@ html,body{overflow-x:clip}
 .entry-screen .entry-scroll-prompt{
   color:#0d3928!important;
 }
+
+
+/* Apply the existing Ralph Leo system consistently. No new tokens or styles. */
+.mind-site{
+  color:var(--rl-forest)!important;
+  background:var(--rl-paper)!important;
+  font-family:var(--rl-body)!important;
+}
+.mind-site .mind-work,
+.mind-site .mind-method,
+.mind-site .mind-archive,
+.mind-site .mind-footer{
+  background:var(--rl-paper)!important;
+  color:var(--rl-forest)!important;
+}
+.mind-site .mind-human,
+.mind-site .fragment-large,
+.mind-site .fragment-note,
+.mind-site .fragment-dark{
+  background:var(--rl-sage)!important;
+  color:var(--rl-forest)!important;
+}
+.mind-site .mind-project-visual{background:var(--rl-paper-deep)!important;color:var(--rl-forest)!important}
+.mind-site .mind-label,
+.mind-site .mind-work-intro h2 i,
+.mind-site .method-heading h2 i,
+.mind-site .human-left h2 span,
+.mind-site .footer-big i,
+.mind-site .footer-big svg,
+.mind-site .mind-project-info>button,
+.mind-site .human-right>button,
+.mind-site .mind-archive-list button:hover{
+  color:var(--rl-terracotta)!important;
+}
+.mind-site .mind-section-head p,
+.mind-site .mind-project-info p,
+.mind-site .method-heading>p,
+.mind-site .method-steps p,
+.mind-site .human-right p,
+.mind-site .mind-archive-list small,
+.mind-site .mind-footer-bottom,
+.mind-site .footer-whisper{
+  color:var(--rl-forest-soft)!important;
+}
+.mind-site .journey-copy-intro h1,
+.mind-site .journey-copy-thoughts h2,
+.mind-site .mind-work-intro h2,
+.mind-site .method-heading h2,
+.mind-site .human-left h2,
+.mind-site .footer-big{
+  font-family:var(--rl-display)!important;
+  font-weight:400!important;
+}
+.mind-site .journey-pillar-grid h3,
+.mind-site .mind-project-info h3,
+.mind-site .method-steps h3{
+  font-family:var(--rl-display)!important;
+  font-weight:400!important;
+}
+.mind-site p,
+.mind-site button,
+.mind-site a,
+.mind-site small{
+  font-family:var(--rl-body)!important;
+}
+.mind-site .mind-section-head,
+.mind-site .mind-archive-list,
+.mind-site .method-steps,
+.mind-site .mind-footer-bottom{
+  border-color:rgba(23,63,50,.16)!important;
+}
