@@ -160,9 +160,9 @@ export default function App() {
             ease:"none",
             scrollTrigger:{
               trigger:opening,
-              start:"top top",
+              start:"top 75%",
               end:"bottom top",
-              scrub:0.55,
+              scrub:0.45,
               invalidateOnRefresh:true
             }
           });
@@ -272,13 +272,19 @@ export default function App() {
   const scrollTo=id=>{
     const target=document.getElementById(id);
     if(target){
-      gsap.killTweensOf(window);
-      gsap.to(window,{duration:1.12,ease:"power3.inOut",scrollTo:{y:target,offsetY:0,autoKill:true}});
+      setMenuOpen(false);
+      if(window.lenis){
+        window.lenis.scrollTo(target,{duration:1.15,lock:true});
+      }else{
+        gsap.killTweensOf(window);
+        gsap.to(window,{duration:1.05,ease:"power3.inOut",scrollTo:{y:target,offsetY:0,autoKill:true}});
+      }
+    }else{
+      setMenuOpen(false);
     }
-    setMenuOpen(false);
   };
   const enterExperience=()=>{if(entering)return;window.scrollTo(0,0);setEntering(true);window.setTimeout(()=>{setHasEntered(true);setEntering(false);requestAnimationFrame(()=>{ScrollTrigger.refresh();window.scrollTo(0,0);});},850);};
-  const returnToIntro=()=>{gsap.killTweensOf(window);setMenuOpen(false);if(window.lenis){window.lenis.scrollTo(0,{immediate:true});}else{window.scrollTo({top:0,behavior:"smooth"});}};
+  const returnToIntro=()=>{setMenuOpen(false);if(window.lenis){window.lenis.scrollTo(0,{immediate:true});}else{gsap.killTweensOf(window);gsap.to(window,{duration:.9,ease:"power3.inOut",scrollTo:{y:0,autoKill:true}});}};
   const copyEmail=async()=>{try{await navigator.clipboard.writeText(email);setCopied(true);window.setTimeout(()=>setCopied(false),1800);}catch{window.location.href=`mailto:${email}`;}};
   const featured=FEATURED_PROJECTS.slice(0,3);
   return <>
