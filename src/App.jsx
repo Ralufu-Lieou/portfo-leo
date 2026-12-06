@@ -202,7 +202,7 @@ export default function App() {
              .to(intro,{autoAlpha:0,y:0,duration:.16,ease:"power2.inOut"},.48)
             // The next chapter starts only after the hero has fully cleared.
             .fromTo(thoughts,
-              {autoAlpha:0,y:0,scale:.985,filter:"blur(0px)"},
+              {autoAlpha:0,y:0,scale:.985},
               {autoAlpha:1,y:0,scale:1,duration:.38,ease:"power2.out"},
               .64
             )
@@ -210,7 +210,7 @@ export default function App() {
             .to(thoughtHeading,{y:-18,scale:.94,transformOrigin:"left center",duration:.20,ease:"power2.inOut"},1.00)
             .to(thoughtBody,{autoAlpha:0,y:0,duration:.16,ease:"power2.inOut"},1.12)
             .fromTo(pillars,
-              {autoAlpha:0,y:0,scale:.985,filter:"blur(0px)"},
+              {autoAlpha:0,y:0,scale:.985},
               {autoAlpha:1,y:0,scale:1,duration:.34,ease:"power2.out"},
               1.14
             )
