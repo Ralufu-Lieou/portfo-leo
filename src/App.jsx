@@ -147,7 +147,7 @@ export default function App() {
               endTrigger:journeyTrack,
               start:"top top",
               end:"bottom bottom",
-              scrub:0.35,
+              scrub:0.2,
               invalidateOnRefresh:true
             }
           });
@@ -177,14 +177,14 @@ export default function App() {
               scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"+=35%",scrub:.55,invalidateOnRefresh:true}}
           );
           gsap.set(progress,{autoAlpha:0});
-          gsap.to(artwork,{scale:1.58,transformOrigin:"72% 57%",ease:"none",scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"bottom bottom",scrub:.65,invalidateOnRefresh:true}});
+          gsap.to(artwork,{scale:1.58,transformOrigin:"72% 57%",ease:"none",scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"bottom bottom",scrub:.3,invalidateOnRefresh:true}});
           // Keep the shared landscape present; later sections transition over it.
         }else{
           const journeyTl=gsap.timeline({
             defaults:{ease:"none"},
             scrollTrigger:{
               trigger:journey.parentElement,start:"top top",end:"bottom bottom",
-              scrub:0.65,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
+              scrub:0.25,anticipatePin:1,invalidateOnRefresh:true,refreshPriority:2
             }
           });
           const pillarCards=pillars.querySelectorAll(".journey-pillar-grid article");
