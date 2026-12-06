@@ -134,20 +134,22 @@ export default function App() {
       // be queried from document (not root). This is the first-scroll camera move.
       const opening=document.querySelector(".entry-screen");
       if(artwork && opening){
+        const isMobileJourney=window.matchMedia("(max-width:760px)").matches;
         gsap.set(artwork,{scale:1.035,transformOrigin:"72% 57%"});
-        // One camera move spans the opening and pinned story. A single
-        // ScrollTrigger avoids competing scale tweens on the same fixed image.
+        // Keep one camera tween per device size. A second mobile tween on the
+        // same image caused competing transforms and visible jumps.
         const journeyTrack=root.querySelector(".journey-track");
         if(journeyTrack){
           gsap.to(artwork,{
-            scale:1.72,
+            scale:isMobileJourney?1.58:1.72,
             ease:"none",
+            force3D:true,
             scrollTrigger:{
               trigger:opening,
               endTrigger:journeyTrack,
               start:"top top",
               end:"bottom bottom",
-              scrub:0.2,
+              scrub:isMobileJourney?0.3:0.2,
               invalidateOnRefresh:true
             }
           });
@@ -177,8 +179,7 @@ export default function App() {
               scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"+=35%",scrub:.55,invalidateOnRefresh:true}}
           );
           gsap.set(progress,{autoAlpha:0});
-          gsap.to(artwork,{scale:1.58,transformOrigin:"72% 57%",ease:"none",scrollTrigger:{trigger:journey.parentElement,start:"top top",end:"bottom bottom",scrub:.3,invalidateOnRefresh:true}});
-          // Keep the shared landscape present; later sections transition over it.
+          // The shared camera tween above owns the landscape on mobile too.
         }else{
           const journeyTl=gsap.timeline({
             defaults:{ease:"none"},
