@@ -158,17 +158,15 @@ export default function App() {
         const openingCopy=opening.querySelector(".entry-content > div");
         if(openingCopy){
           // The opening identity fades away as the next scene reveals.
-          gsap.set(openingCopy,{autoAlpha:1,y:0,scale:1});
+          gsap.set(openingCopy,{autoAlpha:1});
           gsap.to(openingCopy,{
-            y:-28,
             autoAlpha:0,
-            scale:.94,
             ease:"none",
             scrollTrigger:{
               trigger:opening,
-              start:"top 75%",
+              start:"top top",
               end:"bottom top",
-              scrub:0.45,
+              scrub:0.3,
               invalidateOnRefresh:true
             }
           });
