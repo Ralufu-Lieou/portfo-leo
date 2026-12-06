@@ -3625,3 +3625,13 @@ html,body{overflow-x:clip}
 .mind-site .mind-footer-bottom{
   border-color:rgba(23,63,50,.16)!important;
 }
+
+/* Final structural fixes: the backdrop must remain visible through the journey,
+   while each later chapter paints its own paper surface. */
+.mind-site{background:transparent!important}
+.shared-world-backdrop{contain:paint;isolation:isolate}
+.shared-world-backdrop img{backface-visibility:hidden;transform:translateZ(0);will-change:transform}
+.journey-track{height:220vh!important;min-height:220vh!important}
+@media(max-width:760px){
+  .journey-track{height:auto!important;min-height:0!important}
+}
