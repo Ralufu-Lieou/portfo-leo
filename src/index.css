@@ -1867,8 +1867,8 @@ html,body{overflow-x:clip}
 .journey-track{
   position:relative!important;
   display:block!important;
-  height:300vh!important;
-  min-height:300vh!important;
+  height:220vh!important;
+  min-height:220vh!important;
   overflow:visible!important;
 }
 .journey-stage{
