@@ -164,7 +164,7 @@ export default function App() {
           autoAlpha:0,y:0,scale:1,
           clipPath:"circle(0% at 50% 50%)",transformOrigin:"50% 50%"
         });
-        gsap.set([thoughts,pillars],{autoAlpha:0,y:0,scale:.97,,transformOrigin:"50% 50%"});
+        gsap.set([thoughts,pillars],{autoAlpha:0,y:0,scale:.97,transformOrigin:"50% 50%"});
         gsap.set(progress,{scaleX:0,transformOrigin:"left center"});
         const isMobileJourney=window.matchMedia("(max-width:760px)").matches;
         if(isMobileJourney){
@@ -194,7 +194,7 @@ export default function App() {
           journeyTl.to(progress,{scaleX:1,duration:1.0},0)
             // Reveal the first hero copy from its centre; it never translates upward.
             .fromTo(intro,
-              {autoAlpha:0,y:0,scale:1,,clipPath:"circle(0% at 50% 50%)"},
+              {autoAlpha:0,y:0,scale:1,clipPath:"circle(0% at 50% 50%)"},
               {autoAlpha:1,y:0,scale:1,clipPath:"circle(150% at 50% 50%)",duration:.42,ease:"power2.out"},
               0
             )
